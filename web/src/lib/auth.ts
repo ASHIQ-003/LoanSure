@@ -38,6 +38,36 @@ export function verifyCsrfOrigin(req: Request): boolean {
   }
 }
 
+function extractHostname(hostHeader: string | null, reqUrl: string): string {
+  const raw = (hostHeader || "").trim().toLowerCase();
+  if (raw) {
+    if (raw.startsWith("[")) {
+      const end = raw.indexOf("]");
+      if (end > 1) return raw.slice(1, end);
+    }
+    return raw.split(":")[0];
+  }
+  try {
+    return new URL(reqUrl).hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  } catch {
+    return "";
+  }
+}
+
+/** Allow non-Secure cookie ONLY on explicit HTTP loopback (localhost, 127.0.0.1, ::1). */
+export function shouldUseSecureCookie(req: Request): boolean {
+  const hostname = extractHostname(req.headers.get("host"), req.url);
+  const isLoopback = hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
+  if (!isLoopback) {
+    return true;
+  }
+  try {
+    return new URL(req.url).protocol === "https:";
+  } catch {
+    return true;
+  }
+}
+
 function getSecret(): string {
   return process.env.SESSION_SECRET || "loantrack-dev-session-secret-change-in-prod";
 }

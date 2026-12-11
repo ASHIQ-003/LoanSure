@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { DEMO_USERS, SESSION_COOKIE, isDemoModeEnabled, signSession } from "@/lib/auth";
+import { DEMO_USERS, SESSION_COOKIE, isDemoModeEnabled, shouldUseSecureCookie, signSession } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   if (!isDemoModeEnabled()) {
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   res.cookies.set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: shouldUseSecureCookie(req),
     path: "/",
     maxAge: 8 * 60 * 60,
   });

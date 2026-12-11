@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { signSession, verifySessionToken, revokeSession, verifyCsrfOrigin, type SessionUser } from "@/lib/auth";
+import { signSession, verifySessionToken, revokeSession, verifyCsrfOrigin, shouldUseSecureCookie, type SessionUser } from "@/lib/auth";
 import { evaluateProxyAccess } from "@/lib/proxy-guard";
 
 describe("Authentication & Server-Side RBAC", () => {
@@ -32,6 +32,15 @@ describe("Authentication & Server-Side RBAC", () => {
     });
     expect(verifyCsrfOrigin(goodReq)).toBe(true);
     expect(verifyCsrfOrigin(evilReq)).toBe(false);
+  });
+
+  it("enforces Secure cookies on all non-localhost hosts and HTTPS localhost, allowing HTTP only on loopback", () => {
+    expect(shouldUseSecureCookie(new Request("http://localhost:3000/api/auth/login", { headers: { host: "localhost:3000" } }))).toBe(false);
+    expect(shouldUseSecureCookie(new Request("https://localhost:3000/api/auth/login", { headers: { host: "localhost:3000" } }))).toBe(true);
+    expect(shouldUseSecureCookie(new Request("http://127.0.0.1:3000/api/auth/login", { headers: { host: "127.0.0.1:3000" } }))).toBe(false);
+    expect(shouldUseSecureCookie(new Request("http://[::1]:3000/api/auth/login", { headers: { host: "[::1]:3000" } }))).toBe(false);
+    expect(shouldUseSecureCookie(new Request("http://loantrack.gov.in/api/auth/login", { headers: { host: "loantrack.gov.in", "x-forwarded-proto": "http" } }))).toBe(true);
+    expect(shouldUseSecureCookie(new Request("https://loantrack.gov.in/api/auth/login", { headers: { host: "loantrack.gov.in" } }))).toBe(true);
   });
 
   it("isolates beneficiary access from official/annotation/review routes", () => {
