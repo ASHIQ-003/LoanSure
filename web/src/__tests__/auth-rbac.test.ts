@@ -1,0 +1,69 @@
+import { describe, it, expect } from "vitest";
+import { signSession, verifySessionToken, revokeSession, verifyCsrfOrigin, type SessionUser } from "@/lib/auth";
+import { evaluateProxyAccess } from "@/lib/proxy-guard";
+
+describe("Authentication & Server-Side RBAC", () => {
+  it("signs, verifies, revokes session tokens and rejects tampering", () => {
+    const user: SessionUser = {
+      jti: "jti-test-1",
+      userId: "DEMO-BEN-001",
+      displayName: "Demo Beneficiary",
+      role: "BENEFICIARY",
+      beneficiaryRefId: "DEMO-BEN-001",
+      exp: Date.now() + 60_000,
+    };
+    const token = signSession(user);
+    const verified = verifySessionToken(token);
+    expect(verified?.userId).toBe("DEMO-BEN-001");
+    expect(verifySessionToken(token + "tamper")).toBeNull();
+
+    revokeSession("jti-test-1");
+    expect(verifySessionToken(token)).toBeNull();
+  });
+
+  it("enforces CSRF origin matching on state-changing requests", () => {
+    const goodReq = new Request("http://localhost:3000/api/loantrack/v1/demo/seed", {
+      method: "POST",
+      headers: { host: "localhost:3000", origin: "http://localhost:3000" },
+    });
+    const evilReq = new Request("http://localhost:3000/api/loantrack/v1/demo/seed", {
+      method: "POST",
+      headers: { host: "localhost:3000", origin: "https://evil.example" },
+    });
+    expect(verifyCsrfOrigin(goodReq)).toBe(true);
+    expect(verifyCsrfOrigin(evilReq)).toBe(false);
+  });
+
+  it("isolates beneficiary access from official/annotation/review routes", () => {
+    const ben: SessionUser = {
+      jti: "jti-ben",
+      userId: "DEMO-BEN-001",
+      displayName: "Demo Beneficiary",
+      role: "BENEFICIARY",
+      beneficiaryRefId: "DEMO-BEN-001",
+      exp: Date.now() + 60_000,
+    };
+    expect(evaluateProxyAccess(null, "GET", "v1/projects").allowed).toBe(false);
+    expect(evaluateProxyAccess(ben, "GET", "v1/overview").allowed).toBe(false);
+    expect(evaluateProxyAccess(ben, "GET", "v1/annotations").allowed).toBe(false);
+    expect(evaluateProxyAccess(ben, "POST", "v1/assessments/A-1/review").allowed).toBe(false);
+    expect(evaluateProxyAccess(ben, "POST", "v1/demo/seed").allowed).toBe(false);
+
+    const projAccess = evaluateProxyAccess(ben, "GET", "v1/projects");
+    expect(projAccess.allowed).toBe(true);
+    expect(projAccess.forcedBeneficiaryId).toBe("DEMO-BEN-001");
+
+    const off: SessionUser = {
+      userId: "OFF-101",
+      displayName: "Official 101",
+      role: "OFFICIAL",
+      beneficiaryRefId: null,
+      exp: Date.now() + 60_000,
+    };
+    expect(evaluateProxyAccess(off, "GET", "v1/overview").allowed).toBe(true);
+    expect(evaluateProxyAccess(off, "POST", "v1/annotations/ANN-1/adjudicate").allowed).toBe(false);
+
+    const adj: SessionUser = { ...off, userId: "ADJ-201", role: "ADJUDICATOR" };
+    expect(evaluateProxyAccess(adj, "POST", "v1/annotations/ANN-1/adjudicate").allowed).toBe(true);
+  });
+});

@@ -1,0 +1,2 @@
+pilot_record_id,institution_code,scheme_name,loan_id_pseudo,beneficiary_ref_pseudo,approved_activity,sanctioned_amount_inr,disbursed_amount_inr,approved_expense_lines_json,document_id_pseudo,document_type,redaction_verified,permission_ref,is_synthetic_demo
+PILOT-001,INST-A,Scheme-Name-TBD,LOAN-P-001,BEN-P-001,Tailoring,100000,100000,"[{""line_id"":""L1"",""description"":""Sewing machines"",""approved_amount"":50000}]",DOC-P-001,STRUCTURED_INVOICE,TRUE,MOU-REF-TBD,FALSE

@@ -1,0 +1,401 @@
+[
+  {
+    "pair_type": "exact_duplicate",
+    "mode": "exact_renamed",
+    "gt": 1,
+    "hybrid": {
+      "status": "EXACT_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00000",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": true,
+        "perceptual_similarity": 1.0,
+        "ocr_text_similarity": 1.0,
+        "invoice_number_match": true,
+        "vendor_gstin_match": true
+      },
+      "explanation": [
+        "Exact SHA-256 file checksum matches previously submitted evidence."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "jpeg_q40",
+    "gt": 1,
+    "hybrid": {
+      "status": "VISUAL_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00008",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 0.9953,
+        "phash_distance": 0,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Image perceptual hash matches closely (pHash dist=0 <= 6, sim=1.00).",
+        "Invoice number matches previously submitted evidence.",
+        "OCR text similarity is high (1.00)."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "resize_50pct",
+    "gt": 1,
+    "hybrid": {
+      "status": "VISUAL_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00013",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 0.9672,
+        "phash_distance": 0,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Image perceptual hash matches closely (pHash dist=0 <= 6, sim=0.97).",
+        "Invoice number matches previously submitted evidence.",
+        "OCR text similarity is high (1.00)."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "rotate_3deg",
+    "gt": 1,
+    "hybrid": {
+      "status": "VISUAL_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00024",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 0.9094,
+        "phash_distance": 6,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Image perceptual hash matches closely (pHash dist=6 <= 6, sim=0.91).",
+        "Invoice number matches previously submitted evidence.",
+        "OCR text similarity is high (1.00)."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "brightness_contrast",
+    "gt": 1,
+    "hybrid": {
+      "status": "CONTENT_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00034",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 0.8969,
+        "phash_distance": 10,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Invoice number matches previously submitted evidence.",
+        "Supplier GSTIN matches.",
+        "Extracted OCR text is substantially identical (sim=1.00)."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "crop_5pct",
+    "gt": 1,
+    "hybrid": {
+      "status": "CONTENT_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00040",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 0.8422,
+        "phash_distance": 12,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Invoice number matches previously submitted evidence.",
+        "Supplier GSTIN matches.",
+        "Extracted OCR text is substantially identical (sim=1.00)."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "exact_duplicate",
+    "mode": "exact_renamed",
+    "gt": 1,
+    "hybrid": {
+      "status": "EXACT_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00059",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": true,
+        "perceptual_similarity": 1.0,
+        "ocr_text_similarity": 1.0,
+        "invoice_number_match": true,
+        "vendor_gstin_match": true
+      },
+      "explanation": [
+        "Exact SHA-256 file checksum matches previously submitted evidence."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "jpeg_q40",
+    "gt": 1,
+    "hybrid": {
+      "status": "VISUAL_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00064",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 1.0,
+        "phash_distance": 0,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Image perceptual hash matches closely (pHash dist=0 <= 6, sim=1.00).",
+        "Invoice number matches previously submitted evidence.",
+        "OCR text similarity is high (1.00)."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "resize_50pct",
+    "gt": 1,
+    "hybrid": {
+      "status": "VISUAL_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00074",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 0.9906,
+        "phash_distance": 0,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Image perceptual hash matches closely (pHash dist=0 <= 6, sim=0.99).",
+        "Invoice number matches previously submitted evidence.",
+        "OCR text similarity is high (1.00)."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "rotate_3deg",
+    "gt": 1,
+    "hybrid": {
+      "status": "VISUAL_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00085",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 0.9328,
+        "phash_distance": 2,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Image perceptual hash matches closely (pHash dist=2 <= 6, sim=0.93).",
+        "Invoice number matches previously submitted evidence.",
+        "OCR text similarity is high (1.00)."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "brightness_contrast",
+    "gt": 1,
+    "hybrid": {
+      "status": "VISUAL_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00102",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 0.975,
+        "phash_distance": 2,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Image perceptual hash matches closely (pHash dist=2 <= 6, sim=0.97).",
+        "Invoice number matches previously submitted evidence.",
+        "OCR text similarity is high (1.00)."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "crop_5pct",
+    "gt": 1,
+    "hybrid": {
+      "status": "VISUAL_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00115",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 0.9125,
+        "phash_distance": 4,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Image perceptual hash matches closely (pHash dist=4 <= 6, sim=0.91).",
+        "Invoice number matches previously submitted evidence.",
+        "OCR text similarity is high (1.00)."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "exact_duplicate",
+    "mode": "exact_renamed",
+    "gt": 1,
+    "hybrid": {
+      "status": "EXACT_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00126",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": true,
+        "perceptual_similarity": 1.0,
+        "ocr_text_similarity": 1.0,
+        "invoice_number_match": true,
+        "vendor_gstin_match": true
+      },
+      "explanation": [
+        "Exact SHA-256 file checksum matches previously submitted evidence."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "jpeg_q40",
+    "gt": 1,
+    "hybrid": {
+      "status": "VISUAL_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00127",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 1.0,
+        "phash_distance": 0,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Image perceptual hash matches closely (pHash dist=0 <= 6, sim=1.00).",
+        "Invoice number matches previously submitted evidence.",
+        "OCR text similarity is high (1.00)."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "pair_type": "visual_near_duplicate",
+    "mode": "resize_50pct",
+    "gt": 1,
+    "hybrid": {
+      "status": "VISUAL_NEAR_DUPLICATE",
+      "matched_document_id": "gst_syn_0_00131",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": false,
+        "perceptual_similarity": 0.9766,
+        "phash_distance": 0,
+        "ocr_text_similarity": 1.0,
+        "fingerprint_score": 0.95,
+        "invoice_number_match": true,
+        "invoice_number_conflict": false,
+        "vendor_gstin_match": true,
+        "total_match": true,
+        "total_conflict": false
+      },
+      "explanation": [
+        "Image perceptual hash matches closely (pHash dist=0 <= 6, sim=0.98).",
+        "Invoice number matches previously submitted evidence.",
+        "OCR text similarity is high (1.00)."
+      ],
+      "human_review_required": true
+    }
+  }
+]

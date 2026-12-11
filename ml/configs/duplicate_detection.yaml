@@ -1,0 +1,17 @@
+version: "1.0"
+statuses:
+  - "EXACT_DUPLICATE"
+  - "VISUAL_NEAR_DUPLICATE"
+  - "CONTENT_NEAR_DUPLICATE"
+  - "POSSIBLE_DUPLICATE"
+  - "NO_MATCH_FOUND"
+  - "INSUFFICIENT_INFORMATION"
+
+thresholds:
+  # Tuned on validation split; safe conservative defaults
+  phash_max_dist: 10
+  dhash_max_dist: 12
+  ahash_max_dist: 10
+  ocr_text_high_sim: 0.88
+  ocr_text_possible_sim: 0.72
+  min_ocr_tokens_for_comparison: 5

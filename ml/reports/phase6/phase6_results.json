@@ -1,0 +1,91 @@
+{
+  "val_pairs": 54,
+  "test_pairs": 60,
+  "best_config": {
+    "phash_max_dist": 6,
+    "ocr_high_sim": 0.82,
+    "val_stats": {
+      "val_f1": 1.0,
+      "val_fpr": 0.0
+    }
+  },
+  "methods": {
+    "SHA-256 Exact": {
+      "precision": 1.0,
+      "recall": 0.1667,
+      "f1": 0.2857,
+      "fpr": 0.0,
+      "fnr": 0.8333,
+      "tp": 4,
+      "fp": 0,
+      "tn": 36,
+      "fn": 20,
+      "latency_ms": 0.0874
+    },
+    "Perceptual Hash (pHash)": {
+      "precision": 0.8261,
+      "recall": 0.7917,
+      "f1": 0.8085,
+      "fpr": 0.1111,
+      "fnr": 0.2083,
+      "tp": 19,
+      "fp": 4,
+      "tn": 32,
+      "fn": 5,
+      "latency_ms": 0.1758
+    },
+    "OCR Text Similarity": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "tp": 24,
+      "fp": 0,
+      "tn": 36,
+      "fn": 0,
+      "latency_ms": 0.305
+    },
+    "Structured Fingerprint": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "tp": 24,
+      "fp": 0,
+      "tn": 36,
+      "fn": 0,
+      "latency_ms": 0.0958
+    },
+    "Hybrid Detector": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "tp": 24,
+      "fp": 0,
+      "tn": 36,
+      "fn": 0,
+      "latency_ms": 0.4208
+    }
+  },
+  "hybrid_by_pair_type": {
+    "exact_duplicate": {
+      "count": 4,
+      "flagged_as_dup": 4,
+      "not_flagged": 0
+    },
+    "hard_negative_same_source_or_layout": {
+      "count": 36,
+      "flagged_as_dup": 0,
+      "not_flagged": 36
+    },
+    "visual_near_duplicate": {
+      "count": 20,
+      "flagged_as_dup": 20,
+      "not_flagged": 0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+dataset,field,gt_count,pred_count,exact_or_norm_tp,norm_accuracy_recall,precision,f1
+Divya52/indian-gst-invoices,supplier_name,50,50,50,1.0,1.0,1.0
+Divya52/indian-gst-invoices,supplier_gstin,50,49,47,0.94,0.9592,0.9495
+Divya52/indian-gst-invoices,invoice_number,50,46,43,0.86,0.9348,0.8958
+Divya52/indian-gst-invoices,invoice_date,50,47,46,0.92,0.9787,0.9485
+Divya52/indian-gst-invoices,grand_total,50,46,41,0.82,0.8913,0.8542
+Divya52/indian-gst-invoices,line_item_description,174,163,153,0.8793,0.9387,0.908
+Divya52/indian-gst-invoices,line_item_qty,153,153,110,0.719,0.719,0.719
+Divya52/indian-gst-invoices,line_item_unit_price,153,153,127,0.8301,0.8301,0.8301
+Divya52/indian-gst-invoices,line_item_total,153,153,127,0.8301,0.8301,0.8301

@@ -1,0 +1,43 @@
+{
+  "total_pairs": 36,
+  "positives_real_ocr": 12,
+  "hard_negatives": 24,
+  "avg_ocr_sim_on_transformed_positives": 0.9344,
+  "methods": {
+    "SHA-256 Exact": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "fnr": 1.0
+    },
+    "Perceptual Hash (pHash<=6)": {
+      "precision": 0.9,
+      "recall": 0.75,
+      "f1": 0.8182,
+      "fpr": 0.0417,
+      "fnr": 0.25
+    },
+    "OCR Text Similarity (>=0.82)": {
+      "precision": 1.0,
+      "recall": 0.9167,
+      "f1": 0.9565,
+      "fpr": 0.0,
+      "fnr": 0.0833
+    },
+    "Structured Fingerprint (>=0.78)": {
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8,
+      "fpr": 0.0,
+      "fnr": 0.3333
+    },
+    "Hybrid Detector": {
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091,
+      "fpr": 0.0,
+      "fnr": 0.1667
+    }
+  }
+}

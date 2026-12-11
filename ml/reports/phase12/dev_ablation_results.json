@@ -1,0 +1,28 @@
+{
+  "v1_table_on_val50": {
+    "desc_precision": 0.9387,
+    "desc_recall": 0.8793,
+    "desc_f1": 0.908,
+    "qty_acc": 0.719,
+    "qty_tp_gt": "110/153",
+    "unit_price_acc": 0.8301,
+    "unit_price_tp_gt": "127/153",
+    "line_total_acc": 0.8301,
+    "line_total_tp_gt": "127/153",
+    "complete_row_acc": 0.5747,
+    "complete_rows_ok_total": "100/174"
+  },
+  "v3_table_on_val50": {
+    "desc_precision": 0.9053,
+    "desc_recall": 0.8793,
+    "desc_f1": 0.8921,
+    "qty_acc": 0.8301,
+    "qty_tp_gt": "127/153",
+    "unit_price_acc": 0.8301,
+    "unit_price_tp_gt": "127/153",
+    "line_total_acc": 0.8301,
+    "line_total_tp_gt": "127/153",
+    "complete_row_acc": 0.6724,
+    "complete_rows_ok_total": "117/174"
+  }
+}

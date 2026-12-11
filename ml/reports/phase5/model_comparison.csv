@@ -1,0 +1,5 @@
+model,val_macro_f1,macro_f1,aligned_precision,false_alignment_rate,abstain_coverage,selective_accuracy
+Rule-Based Baseline,0.8667,0.8106,1.0,0.0,0.8333,0.8
+TF-IDF Cosine,0.7023,0.5,1.0,0.0,0.8333,0.4
+SentenceTransformer (MiniLM),0.8333,0.7595,1.0,0.0,0.8333,0.7
+Hybrid Matcher,1.0,0.8106,1.0,0.0,0.8333,0.8

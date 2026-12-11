@@ -1,0 +1,6 @@
+method,precision,recall,f1,fpr,fnr,tp,fp,tn,fn,latency_ms
+SHA-256 Exact,1.0,0.1667,0.2857,0.0,0.8333,4,0,36,20,0.0874
+Perceptual Hash (pHash),0.8261,0.7917,0.8085,0.1111,0.2083,19,4,32,5,0.1758
+OCR Text Similarity,1.0,1.0,1.0,0.0,0.0,24,0,36,0,0.305
+Structured Fingerprint,1.0,1.0,1.0,0.0,0.0,24,0,36,0,0.0958
+Hybrid Detector,1.0,1.0,1.0,0.0,0.0,24,0,36,0,0.4208

@@ -1,0 +1,72 @@
+{
+  "step_1_initial_upload": {
+    "assessment_id": "ASSESS-EAAFBD71EB",
+    "review_status": "ADDITIONAL_INFORMATION_REQUIRED",
+    "priority": "PRIORITY_3",
+    "signals": {
+      "document_extraction": "SUCCESS",
+      "purchase_classifications": [],
+      "purpose_matching": [],
+      "duplicate_detection": "NO_MATCH_FOUND",
+      "budget_validation": "INSUFFICIENT_BUDGET_INFO"
+    },
+    "reasons": [
+      {
+        "code": "MISSING_REQUIRED_FIELD",
+        "explanation": "Required invoice field 'invoice_number' could not be extracted.",
+        "source": "document_extraction",
+        "field": "invoice_number",
+        "severity": "MEDIUM"
+      }
+    ],
+    "final_decision": "PENDING"
+  },
+  "step_2_renamed_reupload": {
+    "assessment_id": "ASSESS-14808CB65B",
+    "review_status": "POSSIBLE_DUPLICATE_REVIEW",
+    "priority": "PRIORITY_1",
+    "duplicate_signals": {
+      "current_document_id": "INV-DEMO-002",
+      "status": "EXACT_DUPLICATE",
+      "matched_document_id": "INV-DEMO-001",
+      "score": 1.0,
+      "signals": {
+        "sha256_match": true
+      },
+      "explanation": [
+        "Exact SHA-256 file checksum matches previously submitted evidence."
+      ],
+      "suggested_action": "Review both submissions; do not auto-reject.",
+      "human_review_required": true,
+      "timestamp": "2026-12-11T16:03:00.023609+00:00"
+    },
+    "reasons": [
+      {
+        "code": "MISSING_REQUIRED_FIELD",
+        "explanation": "Required invoice field 'invoice_number' could not be extracted.",
+        "source": "document_extraction",
+        "field": "invoice_number",
+        "severity": "MEDIUM"
+      },
+      {
+        "code": "DUPLICATE_SIGNAL_EXACT_DUPLICATE",
+        "explanation": "Exact SHA-256 file checksum matches previously submitted evidence.",
+        "source": "duplicate_detection",
+        "field": "INV-DEMO-001",
+        "severity": "HIGH"
+      }
+    ]
+  },
+  "step_3_human_review": {
+    "assessment_id": "ASSESS-EAAFBD71EB",
+    "final_decision": "VERIFIED",
+    "human_reviewer_history": [
+      {
+        "reviewer_id": "OFFICIAL-DIST-04",
+        "decision": "VERIFIED",
+        "reason": "Verified original invoice and machine serial number.",
+        "timestamp": "2026-12-11T16:03:00.045619+00:00"
+      }
+    ]
+  }
+}

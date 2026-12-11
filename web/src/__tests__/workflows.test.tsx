@@ -1,0 +1,81 @@
+import React from "react";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import "@testing-library/jest-dom";
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
+  useParams: () => ({ id: "ASSESS-1" }),
+}));
+
+import LoginPage from "@/app/page";
+import BeneficiaryPage from "@/app/beneficiary/page";
+import OfficialDashboardPage from "@/app/official/page";
+import AnnotationsPage from "@/app/annotations/page";
+
+describe("LoanTrack Frontend Workflows", () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("renders login page with synthetic demo notice and role buttons", () => {
+    render(React.createElement(LoginPage));
+    expect(screen.getByText(/SYNTHETIC DEMO DATA/i)).toBeInTheDocument();
+    expect(screen.getByText(/Beneficiary Portal/i)).toBeInTheDocument();
+    expect(screen.getByText(/Verification Official/i)).toBeInTheDocument();
+  });
+
+  it("renders beneficiary upload guidance and project summary", async () => {
+    global.fetch = vi.fn(async (url: RequestInfo | URL) => {
+      const u = String(url);
+      if (u.includes("/api/auth/session")) {
+        return new Response(JSON.stringify({ user: { userId: "DEMO-BEN-001", displayName: "Demo Ben", role: "BENEFICIARY", beneficiaryRefId: "DEMO-BEN-001" } }), { status: 200 });
+      }
+      if (u.includes("/v1/projects")) {
+        return new Response(JSON.stringify({ projects: [{ loan_id: "DEMO-LOAN-001", beneficiary_ref_id: "DEMO-BEN-001", approved_activity: "Tailoring business", sanctioned_amount: 100000, disbursed_amount: 100000, approved_plan: {}, submissions: [] }] }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ items: [] }), { status: 200 });
+    }) as typeof fetch;
+
+    render(React.createElement(BeneficiaryPage));
+    await waitFor(() => {
+      expect(screen.getByText(/Document Capture Guidance/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/₹1,00,000/).length).toBeGreaterThanOrEqual(1);
+    });
+  });
+
+  it("renders official dashboard overview and review queue", async () => {
+    global.fetch = vi.fn(async (url: RequestInfo | URL) => {
+      const u = String(url);
+      if (u.includes("/api/auth/session")) {
+        return new Response(JSON.stringify({ user: { userId: "OFF-101", displayName: "Officer 101", role: "OFFICIAL" } }), { status: 200 });
+      }
+      if (u.includes("/v1/overview")) {
+        return new Response(JSON.stringify({ total_registered_cases: 1, total_assessments: 6, awaiting_review: 5, additional_info_requests: 1, duplicate_reviews: 1, purpose_mismatch_reviews: 1, completed_human_reviews: 1 }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ total: 1, items: [{ assessment_id: "ASSESS-1", loan_id: "DEMO-LOAN-001", beneficiary_ref_id: "DEMO-BEN-001", document_id: "DEMO-DOC-01", assessment_timestamp: "2026-12-11", review_status: "NO_IMMEDIATE_REVIEW_FLAG", priority: "PRIORITY_3", final_decision: "PENDING" }] }), { status: 200 });
+    }) as typeof fetch;
+
+    render(React.createElement(OfficialDashboardPage));
+    await waitFor(() => {
+      expect(screen.getByText(/Official Verification Dashboard/i)).toBeInTheDocument();
+      expect(screen.getByText(/DEMO-DOC-01/)).toBeInTheDocument();
+    });
+  });
+
+  it("renders gold annotation queue and export controls", async () => {
+    global.fetch = vi.fn(async (url: RequestInfo | URL) => {
+      const u = String(url);
+      if (u.includes("/api/auth/session")) {
+        return new Response(JSON.stringify({ user: { userId: "ADJ-201", displayName: "Adjudicator", role: "ADJUDICATOR" } }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ annotations: [] }), { status: 200 });
+    }) as typeof fetch;
+
+    render(React.createElement(AnnotationsPage));
+    await waitFor(() => {
+      expect(screen.getByText(/Human Annotation & Gold Dataset Queue/i)).toBeInTheDocument();
+      expect(screen.getByText(/Export CSV/i)).toBeInTheDocument();
+    });
+  });
+});

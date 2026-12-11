@@ -1,0 +1,19 @@
+{
+  "engine": "paddle_v5_mobile_cpu",
+  "num_docs": 30,
+  "failures": 0,
+  "cer_mean": 0.4662,
+  "wer_mean": 0.979,
+  "cer_count": 20,
+  "invoice_number_acc": 0.8,
+  "invoice_date_acc": 0.76,
+  "invoice_total_acc": 0.0345,
+  "vendor_acc": 0.8667,
+  "avg_latency_ms": 4234.52,
+  "median_latency_ms": 3788.82,
+  "p95_latency_ms": 6756.8,
+  "throughput_docs_per_min": 14.17,
+  "peak_process_ram_mb": 1134.55,
+  "peak_torch_or_paddle_vram_mb": null,
+  "peak_system_vram_mb": 694.0
+}

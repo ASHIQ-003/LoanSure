@@ -1,0 +1,21 @@
+version: "1.0"
+embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+labels:
+  - "ALIGNED"
+  - "POSSIBLY_ALIGNED"
+  - "NOT_MATCHED_TO_PROVIDED_PLAN"
+  - "INSUFFICIENT_INFORMATION"
+
+thresholds:
+  # Default initial thresholds (tuned on validation split only)
+  tfidf:
+    aligned_sim: 0.35
+    possibly_aligned_sim: 0.15
+  embedding:
+    aligned_sim: 0.55
+    possibly_aligned_sim: 0.35
+  hybrid:
+    aligned_sim: 0.50
+    possibly_aligned_sim: 0.30
+    min_ocr_confidence: 0.65
+    min_cls_confidence: 0.30

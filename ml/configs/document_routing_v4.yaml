@@ -1,0 +1,45 @@
+# LoanTrack Phase 13 — Adaptive Document Routing & Receipt Intelligence Configuration
+
+version: "v4.0"
+default_ocr_engine: "paddleocr_ppocrv5_mobile_cpu"
+
+router:
+  type: "random_forest"
+  model_path: "ml/models/v4/document_router/rf_router.joblib"
+  fallback_rule_router: true
+  feature_columns:
+    - aspect_ratio
+    - skew_deg
+    - laplacian_var
+    - contrast_std
+    - brightness_mean
+    - background_std
+    - border_mean
+    - edge_density
+    - border_edge_density
+    - has_gst_keywords
+    - has_thermal_keywords
+
+routes:
+  STRUCTURED_INVOICE:
+    preprocessing: "original"
+    extractor: "v3_table_intelligence"
+  FLAT_SCAN:
+    preprocessing: "deskew_if_needed"
+    extractor: "v3_table_intelligence"
+  MOBILE_INVOICE_PHOTO:
+    preprocessing: "deskew_only"
+    extractor: "v3_table_intelligence"
+  THERMAL_RECEIPT:
+    preprocessing: "original"
+    extractor: "v3_table_intelligence"
+  FOLDED_RECEIPT:
+    preprocessing: "conservative_perspective_and_clahe_only"
+    extractor: "v4_receipt_intelligence"
+    disable_blind_hough_deskew: true
+  HANDWRITTEN_DOCUMENT:
+    preprocessing: "original"
+    extractor: "v1_with_limitation_warning"
+  UNKNOWN_DOCUMENT:
+    preprocessing: "none"
+    extractor: "insufficient_information_human_review"

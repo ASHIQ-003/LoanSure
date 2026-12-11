@@ -1,0 +1,26 @@
+# LoanTrack ML Requirements
+# Note: Python 3.14.5 is currently active; PaddleOCR/EasyOCR/OpenCV may require Python 3.11/3.12 venv or specific wheel checks.
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+scipy>=1.13.0
+pyyaml>=6.0.1
+pillow>=10.3.0
+opencv-python-headless>=4.9.0
+imagehash>=4.3.1
+rapidfuzz>=3.6.0
+datasets>=2.19.0
+huggingface_hub>=0.23.0
+sentence-transformers>=2.7.0
+fastapi>=0.111.0
+uvicorn>=0.30.0
+pydantic>=2.7.0
+pytest>=8.2.0
+matplotlib>=3.8.0
+seaborn>=0.13.2
+pdfplumber>=0.11.0
+pypdfium2>=4.30.0
+# OCR engines (benchmark in dedicated env if Python 3.14 wheels unavailable):
+# paddlepaddle
+# paddleocr
+# easyocr

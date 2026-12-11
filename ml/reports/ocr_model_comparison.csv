@@ -1,0 +1,4 @@
+engine,num_docs,failures,cer_mean,wer_mean,cer_count,invoice_number_acc,invoice_date_acc,invoice_total_acc,vendor_acc,avg_latency_ms,median_latency_ms,p95_latency_ms,throughput_docs_per_min,peak_process_ram_mb,peak_torch_or_paddle_vram_mb,peak_system_vram_mb
+paddle_v5_mobile_cpu,300,0,0.3833,0.5637,100,0.96,0.6848,0.4897,0.72,2648.88,2542.08,4475.81,22.65,1250.43,,1299.0
+paddle_v4_mobile_cpu,300,0,0.4031,0.6994,100,0.95,0.4928,0.4384,0.6067,2750.66,2642.99,4726.93,21.81,1265.45,,1322.0
+easyocr_gpu,300,0,0.4451,0.7664,100,0.8,0.6087,0.2534,0.6367,1459.09,1335.68,2971.84,41.12,6108.99,3760.86,3891.0

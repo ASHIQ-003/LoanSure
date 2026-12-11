@@ -1,0 +1,702 @@
+[
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00040",
+    "field": "invoice_date",
+    "gt": "2025-10-02",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00059",
+    "field": "invoice_number",
+    "gt": "202627/01584",
+    "pred": "202623/01584"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00074",
+    "field": "invoice_number",
+    "gt": "TI-4317",
+    "pred": "71-4317"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00182",
+    "field": "invoice_date",
+    "gt": "2025-08-10",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00301",
+    "field": "invoice_number",
+    "gt": "202627/01004",
+    "pred": "202629/01004"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00344",
+    "field": "supplier_gstin",
+    "gt": "24GTLCJ9157N9ZC",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00344",
+    "field": "invoice_number",
+    "gt": "ST-4070",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00344",
+    "field": "invoice_date",
+    "gt": "2026-02-02",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00383",
+    "field": "invoice_number",
+    "gt": "TI-2031",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00383",
+    "field": "grand_total",
+    "gt": 91272.0,
+    "pred": 0.36
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00391",
+    "field": "supplier_gstin",
+    "gt": "27CKQCD2290V1ZX",
+    "pred": "27YBQCP9878M9Z4"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00397",
+    "field": "supplier_gstin",
+    "gt": "19FVHCR7089T2ZO",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00465",
+    "field": "invoice_number",
+    "gt": "202526/02911",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00527",
+    "field": "supplier_name",
+    "gt": "Sri Agencies",
+    "pred": "SRIAGENCIES"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00527",
+    "field": "supplier_gstin",
+    "gt": "29TETCZ4488Y1ZI",
+    "pred": "29HWECK4070F2Z3"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00562",
+    "field": "invoice_number",
+    "gt": "202627/04000",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00562",
+    "field": "grand_total",
+    "gt": 45348.0,
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00681",
+    "field": "grand_total",
+    "gt": 90174.0,
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00782",
+    "field": "invoice_date",
+    "gt": "2025-10-31",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00791",
+    "field": "invoice_number",
+    "gt": "202526/04965",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00826",
+    "field": "supplier_gstin",
+    "gt": "24AADPM5070O1ZH",
+    "pred": "24JMHFT6776D1Z1"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00826",
+    "field": "grand_total",
+    "gt": 40518.0,
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_01032",
+    "field": "invoice_number",
+    "gt": "INV/26-27/4750",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_01032",
+    "field": "invoice_date",
+    "gt": "2026-07-13",
+    "pred": null
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X00016469670",
+    "field": "supplier_name",
+    "gt": "OJC MARKETING SDN BHD",
+    "pred": "tan chay yee"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X00016469671",
+    "field": "supplier_name",
+    "gt": "OJC MARKETING SDN BHD",
+    "pred": "tan chay yee"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005200931",
+    "field": "supplier_name",
+    "gt": "PERNIAGAAN ZHENG HUI",
+    "pred": "h02032"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005200931",
+    "field": "grand_total",
+    "gt": "436.20",
+    "pred": 24.69
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005230616",
+    "field": "grand_total",
+    "gt": "38.90",
+    "pred": 2.2
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005230621",
+    "field": "grand_total",
+    "gt": "7.30",
+    "pred": 3.0
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005230648",
+    "field": "grand_total",
+    "gt": "6.35",
+    "pred": 0.36
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005230657",
+    "field": "grand_total",
+    "gt": "7.95",
+    "pred": 0.45
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005230659",
+    "field": "grand_total",
+    "gt": "8.00",
+    "pred": 0.45
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005268275",
+    "field": "grand_total",
+    "gt": "278.80",
+    "pred": null
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005288570",
+    "field": "grand_total",
+    "gt": "1.00",
+    "pred": null
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005301666",
+    "field": "grand_total",
+    "gt": "278.80",
+    "pred": null
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005337867",
+    "field": "supplier_name",
+    "gt": "OLD TOWN KOPITAM SND BHD",
+    "pred": "OLDTOWN WHITE COFFEE"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005337867",
+    "field": "grand_total",
+    "gt": "30.25",
+    "pred": 6.0
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005361906",
+    "field": "grand_total",
+    "gt": "27.35",
+    "pred": 1.55
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005361908",
+    "field": "grand_total",
+    "gt": "127.20",
+    "pred": 7.2
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005361923",
+    "field": "grand_total",
+    "gt": "4.20",
+    "pred": 0.24
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005365187",
+    "field": "grand_total",
+    "gt": "31.90",
+    "pred": 1.22
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005433518",
+    "field": "supplier_name",
+    "gt": "UNIHAKKA INTERNATIONAL SDN BHD",
+    "pred": "A03026"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005433543",
+    "field": "supplier_name",
+    "gt": "UNIHAKKA INTERNATIONAL SDN BHD",
+    "pred": "A03052"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005433548",
+    "field": "grand_total",
+    "gt": "33.80",
+    "pred": null
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005433556",
+    "field": "supplier_name",
+    "gt": "YHM AEON TEBRAU CITY",
+    "pred": "A03064"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005433556",
+    "field": "grand_total",
+    "gt": "49.70",
+    "pred": 45.9
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005442322",
+    "field": "supplier_name",
+    "gt": "GRAND COMPANIONS SDN BHD",
+    "pred": "RESTAURANT"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005442322",
+    "field": "grand_total",
+    "gt": "269.40",
+    "pred": 6.0
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005442334",
+    "field": "supplier_name",
+    "gt": "UNIHAKKA INTERNATIONAL SDN BHD",
+    "pred": "A03128"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005442343",
+    "field": "grand_total",
+    "gt": "72.00",
+    "pred": 4.08
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005442366",
+    "field": "supplier_name",
+    "gt": "TRIPLE SIX POINT ENTERPRISE 666",
+    "pred": "A03103"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005442388",
+    "field": "supplier_name",
+    "gt": "CONTENTO",
+    "pred": "A03125"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005444040",
+    "field": "supplier_name",
+    "gt": "BENS INDEPENDENT GROCER SDN. BHD",
+    "pred": "B.I.C."
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005568855",
+    "field": "grand_total",
+    "gt": "140.65",
+    "pred": 28.35
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005568866",
+    "field": "invoice_date",
+    "gt": "2017-08-20",
+    "pred": "2017-09-03"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005568866",
+    "field": "grand_total",
+    "gt": "5.05",
+    "pred": 0.56
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005568887",
+    "field": "invoice_date",
+    "gt": "2017-04-26",
+    "pred": "2017-04-20"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005568892",
+    "field": "invoice_date",
+    "gt": "2017-09-18",
+    "pred": null
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005568894",
+    "field": "invoice_date",
+    "gt": "2017-01-17",
+    "pred": null
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005568895",
+    "field": "invoice_date",
+    "gt": "2017-09-13",
+    "pred": null
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005582745",
+    "field": "grand_total",
+    "gt": "150.00",
+    "pred": 6.0
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005587261",
+    "field": "grand_total",
+    "gt": "30.00",
+    "pred": 1.7
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005605287",
+    "field": "grand_total",
+    "gt": "12.25",
+    "pred": 0.7
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005663274",
+    "field": "supplier_name",
+    "gt": "LIM SENG THO HARDWARE TRADING",
+    "pred": ": C"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005663274",
+    "field": "grand_total",
+    "gt": "10.50",
+    "pred": 15.0
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005663300",
+    "field": "grand_total",
+    "gt": "7.00",
+    "pred": 10.0
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005663309",
+    "field": "invoice_date",
+    "gt": "2018-02-01",
+    "pred": null
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005663309",
+    "field": "grand_total",
+    "gt": "5.30",
+    "pred": 0.3
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005663310",
+    "field": "supplier_name",
+    "gt": "LIM SENG THO HARDWARE TRADING",
+    "pred": "C 31802013."
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005663310",
+    "field": "grand_total",
+    "gt": "8.40",
+    "pred": 12.0
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005663323",
+    "field": "grand_total",
+    "gt": "848.00",
+    "pred": 48.0
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005675103",
+    "field": "grand_total",
+    "gt": "100.17",
+    "pred": 5.67
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005675104",
+    "field": "supplier_name",
+    "gt": "SYARIKAT PERNIAGAAN GIN KEE",
+    "pred": "ol oll"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005675104",
+    "field": "grand_total",
+    "gt": "190.80",
+    "pred": 10.8
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005675914",
+    "field": "invoice_date",
+    "gt": "2017-11-10",
+    "pred": "2017-01-10"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005675914",
+    "field": "grand_total",
+    "gt": "67.85",
+    "pred": 3.84
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005676534",
+    "field": "grand_total",
+    "gt": "72.08",
+    "pred": 4.08
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005676535",
+    "field": "grand_total",
+    "gt": "89.04",
+    "pred": 5.04
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005676537",
+    "field": "grand_total",
+    "gt": "94.34",
+    "pred": 5.34
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005676542",
+    "field": "grand_total",
+    "gt": "10.60",
+    "pred": 0.6
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005676548",
+    "field": "grand_total",
+    "gt": "11.13",
+    "pred": 0.63
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005677327",
+    "field": "grand_total",
+    "gt": "36.04",
+    "pred": 2.04
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005677333",
+    "field": "grand_total",
+    "gt": "101.76",
+    "pred": 5.76
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005677336",
+    "field": "grand_total",
+    "gt": "22.26",
+    "pred": 1.26
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005677337",
+    "field": "grand_total",
+    "gt": "94.13",
+    "pred": 5.33
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005705727",
+    "field": "grand_total",
+    "gt": "38.15",
+    "pred": 2.16
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005705729",
+    "field": "grand_total",
+    "gt": "94.60",
+    "pred": 5.36
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005705759",
+    "field": "grand_total",
+    "gt": "109.90",
+    "pred": 2.0
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005705784",
+    "field": "grand_total",
+    "gt": "48.00",
+    "pred": 2.72
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005710963",
+    "field": "supplier_name",
+    "gt": "TS TOOLS HARDWARE & MACHINERY SDN BHD",
+    "pred": "TS TOLSHARIAARE & NACHIEERY SIR IHD"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005710963",
+    "field": "invoice_date",
+    "gt": "2018-03-21",
+    "pred": null
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005710963",
+    "field": "grand_total",
+    "gt": "7.40",
+    "pred": 0.42
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005715455",
+    "field": "supplier_name",
+    "gt": "99 SPEED MART S/B",
+    "pred": "99 5PEED MAPT S/B (519537-X)"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005719823",
+    "field": "supplier_name",
+    "gt": "AA PHARMACY",
+    "pred": "SIMPLIFIED"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005719823",
+    "field": "grand_total",
+    "gt": "46.20",
+    "pred": 1.26
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005719855",
+    "field": "supplier_name",
+    "gt": "CPI ROCKU SDN. BHD.",
+    "pred": "ROCKU YAKINIKU"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005719857",
+    "field": "supplier_name",
+    "gt": "ALI BABA INTERNATIONAL SDN BHD",
+    "pred": "Salon Du Chocolat"
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005719863",
+    "field": "grand_total",
+    "gt": "77.40",
+    "pred": 40.0
+  },
+  {
+    "dataset": "jsdnrs/ICDAR2019-SROIE",
+    "record_id": "sroie_X51005719895",
+    "field": "grand_total",
+    "gt": "34.80",
+    "pred": 6.0
+  }
+]

@@ -1,0 +1,37 @@
+# LoanTrack Phase 11 — V2 Mobile-Photo Preprocessing Configuration
+# Status: Candidate V2 (V1 original pipeline preserved untouched)
+
+version: "v2.0"
+default_ocr_engine: "paddleocr_ppocrv5_mobile_cpu"
+
+quality_gate:
+  min_resolution_px: 400
+  min_laplacian_var: 80.0
+  min_contrast_std: 25.0
+  min_brightness: 45.0
+  max_brightness: 235.0
+  skew_threshold_deg: 1.5
+  perspective_check_enabled: true
+
+preprocessing:
+  # Selected from Phase 11 controlled val benchmark (F_deskew: 0/13 -> 13/13 on failed val photos)
+  strategy: "F_deskew"
+  deskew:
+    enabled: true
+    min_angle_deg: 0.6
+    max_angle_deg: 15.0
+    interpolation: "INTER_CUBIC"
+    border_mode: "BORDER_REPLICATE"
+  perspective_warp:
+    # Disabled by default unless 4-corner document contour >= min_area_ratio is reliably detected
+    enabled: false
+    min_area_ratio: 0.25
+  contrast_clahe:
+    # Not enabled by default (C_clahe scored 0/13 without deskew and slightly reduced token count)
+    enabled: false
+  denoise:
+    enabled: false
+  adaptive_threshold:
+    enabled: false
+  upscale:
+    enabled: false

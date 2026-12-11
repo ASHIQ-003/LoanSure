@@ -1,0 +1,49 @@
+{
+  "n_docs": 200,
+  "router_macro_f1": 0.941,
+  "router_ms_per_doc": 92.7,
+  "labels": [
+    "FLAT_SCAN",
+    "FOLDED_RECEIPT",
+    "MOBILE_INVOICE_PHOTO",
+    "STRUCTURED_INVOICE",
+    "THERMAL_RECEIPT"
+  ],
+  "confusion_matrix": [
+    [
+      22,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      92,
+      5,
+      0,
+      1
+    ],
+    [
+      2,
+      2,
+      34,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      29,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      11
+    ]
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "A_original": {
+    "gt_items": 13,
+    "extracted_items": 0,
+    "item_recall_proxy": 0.0,
+    "avg_tokens": 56.6,
+    "avg_ms_per_doc": 2453.48
+  },
+  "B_grayscale": {
+    "gt_items": 13,
+    "extracted_items": 0,
+    "item_recall_proxy": 0.0,
+    "avg_tokens": 56.2,
+    "avg_ms_per_doc": 2415.26
+  },
+  "C_clahe": {
+    "gt_items": 13,
+    "extracted_items": 0,
+    "item_recall_proxy": 0.0,
+    "avg_tokens": 54.4,
+    "avg_ms_per_doc": 2462.71
+  },
+  "D_adaptive_thresh": {
+    "gt_items": 13,
+    "extracted_items": 0,
+    "item_recall_proxy": 0.0,
+    "avg_tokens": 56.2,
+    "avg_ms_per_doc": 2347.82
+  },
+  "E_denoise": {
+    "gt_items": 13,
+    "extracted_items": 0,
+    "item_recall_proxy": 0.0,
+    "avg_tokens": 56.8,
+    "avg_ms_per_doc": 2634.15
+  },
+  "F_deskew": {
+    "gt_items": 13,
+    "extracted_items": 13,
+    "item_recall_proxy": 1.0,
+    "avg_tokens": 56.2,
+    "avg_ms_per_doc": 2686.35
+  },
+  "G_perspective_deskew_clahe": {
+    "gt_items": 13,
+    "extracted_items": 13,
+    "item_recall_proxy": 1.0,
+    "avg_tokens": 54.4,
+    "avg_ms_per_doc": 2605.77
+  },
+  "H_upscale_deskew": {
+    "gt_items": 13,
+    "extracted_items": 13,
+    "item_recall_proxy": 1.0,
+    "avg_tokens": 59.4,
+    "avg_ms_per_doc": 3083.0
+  }
+}

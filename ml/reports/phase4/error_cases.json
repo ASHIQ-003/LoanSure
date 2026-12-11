@@ -1,0 +1,546 @@
+[
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "housekeeping services",
+    "true_category": "repairs_maintenance",
+    "raw_pred": "unknown_unclear",
+    "confidence": 0.2555,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "corrugated carton box",
+    "true_category": "transportation_logistics",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.3864,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "chunkchicken",
+    "true_category": "unknown_unclear",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.6198,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "saltedpeanuts",
+    "true_category": "unknown_unclear",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.441,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "milk cream separator 100 lph",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.5791,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "air compressor 50 l 2 hp",
+    "true_category": "machinery_equipment",
+    "raw_pred": "repairs_maintenance",
+    "confidence": 0.4116,
+    "abstained_pred": "repairs_maintenance"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "hydraulic two-wheeler lift ramp",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.5433,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "knapsack battery sprayer 16 l",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.5524,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "led shop tube lights and fixtures 10 pcs",
+    "true_category": "furniture_fixtures",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.2808,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "sewing machine bobbins and needles pack",
+    "true_category": "tools_accessories",
+    "raw_pred": "machinery_equipment",
+    "confidence": 0.5132,
+    "abstained_pred": "machinery_equipment"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "commercial electricity bill bescom",
+    "true_category": "rent_utilities",
+    "raw_pred": "machinery_equipment",
+    "confidence": 0.774,
+    "abstained_pred": "machinery_equipment"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "three phase power connection bill",
+    "true_category": "rent_utilities",
+    "raw_pred": "machinery_equipment",
+    "confidence": 0.3434,
+    "abstained_pred": "machinery_equipment"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "led glow sign board for tailoring shop",
+    "true_category": "marketing_services",
+    "raw_pred": "tools_accessories",
+    "confidence": 0.4635,
+    "abstained_pred": "tools_accessories"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "visiting cards and pamphlet printing 1000 pcs",
+    "true_category": "marketing_services",
+    "raw_pred": "tools_accessories",
+    "confidence": 0.2845,
+    "abstained_pred": "tools_accessories"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "wall mounted first aid medical box",
+    "true_category": "other_approved_expenses",
+    "raw_pred": "furniture_fixtures",
+    "confidence": 0.2677,
+    "abstained_pred": "furniture_fixtures"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "waste bin and cleaning broom set",
+    "true_category": "other_approved_expenses",
+    "raw_pred": "tools_accessories",
+    "confidence": 0.2871,
+    "abstained_pred": "tools_accessories"
+  },
+  {
+    "model": "TF-IDF + LogisticRegression",
+    "description": "material supply",
+    "true_category": "unknown_unclear",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.2881,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "housekeeping services",
+    "true_category": "repairs_maintenance",
+    "raw_pred": "marketing_services",
+    "confidence": 0.3422,
+    "abstained_pred": "marketing_services"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "corrugated carton box",
+    "true_category": "transportation_logistics",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.3448,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "chunkchicken",
+    "true_category": "unknown_unclear",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.4645,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "saltedpeanuts",
+    "true_category": "unknown_unclear",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.4005,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "milk cream separator 100 lph",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.4984,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "air compressor 50 l 2 hp",
+    "true_category": "machinery_equipment",
+    "raw_pred": "repairs_maintenance",
+    "confidence": 0.5595,
+    "abstained_pred": "repairs_maintenance"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "hydraulic two-wheeler lift ramp",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.4427,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "knapsack battery sprayer 16 l",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.4701,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "led shop tube lights and fixtures 10 pcs",
+    "true_category": "furniture_fixtures",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.285,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "sewing machine bobbins and needles pack",
+    "true_category": "tools_accessories",
+    "raw_pred": "machinery_equipment",
+    "confidence": 0.4949,
+    "abstained_pred": "machinery_equipment"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "chrome vanadium spanner set 12 pcs",
+    "true_category": "tools_accessories",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.1976,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "commercial electricity bill bescom",
+    "true_category": "rent_utilities",
+    "raw_pred": "machinery_equipment",
+    "confidence": 0.5955,
+    "abstained_pred": "machinery_equipment"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "three phase power connection bill",
+    "true_category": "rent_utilities",
+    "raw_pred": "machinery_equipment",
+    "confidence": 0.3566,
+    "abstained_pred": "machinery_equipment"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "led glow sign board for tailoring shop",
+    "true_category": "marketing_services",
+    "raw_pred": "tools_accessories",
+    "confidence": 0.3417,
+    "abstained_pred": "tools_accessories"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "wall mounted first aid medical box",
+    "true_category": "other_approved_expenses",
+    "raw_pred": "furniture_fixtures",
+    "confidence": 0.4284,
+    "abstained_pred": "furniture_fixtures"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "waste bin and cleaning broom set",
+    "true_category": "other_approved_expenses",
+    "raw_pred": "tools_accessories",
+    "confidence": 0.2484,
+    "abstained_pred": "tools_accessories"
+  },
+  {
+    "model": "TF-IDF + LinearSVM (Calibrated)",
+    "description": "material supply",
+    "true_category": "unknown_unclear",
+    "raw_pred": "rent_utilities",
+    "confidence": 0.3417,
+    "abstained_pred": "rent_utilities"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "housekeeping services",
+    "true_category": "repairs_maintenance",
+    "raw_pred": "marketing_services",
+    "confidence": 0.3549,
+    "abstained_pred": "marketing_services"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "corrugated carton box",
+    "true_category": "transportation_logistics",
+    "raw_pred": "other_approved_expenses",
+    "confidence": 0.1769,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "chunkchicken",
+    "true_category": "unknown_unclear",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.1969,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "saltedpeanuts",
+    "true_category": "unknown_unclear",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.1496,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "garlicnaan",
+    "true_category": "raw_materials_inventory",
+    "raw_pred": "furniture_fixtures",
+    "confidence": 0.1289,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "frenchfries",
+    "true_category": "raw_materials_inventory",
+    "raw_pred": "tools_accessories",
+    "confidence": 0.1379,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "milk cream separator 100 lph",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.2179,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "air compressor 50 l 2 hp",
+    "true_category": "machinery_equipment",
+    "raw_pred": "repairs_maintenance",
+    "confidence": 0.5108,
+    "abstained_pred": "repairs_maintenance"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "hydraulic two-wheeler lift ramp",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.2938,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "knapsack battery sprayer 16 l",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.1974,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "mustard oil 15 l tin",
+    "true_category": "raw_materials_inventory",
+    "raw_pred": "machinery_equipment",
+    "confidence": 0.1399,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "led shop tube lights and fixtures 10 pcs",
+    "true_category": "furniture_fixtures",
+    "raw_pred": "tools_accessories",
+    "confidence": 0.2203,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "iron almirah storage cabinet",
+    "true_category": "furniture_fixtures",
+    "raw_pred": "rent_utilities",
+    "confidence": 0.1786,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "sewing machine bobbins and needles pack",
+    "true_category": "tools_accessories",
+    "raw_pred": "machinery_equipment",
+    "confidence": 0.5019,
+    "abstained_pred": "machinery_equipment"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "commercial electricity bill bescom",
+    "true_category": "rent_utilities",
+    "raw_pred": "machinery_equipment",
+    "confidence": 0.5211,
+    "abstained_pred": "machinery_equipment"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "three phase power connection bill",
+    "true_category": "rent_utilities",
+    "raw_pred": "machinery_equipment",
+    "confidence": 0.2222,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "led glow sign board for tailoring shop",
+    "true_category": "marketing_services",
+    "raw_pred": "tools_accessories",
+    "confidence": 0.3537,
+    "abstained_pred": "tools_accessories"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "wall mounted first aid medical box",
+    "true_category": "other_approved_expenses",
+    "raw_pred": "furniture_fixtures",
+    "confidence": 0.3611,
+    "abstained_pred": "furniture_fixtures"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "waste bin and cleaning broom set",
+    "true_category": "other_approved_expenses",
+    "raw_pred": "tools_accessories",
+    "confidence": 0.3051,
+    "abstained_pred": "tools_accessories"
+  },
+  {
+    "model": "TF-IDF + ComplementNB",
+    "description": "material supply",
+    "true_category": "unknown_unclear",
+    "raw_pred": "rent_utilities",
+    "confidence": 0.2926,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "housekeeping services",
+    "true_category": "repairs_maintenance",
+    "raw_pred": "unknown_unclear",
+    "confidence": 0.2185,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "corrugated carton box",
+    "true_category": "transportation_logistics",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.3273,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "saltedpeanuts",
+    "true_category": "unknown_unclear",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.5979,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "garlicnaan",
+    "true_category": "raw_materials_inventory",
+    "raw_pred": "unknown_unclear",
+    "confidence": 0.4762,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "frenchfries",
+    "true_category": "raw_materials_inventory",
+    "raw_pred": "unknown_unclear",
+    "confidence": 0.5562,
+    "abstained_pred": "unknown_unclear"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "milk cream separator 100 lph",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.4375,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "hydraulic two-wheeler lift ramp",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.4438,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "knapsack battery sprayer 16 l",
+    "true_category": "machinery_equipment",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.2728,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "led shop tube lights and fixtures 10 pcs",
+    "true_category": "furniture_fixtures",
+    "raw_pred": "tools_accessories",
+    "confidence": 0.2814,
+    "abstained_pred": "tools_accessories"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "sewing machine bobbins and needles pack",
+    "true_category": "tools_accessories",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.3119,
+    "abstained_pred": "raw_materials_inventory"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "three phase power connection bill",
+    "true_category": "rent_utilities",
+    "raw_pred": "machinery_equipment",
+    "confidence": 0.3045,
+    "abstained_pred": "machinery_equipment"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "led glow sign board for tailoring shop",
+    "true_category": "marketing_services",
+    "raw_pred": "furniture_fixtures",
+    "confidence": 0.2831,
+    "abstained_pred": "furniture_fixtures"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "wall mounted first aid medical box",
+    "true_category": "other_approved_expenses",
+    "raw_pred": "furniture_fixtures",
+    "confidence": 0.2279,
+    "abstained_pred": "furniture_fixtures"
+  },
+  {
+    "model": "SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression",
+    "description": "material supply",
+    "true_category": "unknown_unclear",
+    "raw_pred": "raw_materials_inventory",
+    "confidence": 0.41,
+    "abstained_pred": "raw_materials_inventory"
+  }
+]

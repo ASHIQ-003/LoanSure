@@ -1,0 +1,106 @@
+{
+  "total_records": 250,
+  "train_n": 175,
+  "val_n": 75,
+  "class_counts": {
+    "FOLDED_RECEIPT": 100,
+    "MOBILE_INVOICE_PHOTO": 60,
+    "STRUCTURED_INVOICE": 42,
+    "FLAT_SCAN": 37,
+    "THERMAL_RECEIPT": 11
+  },
+  "val_macro_f1": {
+    "rule_based": 0.2299,
+    "logreg": 0.8447,
+    "random_forest": 0.9703
+  },
+  "labels": [
+    "FLAT_SCAN",
+    "FOLDED_RECEIPT",
+    "MOBILE_INVOICE_PHOTO",
+    "STRUCTURED_INVOICE",
+    "THERMAL_RECEIPT"
+  ],
+  "rf_confusion_matrix": [
+    [
+      11,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      31,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      16,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      9,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      5
+    ]
+  ],
+  "rf_classification_report": {
+    "FLAT_SCAN": {
+      "precision": 0.9166666666666666,
+      "recall": 1.0,
+      "f1-score": 0.9565217391304348,
+      "support": 11.0
+    },
+    "FOLDED_RECEIPT": {
+      "precision": 1.0,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.9538461538461539,
+      "support": 34.0
+    },
+    "MOBILE_INVOICE_PHOTO": {
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1-score": 0.9411764705882353,
+      "support": 16.0
+    },
+    "STRUCTURED_INVOICE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "THERMAL_RECEIPT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5.0
+    },
+    "accuracy": 0.96,
+    "macro avg": {
+      "precision": 0.961111111111111,
+      "recall": 0.9823529411764707,
+      "f1-score": 0.9703088727129648,
+      "support": 75.0
+    },
+    "weighted avg": {
+      "precision": 0.9640740740740739,
+      "recall": 0.96,
+      "f1-score": 0.960151091874877,
+      "support": 75.0
+    }
+  }
+}

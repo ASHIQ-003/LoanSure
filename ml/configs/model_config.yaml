@@ -1,0 +1,48 @@
+project: "LoanTrack"
+seed: 42
+hardware:
+  target_gpu: "NVIDIA GeForce RTX 3050 Laptop GPU (4GB VRAM)"
+  system_ram_gb: 16
+  batch_size_ocr: 1
+  batch_size_embeddings: 16
+  cpu_fallback: true
+  cache_dir_recommendation: "D:/LoanTrack_cache"
+
+ocr:
+  candidates:
+    - name: "paddleocr_ppocrv5_mobile"
+      lang: "en"
+      use_gpu: false
+    - name: "paddleocr_ppocrv4_mobile"
+      lang: "en"
+      use_gpu: false
+    - name: "easyocr_en"
+      lang: ["en"]
+      gpu: false
+
+classification:
+  models:
+    - "tfidf_logreg"
+    - "tfidf_linear_svm"
+    - "sentence_transformer_logreg"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  abstention_confidence_threshold: 0.45
+
+purpose_matching:
+  thresholds:
+    aligned_min_sim: 0.72
+    possibly_aligned_min_sim: 0.48
+    max_budget_overage_ratio: 1.0
+
+duplicate_detection:
+  phash_hamming_threshold: 8
+  text_similarity_threshold: 0.85
+
+review_priority:
+  note: "Review priority score (0-100) is NOT a fraud probability. Final decision remains with human reviewer."
+  weights:
+    unmatched_item: 35
+    budget_exceeded: 25
+    duplicate_signal: 30
+    arithmetic_mismatch: 20
+    low_ocr_confidence: 15

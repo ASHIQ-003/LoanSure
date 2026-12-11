@@ -1,0 +1,69 @@
+{
+  "by_layout": {
+    "classic": {
+      "n": 30,
+      "total_ok": 30,
+      "inv_ok": 30,
+      "li_extracted": 100,
+      "li_gt": 112,
+      "total_acc": 1.0,
+      "inv_acc": 1.0
+    },
+    "minimal": {
+      "n": 35,
+      "total_ok": 34,
+      "inv_ok": 34,
+      "li_extracted": 126,
+      "li_gt": 147,
+      "total_acc": 0.9714,
+      "inv_acc": 0.9714
+    },
+    "thermal": {
+      "n": 19,
+      "total_ok": 17,
+      "inv_ok": 15,
+      "li_extracted": 68,
+      "li_gt": 78,
+      "total_acc": 0.8947,
+      "inv_acc": 0.7895
+    },
+    "handwritten": {
+      "n": 16,
+      "total_ok": 15,
+      "inv_ok": 12,
+      "li_extracted": 48,
+      "li_gt": 59,
+      "total_acc": 0.9375,
+      "inv_acc": 0.75
+    }
+  },
+  "by_level": {
+    "clean": {
+      "n": 34,
+      "total_ok": 34,
+      "inv_ok": 33,
+      "li_extracted": 127,
+      "li_gt": 127,
+      "total_acc": 1.0,
+      "inv_acc": 0.9706
+    },
+    "photo": {
+      "n": 38,
+      "total_ok": 34,
+      "inv_ok": 32,
+      "li_extracted": 100,
+      "li_gt": 150,
+      "total_acc": 0.8947,
+      "inv_acc": 0.8421
+    },
+    "scan": {
+      "n": 28,
+      "total_ok": 28,
+      "inv_ok": 26,
+      "li_extracted": 115,
+      "li_gt": 119,
+      "total_acc": 1.0,
+      "inv_acc": 0.9286
+    }
+  }
+}

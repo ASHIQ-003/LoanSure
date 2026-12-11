@@ -1,0 +1,32 @@
+{
+  "A_original": {
+    "desc_precision": 0.3058,
+    "desc_recall": 0.2782,
+    "desc_f1": 0.2913,
+    "desc_tp_gt": "37/133",
+    "grand_total_acc": 0.0,
+    "grand_total_tp_gt": "0/14",
+    "warped_count": 0,
+    "avg_ms_per_doc": 1911.3
+  },
+  "B_deskew_only": {
+    "desc_precision": 0.3248,
+    "desc_recall": 0.2857,
+    "desc_f1": 0.304,
+    "desc_tp_gt": "38/133",
+    "grand_total_acc": 0.0,
+    "grand_total_tp_gt": "0/14",
+    "warped_count": 0,
+    "avg_ms_per_doc": 2166.2
+  },
+  "C_perspective_only": {
+    "desc_precision": 0.3058,
+    "desc_recall": 0.2782,
+    "desc_f1": 0.2913,
+    "desc_tp_gt": "37/133",
+    "grand_total_acc": 0.0,
+    "grand_total_tp_gt": "0/14",
+    "warped_count": 0,
+    "avg_ms_per_doc": 1908.2
+  }
+}

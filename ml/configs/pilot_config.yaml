@@ -1,0 +1,22 @@
+# LoanTrack Controlled Pilot Mode Configuration
+# Decision-support only: no automated loan rejection, fraud accusation, or financial enforcement.
+
+mode: "CONTROLLED_PILOT"
+decision_support_only: true
+allow_auto_verify: false
+allow_auto_reject: false
+allow_auto_fraud_label: false
+
+data_separation:
+  demo_mode_enabled: false
+  pilot_db_path: "ml/data/loantrack_pilot.db"
+  demo_db_path: "ml/data/loantrack.db"
+  require_is_synthetic_flag: true
+
+pinned_model_versions:
+  ocr: "PaddleOCR PP-OCRv5 Mobile CPU"
+  document_router: "ml/models/v4/document_router/rf_router.joblib"
+  table_extraction: "v3_table_intelligence"
+  purchase_classifier: "ml/models/v2/purchase_classifier/st_logreg_v2.joblib"
+  purpose_matcher: "hybrid_matcher_v2"
+  duplicate_detector: "hybrid_duplicate_detector_v1"

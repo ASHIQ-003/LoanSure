@@ -1,0 +1,5 @@
+model_name,val_macro_f1,test_accuracy,test_macro_precision,test_macro_recall,test_macro_f1,test_weighted_f1,test_top2_accuracy,test_unknown_f1,abstain_min_conf,abstain_test_coverage,abstain_test_precision,latency_ms_per_item,model_size_mb
+TF-IDF + LogisticRegression,0.6667,0.4333,0.2617,0.3117,0.2692,0.3466,0.5333,0.3333,0.2,0.9,0.4074,0.0481,0.4172
+TF-IDF + LinearSVM (Calibrated),0.6633,0.4333,0.355,0.3283,0.3092,0.3722,0.5333,0.4,0.2,0.9333,0.4286,0.1223,1.1034
+TF-IDF + ComplementNB,0.6057,0.3333,0.2978,0.2688,0.2544,0.3144,0.5667,0.4,0.3,0.3667,0.3636,0.0679,0.9442
+SentenceTransformer (all-MiniLM-L6-v2) + LogisticRegression,0.675,0.5333,0.6483,0.4781,0.5204,0.5365,0.8333,0.4444,0.2,0.8333,0.56,1.2868,0.0165

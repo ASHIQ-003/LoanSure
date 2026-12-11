@@ -1,0 +1,2 @@
+annotation_id,pilot_record_id,document_id_pseudo,line_item_index,purchase_description,model_predicted_category,model_cls_confidence,human_category,human_cls_status,model_matching_status,human_matching_status,override_reason,reviewer_id_pseudo,second_reviewer_id_pseudo,disagreement_flag,adjudicated_category,adjudicated_matching_status,adjudicator_id_pseudo,is_synthetic_demo,dataset_version
+ANN-P-001,PILOT-001,DOC-P-001,0,Industrial lockstitch sewing machine,machinery_equipment,0.91,machinery_equipment,CONFIRMED,ALIGNED,ALIGNED,,REV-P-01,REV-P-02,FALSE,,,,FALSE,pilot-v1.0

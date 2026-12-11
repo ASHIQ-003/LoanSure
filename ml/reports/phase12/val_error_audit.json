@@ -1,0 +1,749 @@
+{
+  "counts": {
+    "missing_description_or_row_drop": 21,
+    "fully_correct_row": 100,
+    "extra_unmatched_pred_rows": 10,
+    "description_ok_qty_missing": 41,
+    "description_ok_line_total_missing": 9,
+    "description_ok_unit_price_missing": 21,
+    "unit_price_mismatch": 5,
+    "line_total_mismatch": 17,
+    "qty_mismatch": 2
+  },
+  "examples": [
+    {
+      "record_id": "gst_syn_0_00022",
+      "level": "photo",
+      "layout": "classic",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Cement OPC 53 Grade 50kg",
+        "hsn_sac": "2523",
+        "quantity": 20.0,
+        "unit": "BAG",
+        "rate": 432.0,
+        "taxable_value": 8640.0,
+        "gst_rate": 18.0,
+        "cgst_amount": 777.6,
+        "sgst_amount": 777.6,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred_count": 0
+    },
+    {
+      "record_id": "gst_syn_0_00022",
+      "level": "photo",
+      "layout": "classic",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Paracetamol 500mg Strip",
+        "hsn_sac": "3004",
+        "quantity": 100.0,
+        "unit": "STRIP",
+        "rate": 20.0,
+        "taxable_value": 2000.0,
+        "gst_rate": 5.0,
+        "cgst_amount": 50.0,
+        "sgst_amount": 50.0,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred_count": 0
+    },
+    {
+      "record_id": "gst_syn_0_00022",
+      "level": "photo",
+      "layout": "classic",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Leather Shoes",
+        "hsn_sac": "6403",
+        "quantity": 20.0,
+        "unit": "PAIR",
+        "rate": 1255.0,
+        "taxable_value": 25100.0,
+        "gst_rate": 5.0,
+        "cgst_amount": 627.5,
+        "sgst_amount": 627.5,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred_count": 0
+    },
+    {
+      "record_id": "gst_syn_0_00029",
+      "level": "photo",
+      "layout": "thermal",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Housekeeping Services",
+        "hsn_sac": "998533",
+        "quantity": 1.0,
+        "unit": "MONTH",
+        "rate": 40329.71,
+        "taxable_value": 40329.71,
+        "gst_rate": 18.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred_count": 1
+    },
+    {
+      "record_id": "gst_syn_0_00039",
+      "level": "photo",
+      "layout": "classic",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Wireless Mouse",
+        "hsn_sac": "8471",
+        "quantity": 100.0,
+        "unit": "PCS",
+        "rate": 467.0,
+        "taxable_value": 46700.0,
+        "gst_rate": 18.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": 8406.0,
+        "total": null
+      },
+      "pred_count": 0
+    },
+    {
+      "record_id": "gst_syn_0_00039",
+      "level": "photo",
+      "layout": "classic",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Copper Wire 1.5 sq mm 90m",
+        "hsn_sac": "8544",
+        "quantity": 4.0,
+        "unit": "COIL",
+        "rate": 1617.06,
+        "taxable_value": 6468.24,
+        "gst_rate": 18.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": 1164.28,
+        "total": null
+      },
+      "pred_count": 0
+    },
+    {
+      "record_id": "gst_syn_0_00039",
+      "level": "photo",
+      "layout": "classic",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Office Table",
+        "hsn_sac": "9403",
+        "quantity": 10.0,
+        "unit": "PCS",
+        "rate": 5617.34,
+        "taxable_value": 56173.4,
+        "gst_rate": 18.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": 10111.21,
+        "total": null
+      },
+      "pred_count": 0
+    },
+    {
+      "record_id": "gst_syn_0_00087",
+      "level": "scan",
+      "layout": "handwritten",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "Hand Sanitizer 500ml",
+        "hsn_sac": "3808",
+        "quantity": 12.0,
+        "unit": "BTL",
+        "rate": 134.0,
+        "taxable_value": 1608.0,
+        "gst_rate": 18.0,
+        "cgst_amount": 144.72,
+        "sgst_amount": 144.72,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "Hand Sanitizer 500ml",
+        "hsn_sac": "3808",
+        "quantity": null,
+        "unit": "12",
+        "unit_price": 134.0,
+        "discount": null,
+        "tax_pct": 18.0,
+        "tax_amount": 144.72,
+        "line_total": 1608.0,
+        "extraction_confidence": 0.9913,
+        "bbox": [
+          78.0,
+          496.0,
+          1173.0,
+          538.0
+        ],
+        "extraction_method": "column_aligned_table"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00110",
+      "level": "photo",
+      "layout": "minimal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "Housekeeping Services",
+        "hsn_sac": "998533",
+        "quantity": 1.0,
+        "unit": "MONTH",
+        "rate": 21891.0,
+        "taxable_value": 21891.0,
+        "gst_rate": 18.0,
+        "cgst_amount": 1970.19,
+        "sgst_amount": 1970.19,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "Housekeeping Services",
+        "hsn_sac": "998533",
+        "quantity": 1.0,
+        "unit": "MONTH",
+        "unit_price": 21891.0,
+        "discount": null,
+        "tax_pct": null,
+        "tax_amount": null,
+        "line_total": null,
+        "extraction_confidence": 0.9933,
+        "bbox": [
+          111.0,
+          350.0,
+          922.0,
+          388.0
+        ],
+        "extraction_method": "column_aligned_table"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00110",
+      "level": "photo",
+      "layout": "minimal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "Basmati Rice 25kg Bag",
+        "hsn_sac": "1006",
+        "quantity": 2.0,
+        "unit": "BAG",
+        "rate": 1818.96,
+        "taxable_value": 3637.92,
+        "gst_rate": 5.0,
+        "cgst_amount": 90.95,
+        "sgst_amount": 90.95,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "Basmati Rice 25kg Bag",
+        "hsn_sac": "1006",
+        "quantity": 2.0,
+        "unit": "BAG",
+        "unit_price": null,
+        "discount": null,
+        "tax_pct": 21891.0,
+        "tax_amount": null,
+        "line_total": null,
+        "extraction_confidence": 0.9952,
+        "bbox": [
+          109.0,
+          373.0,
+          920.0,
+          410.0
+        ],
+        "extraction_method": "column_aligned_table"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00110",
+      "level": "photo",
+      "layout": "minimal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "Hand Sanitizer 500ml",
+        "hsn_sac": "3808",
+        "quantity": 6.0,
+        "unit": "BTL",
+        "rate": 200.0,
+        "taxable_value": 1200.0,
+        "gst_rate": 18.0,
+        "cgst_amount": 108.0,
+        "sgst_amount": 108.0,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "Hand Sanitizer 500ml",
+        "hsn_sac": "3808",
+        "quantity": 6.0,
+        "unit": null,
+        "unit_price": 1818.96,
+        "discount": null,
+        "tax_pct": 3637.92,
+        "tax_amount": null,
+        "line_total": null,
+        "extraction_confidence": 0.9363,
+        "bbox": [
+          106.0,
+          393.0,
+          921.0,
+          438.0
+        ],
+        "extraction_method": "column_aligned_table"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00117",
+      "level": "clean",
+      "layout": "minimal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "Split AC 1.5 Ton",
+        "hsn_sac": "8415",
+        "quantity": 1.0,
+        "unit": "PCS",
+        "rate": 39941.65,
+        "taxable_value": 39941.65,
+        "gst_rate": 18.0,
+        "cgst_amount": 3594.75,
+        "sgst_amount": 3594.75,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "Split AC 1.5 Ton",
+        "hsn_sac": "8415",
+        "quantity": null,
+        "unit": "1",
+        "unit_price": 39941.65,
+        "discount": null,
+        "tax_pct": 18.0,
+        "tax_amount": 3594.75,
+        "line_total": 39941.65,
+        "extraction_confidence": 0.9996,
+        "bbox": [
+          70.0,
+          501.0,
+          1165.0,
+          528.0
+        ],
+        "extraction_method": "column_aligned_table"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00122",
+      "level": "photo",
+      "layout": "thermal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "TMT Steel Bar 12mm",
+        "hsn_sac": "7214",
+        "quantity": 25.0,
+        "unit": "KG",
+        "rate": 70.0,
+        "taxable_value": 1750.0,
+        "gst_rate": 18.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "TMT Steel Bar 12mm",
+        "hsn_sac": null,
+        "quantity": null,
+        "unit": null,
+        "unit_price": null,
+        "discount": null,
+        "tax_pct": null,
+        "tax_amount": null,
+        "line_total": 1750.0,
+        "extraction_confidence": 0.9963,
+        "bbox": [
+          53.0,
+          296.0,
+          428.0,
+          321.0
+        ],
+        "extraction_method": "heuristic_row_fallback"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00122",
+      "level": "photo",
+      "layout": "thermal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "Hand Sanitizer 500ml",
+        "hsn_sac": "3808",
+        "quantity": 1.0,
+        "unit": "BTL",
+        "rate": 233.0,
+        "taxable_value": 233.0,
+        "gst_rate": 18.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "Hand Sani tizer 500ml",
+        "hsn_sac": null,
+        "quantity": null,
+        "unit": null,
+        "unit_price": null,
+        "discount": null,
+        "tax_pct": null,
+        "tax_amount": null,
+        "line_total": 233.0,
+        "extraction_confidence": 0.9923,
+        "bbox": [
+          56.0,
+          347.0,
+          428.0,
+          376.0
+        ],
+        "extraction_method": "heuristic_row_fallback"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00122",
+      "level": "photo",
+      "layout": "thermal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "Copper Wire 1.5 sq mm 90m",
+        "hsn_sac": "8544",
+        "quantity": 25.0,
+        "unit": "COIL",
+        "rate": 1962.0,
+        "taxable_value": 49050.0,
+        "gst_rate": 18.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "Copper Wire 1.5 sq mm 90m",
+        "hsn_sac": null,
+        "quantity": null,
+        "unit": null,
+        "unit_price": null,
+        "discount": null,
+        "tax_pct": null,
+        "tax_amount": null,
+        "line_total": 49050.0,
+        "extraction_confidence": 0.9738,
+        "bbox": [
+          56.0,
+          395.0,
+          426.0,
+          433.0
+        ],
+        "extraction_method": "heuristic_row_fallback"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00128",
+      "level": "photo",
+      "layout": "classic",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Ball Pen (Box of 50)",
+        "hsn_sac": "9608",
+        "quantity": 3.0,
+        "unit": "BOX",
+        "rate": 374.0,
+        "taxable_value": 1122.0,
+        "gst_rate": 18.0,
+        "cgst_amount": 100.98,
+        "sgst_amount": 100.98,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred_count": 0
+    },
+    {
+      "record_id": "gst_syn_0_00128",
+      "level": "photo",
+      "layout": "classic",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Leather Shoes",
+        "hsn_sac": "6403",
+        "quantity": 1.0,
+        "unit": "PAIR",
+        "rate": 954.0,
+        "taxable_value": 954.0,
+        "gst_rate": 5.0,
+        "cgst_amount": 23.85,
+        "sgst_amount": 23.85,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred_count": 0
+    },
+    {
+      "record_id": "gst_syn_0_00172",
+      "level": "scan",
+      "layout": "thermal",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Hand Sanitizer 500ml",
+        "hsn_sac": "3808",
+        "quantity": 100.0,
+        "unit": "BTL",
+        "rate": 132.0,
+        "taxable_value": 13200.0,
+        "gst_rate": 18.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred_count": 3
+    },
+    {
+      "record_id": "gst_syn_0_00172",
+      "level": "scan",
+      "layout": "thermal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "Leather Shoes",
+        "hsn_sac": "6403",
+        "quantity": 12.0,
+        "unit": "PAIR",
+        "rate": 1169.52,
+        "taxable_value": 14034.24,
+        "gst_rate": 5.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "100 BTL x 132.00 HSN 3808 GST 18% Leather Shoes",
+        "hsn_sac": null,
+        "quantity": null,
+        "unit": null,
+        "unit_price": null,
+        "discount": null,
+        "tax_pct": null,
+        "tax_amount": null,
+        "line_total": 13200.0,
+        "extraction_confidence": 0.992,
+        "bbox": [
+          23.0,
+          368.0,
+          575.0,
+          444.0
+        ],
+        "extraction_method": "column_aligned_table"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00172",
+      "level": "scan",
+      "layout": "thermal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "Masala Tea 1kg",
+        "hsn_sac": "0902",
+        "quantity": 3.0,
+        "unit": "PKT",
+        "rate": 501.0,
+        "taxable_value": 1503.0,
+        "gst_rate": 5.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "PAIR x 1169.52 HSN 6403 GST 5% Masala Tea lkg",
+        "hsn_sac": null,
+        "quantity": null,
+        "unit": null,
+        "unit_price": null,
+        "discount": null,
+        "tax_pct": null,
+        "tax_amount": null,
+        "line_total": 14034.24,
+        "extraction_confidence": 0.9806,
+        "bbox": [
+          21.0,
+          443.0,
+          573.0,
+          523.0
+        ],
+        "extraction_method": "column_aligned_table"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00181",
+      "level": "photo",
+      "layout": "thermal",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Ceiling Fan 1200mm",
+        "hsn_sac": "8414",
+        "quantity": 2.0,
+        "unit": "PCS",
+        "rate": 2284.0,
+        "taxable_value": 4568.0,
+        "gst_rate": 18.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred_count": 2
+    },
+    {
+      "record_id": "gst_syn_0_00181",
+      "level": "photo",
+      "layout": "thermal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "Copper Wire 1.5 sq mm 90m",
+        "hsn_sac": "8544",
+        "quantity": 50.0,
+        "unit": "COIL",
+        "rate": 1890.0,
+        "taxable_value": 94500.0,
+        "gst_rate": 18.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "PCS \u00d7 2284.00 HSN 8414 GST 18% Copper Wire 1.5 sq mm 90m",
+        "hsn_sac": null,
+        "quantity": null,
+        "unit": null,
+        "unit_price": null,
+        "discount": null,
+        "tax_pct": null,
+        "tax_amount": null,
+        "line_total": 4568.0,
+        "extraction_confidence": 0.9861,
+        "bbox": [
+          47.0,
+          285.0,
+          384.0,
+          333.0
+        ],
+        "extraction_method": "column_aligned_table"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00193",
+      "level": "clean",
+      "layout": "minimal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "A4 Copier Paper 75 GSM",
+        "hsn_sac": "4802",
+        "quantity": 1.0,
+        "unit": "REAM",
+        "rate": 282.0,
+        "taxable_value": 282.0,
+        "gst_rate": 12.0,
+        "cgst_amount": 16.92,
+        "sgst_amount": 16.92,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "A4 Copier Paper 75 GSM",
+        "hsn_sac": "4802",
+        "quantity": null,
+        "unit": "1",
+        "unit_price": 282.0,
+        "discount": null,
+        "tax_pct": 12.0,
+        "tax_amount": 16.92,
+        "line_total": 282.0,
+        "extraction_confidence": 0.9965,
+        "bbox": [
+          68.0,
+          538.0,
+          1166.0,
+          567.0
+        ],
+        "extraction_method": "column_aligned_table"
+      }
+    },
+    {
+      "record_id": "gst_syn_0_00232",
+      "level": "scan",
+      "layout": "thermal",
+      "error": "missing_description_or_row_drop",
+      "gt": {
+        "description": "Refined Sunflower Oil 15L",
+        "hsn_sac": "1512",
+        "quantity": 3.0,
+        "unit": "TIN",
+        "rate": 2357.34,
+        "taxable_value": 7072.02,
+        "gst_rate": 5.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred_count": 6
+    },
+    {
+      "record_id": "gst_syn_0_00232",
+      "level": "scan",
+      "layout": "thermal",
+      "error": "numeric_or_column_error",
+      "gt": {
+        "description": "Consulting Services",
+        "hsn_sac": "998311",
+        "quantity": 1.0,
+        "unit": "HRS",
+        "rate": 3795.0,
+        "taxable_value": 3795.0,
+        "gst_rate": 18.0,
+        "cgst_amount": null,
+        "sgst_amount": null,
+        "igst_amount": null,
+        "total": null
+      },
+      "pred": {
+        "description": "TIN x 2,357.34 HSN 1512 GST 5% Consulting Services",
+        "hsn_sac": null,
+        "quantity": null,
+        "unit": null,
+        "unit_price": null,
+        "discount": null,
+        "tax_pct": null,
+        "tax_amount": null,
+        "line_total": 7072.02,
+        "extraction_confidence": 0.9813,
+        "bbox": [
+          25.0,
+          369.0,
+          572.0,
+          448.0
+        ],
+        "extraction_method": "column_aligned_table"
+      }
+    }
+  ]
+}

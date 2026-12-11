@@ -1,0 +1,163 @@
+[
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00022",
+    "field": "invoice_number",
+    "gt": "ST-3822",
+    "pred": "21"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00022",
+    "field": "grand_total",
+    "gt": 38650.0,
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00039",
+    "field": "invoice_number",
+    "gt": "202526/04731",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00039",
+    "field": "grand_total",
+    "gt": 129023.0,
+    "pred": 0.13
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00099",
+    "field": "invoice_date",
+    "gt": "2026-06-20",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00122",
+    "field": "supplier_gstin",
+    "gt": "24JVAFS7659H4ZG",
+    "pred": "36ELKPQ3250U3Z2"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00122",
+    "field": "invoice_number",
+    "gt": "INV/26-27/1553",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00122",
+    "field": "grand_total",
+    "gt": 60219.0,
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00128",
+    "field": "invoice_number",
+    "gt": "4554",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00128",
+    "field": "grand_total",
+    "gt": 2326.0,
+    "pred": 0.34
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00181",
+    "field": "supplier_gstin",
+    "gt": "29NTZCY7368C1ZW",
+    "pred": "29DGLCH5751N1ZE"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00181",
+    "field": "invoice_date",
+    "gt": "2026-03-04",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00288",
+    "field": "grand_total",
+    "gt": 24405.0,
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00302",
+    "field": "grand_total",
+    "gt": 80743.0,
+    "pred": 0.09
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00332",
+    "field": "supplier_gstin",
+    "gt": "32OZGFC9383J3ZB",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00332",
+    "field": "invoice_number",
+    "gt": "INV/25-26/0044",
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00332",
+    "field": "grand_total",
+    "gt": 29271.0,
+    "pred": 8.0
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00342",
+    "field": "invoice_number",
+    "gt": "TI-4039",
+    "pred": "T1-4039"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00367",
+    "field": "invoice_number",
+    "gt": "202526/04666",
+    "pred": "202522/04664"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00367",
+    "field": "invoice_date",
+    "gt": "2025-10-07",
+    "pred": "2025-07-20"
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00367",
+    "field": "grand_total",
+    "gt": 33638.0,
+    "pred": 533632.0
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00398",
+    "field": "grand_total",
+    "gt": 46874.0,
+    "pred": null
+  },
+  {
+    "dataset": "Divya52/indian-gst-invoices",
+    "record_id": "gst_syn_0_00478",
+    "field": "invoice_date",
+    "gt": "2026-07-02",
+    "pred": null
+  }
+]

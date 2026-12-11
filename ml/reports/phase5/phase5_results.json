@@ -1,0 +1,482 @@
+{
+  "comparison": [
+    {
+      "model": "Rule-Based Baseline",
+      "val_macro_f1": 0.8667,
+      "macro_f1": 0.8106,
+      "aligned_precision": 1.0,
+      "false_alignment_rate": 0.0,
+      "abstain_coverage": 0.8333,
+      "accepted_match_precision": 0.8
+    },
+    {
+      "model": "TF-IDF Cosine",
+      "val_macro_f1": 0.7023,
+      "macro_f1": 0.5,
+      "aligned_precision": 1.0,
+      "false_alignment_rate": 0.0,
+      "abstain_coverage": 0.8333,
+      "accepted_match_precision": 0.4
+    },
+    {
+      "model": "SentenceTransformer (MiniLM)",
+      "val_macro_f1": 0.8333,
+      "macro_f1": 0.7595,
+      "aligned_precision": 1.0,
+      "false_alignment_rate": 0.0,
+      "abstain_coverage": 0.8333,
+      "accepted_match_precision": 0.7
+    },
+    {
+      "model": "Hybrid Matcher",
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.8106,
+      "aligned_precision": 1.0,
+      "false_alignment_rate": 0.0,
+      "abstain_coverage": 0.8333,
+      "accepted_match_precision": 0.8
+    }
+  ],
+  "rule_test": {
+    "macro_f1": 0.8106,
+    "aligned_precision": 1.0,
+    "false_alignment_rate": 0.0,
+    "abstain_coverage": 0.8333,
+    "accepted_match_precision": 0.8,
+    "per_class": {
+      "ALIGNED": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "POSSIBLY_ALIGNED": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "NOT_MATCHED_TO_PROVIDED_PLAN": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "INSUFFICIENT_INFORMATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        5,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "labels": [
+      "ALIGNED",
+      "POSSIBLY_ALIGNED",
+      "NOT_MATCHED_TO_PROVIDED_PLAN",
+      "INSUFFICIENT_INFORMATION"
+    ]
+  },
+  "tfidf_test": {
+    "macro_f1": 0.5,
+    "aligned_precision": 1.0,
+    "false_alignment_rate": 0.0,
+    "abstain_coverage": 0.8333,
+    "accepted_match_precision": 0.4,
+    "per_class": {
+      "ALIGNED": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.5,
+        "support": 6.0
+      },
+      "POSSIBLY_ALIGNED": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "NOT_MATCHED_TO_PROVIDED_PLAN": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.5,
+        "support": 2.0
+      },
+      "INSUFFICIENT_INFORMATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2,
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "labels": [
+      "ALIGNED",
+      "POSSIBLY_ALIGNED",
+      "NOT_MATCHED_TO_PROVIDED_PLAN",
+      "INSUFFICIENT_INFORMATION"
+    ]
+  },
+  "embedding_test": {
+    "macro_f1": 0.7595,
+    "aligned_precision": 1.0,
+    "false_alignment_rate": 0.0,
+    "abstain_coverage": 0.8333,
+    "accepted_match_precision": 0.7,
+    "per_class": {
+      "ALIGNED": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 6.0
+      },
+      "POSSIBLY_ALIGNED": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1-score": 0.5714285714285714,
+        "support": 2.0
+      },
+      "NOT_MATCHED_TO_PROVIDED_PLAN": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "INSUFFICIENT_INFORMATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        4,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "labels": [
+      "ALIGNED",
+      "POSSIBLY_ALIGNED",
+      "NOT_MATCHED_TO_PROVIDED_PLAN",
+      "INSUFFICIENT_INFORMATION"
+    ]
+  },
+  "hybrid_test": {
+    "macro_f1": 0.8106,
+    "aligned_precision": 1.0,
+    "false_alignment_rate": 0.0,
+    "abstain_coverage": 0.8333,
+    "accepted_match_precision": 0.8,
+    "per_class": {
+      "ALIGNED": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "POSSIBLY_ALIGNED": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "NOT_MATCHED_TO_PROVIDED_PLAN": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "INSUFFICIENT_INFORMATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        5,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "labels": [
+      "ALIGNED",
+      "POSSIBLY_ALIGNED",
+      "NOT_MATCHED_TO_PROVIDED_PLAN",
+      "INSUFFICIENT_INFORMATION"
+    ]
+  },
+  "loo_by_activity": {
+    "Agricultural activity": {
+      "n": 8,
+      "rule_macro_f1": 1.0,
+      "tfidf_macro_f1": 0.6667,
+      "embedding_macro_f1": 0.6389,
+      "hybrid_macro_f1": 0.6389
+    },
+    "Dairy business": {
+      "n": 10,
+      "rule_macro_f1": 0.6773,
+      "tfidf_macro_f1": 0.7689,
+      "embedding_macro_f1": 0.7689,
+      "hybrid_macro_f1": 0.7689
+    },
+    "Digital signage and electronics shop": {
+      "n": 3,
+      "rule_macro_f1": 0.4167,
+      "tfidf_macro_f1": 0.1667,
+      "embedding_macro_f1": 0.25,
+      "hybrid_macro_f1": 0.4167
+    },
+    "Poultry business": {
+      "n": 7,
+      "rule_macro_f1": 0.6667,
+      "tfidf_macro_f1": 0.6667,
+      "embedding_macro_f1": 1.0,
+      "hybrid_macro_f1": 1.0
+    },
+    "Repair workshop": {
+      "n": 8,
+      "rule_macro_f1": 0.5,
+      "tfidf_macro_f1": 0.6042,
+      "embedding_macro_f1": 0.8889,
+      "hybrid_macro_f1": 1.0
+    },
+    "Small food business": {
+      "n": 8,
+      "rule_macro_f1": 0.7,
+      "tfidf_macro_f1": 0.5417,
+      "embedding_macro_f1": 0.7,
+      "hybrid_macro_f1": 0.7
+    },
+    "Small grocery store": {
+      "n": 11,
+      "rule_macro_f1": 0.7083,
+      "tfidf_macro_f1": 0.4464,
+      "embedding_macro_f1": 0.8095,
+      "hybrid_macro_f1": 0.8667
+    },
+    "Tailoring business": {
+      "n": 17,
+      "rule_macro_f1": 0.7724,
+      "tfidf_macro_f1": 0.6333,
+      "embedding_macro_f1": 0.7673,
+      "hybrid_macro_f1": 0.8683
+    }
+  },
+  "hybrid_failures_all_72": [
+    {
+      "scenario_id": "MATCH-0005",
+      "split": "train",
+      "activity": "Tailoring business",
+      "purchase": "Polyester sewing thread cones box of 24",
+      "gt": "ALIGNED",
+      "pred": "POSSIBLY_ALIGNED",
+      "score": 0.5355,
+      "signals": [
+        "Plausible relationship to TL-2 ('Fabric and tailoring raw materials', sem_sim=0.323, act_sim=0.190)."
+      ]
+    },
+    {
+      "scenario_id": "MATCH-0012",
+      "split": "test",
+      "activity": "Tailoring business",
+      "purchase": "Gold jewelry bangles",
+      "gt": "NOT_MATCHED_TO_PROVIDED_PLAN",
+      "pred": "POSSIBLY_ALIGNED",
+      "score": 0.4525,
+      "signals": [
+        "Plausible relationship to TL-2 ('Fabric and tailoring raw materials', sem_sim=0.243, act_sim=0.200)."
+      ]
+    },
+    {
+      "scenario_id": "MATCH-0017",
+      "split": "test",
+      "activity": "Small grocery store",
+      "purchase": "Basmati Rice 25kg Bag",
+      "gt": "ALIGNED",
+      "pred": "POSSIBLY_ALIGNED",
+      "score": 0.4464,
+      "signals": [
+        "Plausible relationship to GR-1 ('Grocery inventory grains oil pulses and FMCG stock', sem_sim=0.236, act_sim=0.189)."
+      ]
+    },
+    {
+      "scenario_id": "MATCH-0019",
+      "split": "train",
+      "activity": "Small grocery store",
+      "purchase": "Toor Dal 30kg bag",
+      "gt": "ALIGNED",
+      "pred": "POSSIBLY_ALIGNED",
+      "score": 0.4157,
+      "signals": [
+        "Plausible relationship to GR-1 ('Grocery inventory grains oil pulses and FMCG stock', sem_sim=0.206, act_sim=0.201)."
+      ]
+    },
+    {
+      "scenario_id": "MATCH-0033",
+      "split": "train",
+      "activity": "Dairy business",
+      "purchase": "Chaff cutter machine 2 HP electric",
+      "gt": "POSSIBLY_ALIGNED",
+      "pred": "ALIGNED",
+      "score": 0.5772,
+      "signals": [
+        "Purchase category 'machinery_equipment' matches approved line DY-1.",
+        "Semantic similarity 0.351 with 'Milking machine and milk cream separator' (hybrid=0.577)."
+      ]
+    },
+    {
+      "scenario_id": "MATCH-0035",
+      "split": "train",
+      "activity": "Dairy business",
+      "purchase": "Embroidery machine computerized single head",
+      "gt": "NOT_MATCHED_TO_PROVIDED_PLAN",
+      "pred": "POSSIBLY_ALIGNED",
+      "score": 0.4374,
+      "signals": [
+        "Plausible relationship to DY-1 ('Milking machine and milk cream separator', sem_sim=0.212, act_sim=0.045)."
+      ]
+    },
+    {
+      "scenario_id": "MATCH-0059",
+      "split": "train",
+      "activity": "Small food business",
+      "purchase": "Power tiller 7 HP diesel",
+      "gt": "NOT_MATCHED_TO_PROVIDED_PLAN",
+      "pred": "POSSIBLY_ALIGNED",
+      "score": 0.4689,
+      "signals": [
+        "Plausible relationship to FB-1 ('Commercial gas stove dough kneader and flour mill', sem_sim=0.251, act_sim=0.041)."
+      ]
+    },
+    {
+      "scenario_id": "MATCH-0062",
+      "split": "train",
+      "activity": "Agricultural activity",
+      "purchase": "Submersible water pump 1.5 HP",
+      "gt": "ALIGNED",
+      "pred": "POSSIBLY_ALIGNED",
+      "score": 0.5577,
+      "signals": [
+        "Plausible relationship to AG-1 ('Power tiller water pump and battery sprayer', sem_sim=0.322, act_sim=-0.007)."
+      ]
+    },
+    {
+      "scenario_id": "MATCH-0066",
+      "split": "train",
+      "activity": "Agricultural activity",
+      "purchase": "Mini truck freight charges",
+      "gt": "POSSIBLY_ALIGNED",
+      "pred": "NOT_MATCHED_TO_PROVIDED_PLAN",
+      "score": 0.0787,
+      "signals": [
+        "Low semantic support (max sem_sim=0.079) and no category/synonym match in supplied plan."
+      ]
+    },
+    {
+      "scenario_id": "MATCH-0070",
+      "split": "train",
+      "activity": "Digital signage and electronics shop",
+      "purchase": "Wall mounted garment display stand",
+      "gt": "POSSIBLY_ALIGNED",
+      "pred": "ALIGNED",
+      "score": 0.7584,
+      "signals": [
+        "Purchase category 'furniture_fixtures' matches approved line EL-2.",
+        "Semantic similarity 0.507 with 'Shop counter and display stand' (hybrid=0.758)."
+      ]
+    }
+  ]
+}

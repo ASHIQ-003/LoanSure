@@ -1,0 +1,38 @@
+# Python / ML environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Next.js / Playwright
+web/node_modules/
+web/.next/
+web/out/
+web/test-results/
+web/playwright-report/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!web/.env.example
+
+# Databases, backups & logs
+*.db
+*.sqlite
+*.sqlite3
+backups/
+*.log
+*.tmp
+
+# Raw, interim, uploaded & cached datasets (reproducible via scripts)
+ml/data/raw/
+ml/data/interim/
+ml/data/uploads/
+ml/cache/
+.paddlex/
+huggingface/

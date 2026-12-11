@@ -1,0 +1,44 @@
+version: "1.1"
+description: "Configurable LoanTrack purchase classification taxonomy (domain-agnostic across tailoring, retail, dairy, poultry, repair, food, agriculture)"
+unknown_category: "unknown_unclear"
+categories:
+  - id: "machinery_equipment"
+    label: "Machinery and equipment"
+    description: "Capital production machines, commercial appliances, motors, computers/POS hardware."
+    examples: ["Industrial sewing machine 550W", "Overlock machine", "Milking machine", "Laptop 14 inch i5", "Split AC 1.5 Ton"]
+  - id: "raw_materials_inventory"
+    label: "Raw materials and inventory"
+    description: "Consumable production inputs, fabrics, threads, grains, feed, seeds, and retail stock for resale."
+    examples: ["Cotton fabric rolls", "Basmati Rice 25kg Bag", "Toor Dal", "Poultry feed 50kg", "Refined Sunflower Oil 15L"]
+  - id: "furniture_fixtures"
+    label: "Furniture and fixtures"
+    description: "Worktables, chairs, display racks, storage shelves, shop counters, ceiling fans."
+    examples: ["Cutting table", "Office Table", "Plastic Chair", "Steel storage rack", "Ceiling Fan 1200mm"]
+  - id: "tools_accessories"
+    label: "Tools and accessories"
+    description: "Hand tools, scissors, measuring instruments, small machine attachments, peripherals."
+    examples: ["Tailoring scissors", "Wireless Mouse", "Spanner set 12pc", "Measuring tape", "Digital weighing scale"]
+  - id: "rent_utilities"
+    label: "Rent and utilities"
+    description: "Shop/workshop rent, electricity bill, water charges, internet, commercial LPG/fuel."
+    examples: ["Shop monthly rent", "Commercial electricity bill", "Water utility charges", "Broadband internet bill"]
+  - id: "transportation_logistics"
+    label: "Transportation and logistics"
+    description: "Freight, tempo/truck hire, courier, loading/unloading, packaging cartons for shipping."
+    examples: ["Freight Charges (GTA)", "Tempo transport hire", "Corrugated Carton Box", "Loading and unloading charges"]
+  - id: "repairs_maintenance"
+    label: "Repairs and maintenance"
+    description: "Equipment servicing, annual maintenance contracts, spare parts for repair, motor rewinding."
+    examples: ["Annual Maintenance Contract", "Sewing machine servicing", "Motor rewinding", "Housekeeping Services"]
+  - id: "marketing_services"
+    label: "Marketing and services"
+    description: "Signage, printing, advertising, consulting, accounting, business registration services."
+    examples: ["Consulting Services", "Shop signboard flex banner", "Visiting cards printing", "GST filing service"]
+  - id: "other_approved_expenses"
+    label: "Other approved expenses"
+    description: "General legitimate business supplies/safety items (stationery, sanitizer, first-aid, fire safety)."
+    examples: ["A4 Copier Paper 75 GSM", "Ball Pen (Box of 50)", "Hand Sanitizer 500ml", "Fire extinguisher 4kg"]
+  - id: "unknown_unclear"
+    label: "Unknown or unclear"
+    description: "Abstention class for cryptic POS codes, unreadable OCR fragments, or ambiguous descriptions."
+    examples: ["OPPBT", "-GrA", "Misc item", "Goods", "Commercial machine component"]

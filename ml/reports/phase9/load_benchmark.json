@@ -1,0 +1,47 @@
+{
+  "cold_start_ms": 11192.81,
+  "assessments_concurrency": {
+    "1": {
+      "ok": 1,
+      "wall_ms": 23.06,
+      "avg_req_ms": 21.94,
+      "max_req_ms": 21.94,
+      "rss_mb": 1016.11
+    },
+    "2": {
+      "ok": 2,
+      "wall_ms": 41.01,
+      "avg_req_ms": 38.11,
+      "max_req_ms": 40.08,
+      "rss_mb": 1022.29
+    },
+    "5": {
+      "ok": 5,
+      "wall_ms": 102.12,
+      "avg_req_ms": 92.15,
+      "max_req_ms": 98.22,
+      "rss_mb": 1043.74
+    },
+    "10": {
+      "ok": 10,
+      "wall_ms": 193.63,
+      "avg_req_ms": 167.84,
+      "max_req_ms": 181.38,
+      "rss_mb": 1078.87
+    }
+  },
+  "ocr_concurrency": {
+    "1": {
+      "ok": 1,
+      "wall_ms": 5447.49,
+      "avg_req_ms": 5445.82,
+      "rss_mb": 1079.65
+    },
+    "2": {
+      "ok": 2,
+      "wall_ms": 5810.76,
+      "avg_req_ms": 5798.62,
+      "rss_mb": 1079.86
+    }
+  }
+}

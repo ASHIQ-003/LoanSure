@@ -1,0 +1,19 @@
+{
+  "engine": "easyocr_gpu",
+  "num_docs": 300,
+  "failures": 0,
+  "cer_mean": 0.4451,
+  "wer_mean": 0.7664,
+  "cer_count": 100,
+  "invoice_number_acc": 0.8,
+  "invoice_date_acc": 0.6087,
+  "invoice_total_acc": 0.2534,
+  "vendor_acc": 0.6367,
+  "avg_latency_ms": 1459.09,
+  "median_latency_ms": 1335.68,
+  "p95_latency_ms": 2971.84,
+  "throughput_docs_per_min": 41.12,
+  "peak_process_ram_mb": 6108.99,
+  "peak_torch_or_paddle_vram_mb": 3760.86,
+  "peak_system_vram_mb": 3891.0
+}

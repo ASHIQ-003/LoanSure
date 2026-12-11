@@ -1,0 +1,419 @@
+[
+  {
+    "source_dataset": "Divya52/indian-gst-invoices",
+    "extraction": {
+      "document_id": "gst_syn_0_00022",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "KRISHNA TRADERS",
+          "confidence": 0.9995,
+          "bbox": [
+            56.0,
+            125.0,
+            272.0,
+            174.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": "24NDYCR4067B1ZN",
+          "confidence": 0.9941,
+          "bbox": [
+            60.0,
+            177.0,
+            682.0,
+            218.0
+          ],
+          "method": "regex_gstin",
+          "validation_status": "VALID",
+          "warning": null
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": "21",
+          "confidence": 0.99,
+          "bbox": [
+            61.0,
+            198.0,
+            707.0,
+            237.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "date": {
+          "value": "2026-09-21",
+          "confidence": 0.99,
+          "bbox": [
+            61.0,
+            198.0,
+            707.0,
+            237.0
+          ],
+          "method": "regex_date_fallback",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "INR"
+      },
+      "line_items": [],
+      "financial_summary": {
+        "subtotal": {
+          "value": 35740.0,
+          "confidence": 0.995,
+          "bbox": [
+            87.0,
+            397.0,
+            768.0,
+            443.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "tax": {
+          "value": 0.2,
+          "confidence": 0.9857,
+          "bbox": [
+            527.0,
+            461.0,
+            768.0,
+            490.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "grand_total": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Amount field not detected"
+        }
+      },
+      "validation": {
+        "arithmetic_status": "INSUFFICIENT_DATA",
+        "checks_run": 0,
+        "checks_passed": 0,
+        "budget_status": "NOT_CHECKED",
+        "warnings": []
+      }
+    }
+  },
+  {
+    "source_dataset": "Divya52/indian-gst-invoices",
+    "extraction": {
+      "document_id": "gst_syn_0_00023",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "SHREE STORES",
+          "confidence": 0.9995,
+          "bbox": [
+            162.0,
+            121.0,
+            352.0,
+            154.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": "19GNICP0136A2ZX",
+          "confidence": 0.9677,
+          "bbox": [
+            160.0,
+            171.0,
+            386.0,
+            198.0
+          ],
+          "method": "regex_gstin",
+          "validation_status": "VALID",
+          "warning": null
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": "4366",
+          "confidence": 0.9976,
+          "bbox": [
+            155.0,
+            235.0,
+            890.0,
+            275.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "date": {
+          "value": "2026-06-03",
+          "confidence": 0.9924,
+          "bbox": [
+            154.0,
+            260.0,
+            948.0,
+            309.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "INR"
+      },
+      "line_items": [
+        {
+          "description": "Laptop 14 inch i5",
+          "hsn_sac": "8471",
+          "quantity": 1.0,
+          "unit": "PCS",
+          "unit_price": 52015.0,
+          "discount": null,
+          "tax_pct": 18.0,
+          "tax_amount": 9362.7,
+          "line_total": 52015.0,
+          "extraction_confidence": 0.9329,
+          "bbox": [
+            158.0,
+            387.0,
+            976.0,
+            417.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Basmati Rice 25kg Bag",
+          "hsn_sac": "1006",
+          "quantity": 3.0,
+          "unit": "BAG",
+          "unit_price": 1805.0,
+          "discount": null,
+          "tax_pct": 5.0,
+          "tax_amount": 270.76,
+          "line_total": 5415.0,
+          "extraction_confidence": 0.9675,
+          "bbox": [
+            152.0,
+            413.0,
+            977.0,
+            443.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Masala Tea 1kg",
+          "hsn_sac": "0902",
+          "quantity": 25.0,
+          "unit": "PKT",
+          "unit_price": 496.78,
+          "discount": null,
+          "tax_pct": 5.0,
+          "tax_amount": 620.98,
+          "line_total": 12419.5,
+          "extraction_confidence": 0.9831,
+          "bbox": [
+            152.0,
+            439.0,
+            975.0,
+            470.0
+          ],
+          "extraction_method": "column_aligned_table"
+        }
+      ],
+      "financial_summary": {
+        "subtotal": {
+          "value": 69849.5,
+          "confidence": 0.987,
+          "bbox": [
+            702.0,
+            482.0,
+            977.0,
+            513.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "tax": {
+          "value": 10254.43,
+          "confidence": 0.992,
+          "bbox": [
+            699.0,
+            506.0,
+            975.0,
+            535.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "grand_total": {
+          "value": 80104.0,
+          "confidence": 0.9862,
+          "bbox": [
+            700.0,
+            555.0,
+            975.0,
+            583.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        }
+      },
+      "validation": {
+        "arithmetic_status": "CONSISTENT",
+        "checks_run": 5,
+        "checks_passed": 5,
+        "budget_status": "NOT_CHECKED",
+        "warnings": []
+      }
+    }
+  },
+  {
+    "source_dataset": "Divya52/indian-gst-invoices",
+    "extraction": {
+      "document_id": "gst_syn_0_00029",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "KRISHNA DISTRIBUTORS",
+          "confidence": 0.9998,
+          "bbox": [
+            140.0,
+            36.0,
+            393.0,
+            70.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": "32OGJCX3323U4ZX",
+          "confidence": 0.9819,
+          "bbox": [
+            159.0,
+            81.0,
+            372.0,
+            111.0
+          ],
+          "method": "regex_gstin",
+          "validation_status": "VALID",
+          "warning": null
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": "202526/02459",
+          "confidence": 0.7296,
+          "bbox": [
+            46.0,
+            134.0,
+            466.0,
+            165.0
+          ],
+          "method": "regex_fallback",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "date": {
+          "value": "2026-02-13",
+          "confidence": 0.9997,
+          "bbox": [
+            375.0,
+            149.0,
+            471.0,
+            174.0
+          ],
+          "method": "regex_date_fallback",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "INR"
+      },
+      "line_items": [
+        {
+          "description": "MONTH × 40,329.71 HSN 998533 GST 18%",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 40329.71,
+          "extraction_confidence": 0.9841,
+          "bbox": [
+            46.0,
+            305.0,
+            458.0,
+            345.0
+          ],
+          "extraction_method": "column_aligned_table"
+        }
+      ],
+      "financial_summary": {
+        "subtotal": {
+          "value": 40329.71,
+          "confidence": 0.9964,
+          "bbox": [
+            37.0,
+            369.0,
+            455.0,
+            387.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "tax": {
+          "value": 3629.67,
+          "confidence": 0.994,
+          "bbox": [
+            34.0,
+            406.0,
+            453.0,
+            427.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "grand_total": {
+          "value": 47589.0,
+          "confidence": 0.998,
+          "bbox": [
+            33.0,
+            464.0,
+            450.0,
+            488.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        }
+      },
+      "validation": {
+        "arithmetic_status": "DISCREPANCY_DETECTED",
+        "checks_run": 2,
+        "checks_passed": 1,
+        "budget_status": "NOT_CHECKED",
+        "warnings": [
+          "Subtotal (40329.71) + tax (3629.67) = 43959.38 != grand_total (47589.00)"
+        ]
+      }
+    }
+  }
+]

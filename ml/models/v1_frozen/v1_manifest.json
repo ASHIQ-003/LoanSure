@@ -1,0 +1,38 @@
+{
+  "version": "LoanTrack_ML_V1_FROZEN",
+  "date": "2026-12-11",
+  "artifacts": {
+    "ml/models/purchase_classifier/st_logreg_best.joblib": {
+      "size_bytes": 17281,
+      "sha256": "33fac98e4c7e46bbb62bfb7f4a3da90db23e6b32c1ec69d7431605ab87bad561"
+    },
+    "ml/models/purchase_classifier/best_model_meta.json": {
+      "size_bytes": 718,
+      "sha256": "954a8efe79208894e29b4e3b175cafd65e5ee9a04c1ad20ab4a65d2acdff2f35"
+    },
+    "ml/models/purpose_matching/best_matching_config.json": {
+      "size_bytes": 1445,
+      "sha256": "6c51e2bc5bf5e6d05a26aab2e6df16146e283ffdf8905202f98f073991003d3e"
+    },
+    "ml/models/duplicate_detection/best_duplicate_config.json": {
+      "size_bytes": 116,
+      "sha256": "434ec1ea713aee415daf77fb982d2408b053f4a8b32e80250318ab2d15022732"
+    },
+    "ml/configs/taxonomy.yaml": {
+      "size_bytes": 3124,
+      "sha256": "b36bfa7beb60d2d7a8c226b32127a89f0f98ad8c064aeb098fd306378fb58559"
+    },
+    "ml/configs/matching_config.yaml": {
+      "size_bytes": 510,
+      "sha256": "338923ff61f11ca3a77b991b9ba94f0211383e16b383782e4af0151d839a89d8"
+    },
+    "ml/configs/duplicate_detection.yaml": {
+      "size_bytes": 406,
+      "sha256": "d14ae7dee5bacbcd6dc1bc2a29f6a65eba768e7c953b3c17a315057291f0a22a"
+    },
+    "ml/configs/review_engine.yaml": {
+      "size_bytes": 573,
+      "sha256": "2f36fb23f8e4b75c8725f666d4b97263ab487ea4a062d3fb6eddaac0337111f7"
+    }
+  }
+}

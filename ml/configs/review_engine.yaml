@@ -1,0 +1,20 @@
+version: "1.0"
+note: "Rule-based workflow priority engine. Review priority is NOT a fraud probability. Final decisions remain with authorised human reviewers."
+thresholds:
+  min_ocr_confidence: 0.70
+  low_ocr_confidence_warn: 0.80
+  min_classification_confidence: 0.50
+
+review_statuses:
+  - "READY_FOR_HUMAN_REVIEW"
+  - "ADDITIONAL_INFORMATION_REQUIRED"
+  - "POSSIBLE_DUPLICATE_REVIEW"
+  - "PURPOSE_MISMATCH_REVIEW"
+  - "DOCUMENT_VALIDATION_REVIEW"
+  - "NO_IMMEDIATE_REVIEW_FLAG"
+  - "PROCESSING_FAILED"
+
+priority_levels:
+  - "PRIORITY_1"
+  - "PRIORITY_2"
+  - "PRIORITY_3"

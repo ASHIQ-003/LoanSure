@@ -1,0 +1,21 @@
+# LoanTrack ML — Ignore raw datasets, large model weights, caches, and secrets
+data/raw/
+data/interim/
+data/processed/
+!data/dataset_registry.csv
+!data/dataset_registry.json
+models/checkpoints/
+*.pt
+*.pth
+*.onnx
+*.bin
+*.safetensors
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+mlruns/

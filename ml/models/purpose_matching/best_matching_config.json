@@ -1,0 +1,72 @@
+{
+  "selected_model": "Hybrid Matcher",
+  "aligned_sim": 0.35,
+  "possibly_aligned_sim": 0.2,
+  "min_ocr_confidence": 0.65,
+  "min_cls_confidence": 0.3,
+  "test_metrics": {
+    "macro_f1": 0.8106,
+    "aligned_precision": 1.0,
+    "false_alignment_rate": 0.0,
+    "abstain_coverage": 0.8333,
+    "accepted_match_precision": 0.8,
+    "per_class": {
+      "ALIGNED": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "POSSIBLY_ALIGNED": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "NOT_MATCHED_TO_PROVIDED_PLAN": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "INSUFFICIENT_INFORMATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        5,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "labels": [
+      "ALIGNED",
+      "POSSIBLY_ALIGNED",
+      "NOT_MATCHED_TO_PROVIDED_PLAN",
+      "INSUFFICIENT_INFORMATION"
+    ]
+  }
+}

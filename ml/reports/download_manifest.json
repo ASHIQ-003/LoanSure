@@ -1,0 +1,50 @@
+{
+  "raw_dir": "C:\\LoanTrack_data\\raw",
+  "free_gb_before": 10.3,
+  "downloads": [
+    {
+      "dataset": "Indian HSN & GST Code Catalogues",
+      "status": "FAILED",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "dataset": "Divya52/indian-gst-invoices",
+      "status": "DOWNLOADED",
+      "path": "C:\\LoanTrack_data\\raw\\indian_gst_invoices",
+      "configs": {
+        "synthetic": {
+          "train": 2000
+        },
+        "injection": {
+          "train": 24
+        },
+        "regional": {
+          "train": 40
+        }
+      }
+    },
+    {
+      "dataset": "jsdnrs/ICDAR2019-SROIE",
+      "status": "DOWNLOADED",
+      "path": "C:\\LoanTrack_data\\raw\\sroie",
+      "splits": {
+        "train": 626,
+        "test": 361
+      },
+      "total_rows": 987
+    },
+    {
+      "dataset": "WildReceipt",
+      "status": "DOWNLOADED",
+      "path": "C:\\LoanTrack_data\\raw\\wildreceipt",
+      "size_mb": 176.74,
+      "sha256": "f47646e16033d95c85a0b3a180a39d90cc354a729e51a280211b2fe7cae532bd"
+    },
+    {
+      "dataset": "naver-clova-ix/cord-v2",
+      "status": "FAILED",
+      "error": "An error occurred while generating the dataset"
+    }
+  ],
+  "free_gb_after": 4.12
+}

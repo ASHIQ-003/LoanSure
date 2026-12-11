@@ -1,0 +1,26 @@
+{
+  "cold_start_s": 12.006,
+  "warm_health_ms": 6.52,
+  "single_ocr_upload": {
+    "status": 200,
+    "ms": 6046.89
+  },
+  "concurrent_2_ocr": {
+    "total_ms": 6306.21,
+    "results": [
+      [
+        200,
+        6304.91
+      ],
+      [
+        200,
+        6303.76
+      ]
+    ]
+  },
+  "concurrent_10_assessments": {
+    "total_ms": 585.51,
+    "ok_count": 10
+  },
+  "db_list_query_ms": 25.1
+}

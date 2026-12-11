@@ -1,0 +1,1681 @@
+[
+  {
+    "source_dataset": "Divya52/indian-gst-invoices",
+    "extraction": {
+      "document_id": "gst_syn_0_00000",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "BHARAT TRADERS PVT LTD",
+          "confidence": 0.9986,
+          "bbox": [
+            68.0,
+            69.0,
+            1171.0,
+            104.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": "36GUOCL7121F4Z2",
+          "confidence": 0.9847,
+          "bbox": [
+            67.0,
+            142.0,
+            346.0,
+            165.0
+          ],
+          "method": "regex_gstin",
+          "validation_status": "VALID",
+          "warning": null
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": "3961",
+          "confidence": 0.9669,
+          "bbox": [
+            65.0,
+            226.0,
+            997.0,
+            256.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "date": {
+          "value": "2026-01-27",
+          "confidence": 0.9991,
+          "bbox": [
+            64.0,
+            254.0,
+            1056.0,
+            286.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "INR"
+      },
+      "line_items": [
+        {
+          "description": "Housekeeping Services",
+          "hsn_sac": "998533",
+          "quantity": 2.0,
+          "unit": "MONTH",
+          "unit_price": 15930.0,
+          "discount": null,
+          "tax_pct": 18.0,
+          "tax_amount": 5734.8,
+          "line_total": 31860.0,
+          "extraction_confidence": 0.996,
+          "bbox": [
+            75.0,
+            428.0,
+            1166.0,
+            459.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Ball Pen (Box of 50)",
+          "hsn_sac": "9608",
+          "quantity": 4.0,
+          "unit": "BOX",
+          "unit_price": 346.0,
+          "discount": null,
+          "tax_pct": 18.0,
+          "tax_amount": 249.12,
+          "line_total": 1384.0,
+          "extraction_confidence": 0.9992,
+          "bbox": [
+            73.0,
+            464.0,
+            1166.0,
+            496.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Plastic Chair",
+          "hsn_sac": "9401",
+          "quantity": 1.0,
+          "unit": "PCS",
+          "unit_price": 806.0,
+          "discount": null,
+          "tax_pct": 18.0,
+          "tax_amount": 145.08,
+          "line_total": 806.0,
+          "extraction_confidence": 0.9989,
+          "bbox": [
+            72.0,
+            500.0,
+            1166.0,
+            531.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Masala Tea 1kg",
+          "hsn_sac": "0902",
+          "quantity": 3.0,
+          "unit": "PKT",
+          "unit_price": 518.08,
+          "discount": null,
+          "tax_pct": 5.0,
+          "tax_amount": 77.71,
+          "line_total": 1554.24,
+          "extraction_confidence": 0.998,
+          "bbox": [
+            70.0,
+            535.0,
+            1166.0,
+            567.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Laptop 14 inch i5",
+          "hsn_sac": "8471",
+          "quantity": 2.0,
+          "unit": "PCS",
+          "unit_price": 49582.0,
+          "discount": null,
+          "tax_pct": 18.0,
+          "tax_amount": 17849.52,
+          "line_total": 99164.0,
+          "extraction_confidence": 0.9994,
+          "bbox": [
+            72.0,
+            573.0,
+            1166.0,
+            603.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Ceiling Fan 1200mm",
+          "hsn_sac": "8414",
+          "quantity": 4.0,
+          "unit": "PCS",
+          "unit_price": 2124.0,
+          "discount": null,
+          "tax_pct": 18.0,
+          "tax_amount": 1529.28,
+          "line_total": 8496.0,
+          "extraction_confidence": 0.9965,
+          "bbox": [
+            73.0,
+            609.0,
+            1167.0,
+            639.0
+          ],
+          "extraction_method": "column_aligned_table"
+        }
+      ],
+      "financial_summary": {
+        "subtotal": {
+          "value": 143264.24,
+          "confidence": 0.9996,
+          "bbox": [
+            796.0,
+            663.0,
+            1165.0,
+            692.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "tax": {
+          "value": 25585.51,
+          "confidence": 0.9591,
+          "bbox": [
+            795.0,
+            694.0,
+            1164.0,
+            723.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "grand_total": {
+          "value": 168850.0,
+          "confidence": 0.9955,
+          "bbox": [
+            796.0,
+            757.0,
+            1165.0,
+            787.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        }
+      },
+      "validation": {
+        "arithmetic_status": "CONSISTENT",
+        "checks_run": 8,
+        "checks_passed": 8,
+        "budget_status": "NOT_CHECKED",
+        "warnings": []
+      }
+    }
+  },
+  {
+    "source_dataset": "Divya52/indian-gst-invoices",
+    "extraction": {
+      "document_id": "gst_syn_0_00008",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "SHREE SOLUTIONS",
+          "confidence": 0.9944,
+          "bbox": [
+            127.0,
+            100.0,
+            363.0,
+            138.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": "19KZYCG1000W1Z1",
+          "confidence": 0.9792,
+          "bbox": [
+            126.0,
+            150.0,
+            324.0,
+            182.0
+          ],
+          "method": "regex_gstin",
+          "validation_status": "VALID",
+          "warning": null
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": "733",
+          "confidence": 0.9739,
+          "bbox": [
+            119.0,
+            234.0,
+            747.0,
+            265.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "date": {
+          "value": "2025-04-05",
+          "confidence": 0.9812,
+          "bbox": [
+            118.0,
+            254.0,
+            792.0,
+            288.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "INR"
+      },
+      "line_items": [
+        {
+          "description": "Split AC 1.5 Ton",
+          "hsn_sac": "8415",
+          "quantity": 3.0,
+          "unit": "PCS",
+          "unit_price": 43646.0,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": null,
+          "extraction_confidence": 0.9804,
+          "bbox": [
+            117.0,
+            357.0,
+            879.0,
+            400.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Housekeeping Services",
+          "hsn_sac": "998533",
+          "quantity": 2.0,
+          "unit": "MONTH",
+          "unit_price": 22346.0,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": null,
+          "extraction_confidence": 0.9838,
+          "bbox": [
+            116.0,
+            383.0,
+            876.0,
+            428.0
+          ],
+          "extraction_method": "column_aligned_table"
+        }
+      ],
+      "financial_summary": {
+        "subtotal": {
+          "value": 175630.0,
+          "confidence": 0.9984,
+          "bbox": [
+            610.0,
+            444.0,
+            867.0,
+            478.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "tax": {
+          "value": 44707.2,
+          "confidence": 0.9961,
+          "bbox": [
+            606.0,
+            465.0,
+            866.0,
+            499.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "grand_total": {
+          "value": 220337.0,
+          "confidence": 0.9942,
+          "bbox": [
+            104.0,
+            509.0,
+            861.0,
+            565.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        }
+      },
+      "validation": {
+        "arithmetic_status": "CONSISTENT",
+        "checks_run": 1,
+        "checks_passed": 1,
+        "budget_status": "NOT_CHECKED",
+        "warnings": []
+      }
+    }
+  },
+  {
+    "source_dataset": "Divya52/indian-gst-invoices",
+    "extraction": {
+      "document_id": "gst_syn_0_00013",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "BHARAT INDUSTRIES",
+          "confidence": 0.9827,
+          "bbox": [
+            50.0,
+            78.0,
+            394.0,
+            113.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": "33HSPCS0751U1ZD",
+          "confidence": 0.9822,
+          "bbox": [
+            53.0,
+            146.0,
+            342.0,
+            174.0
+          ],
+          "method": "regex_gstin",
+          "validation_status": "VALID",
+          "warning": null
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": "INV/25-26/0692",
+          "confidence": 0.9994,
+          "bbox": [
+            744.0,
+            217.0,
+            1154.0,
+            250.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "date": {
+          "value": "2026-01-26",
+          "confidence": 0.981,
+          "bbox": [
+            52.0,
+            237.0,
+            1104.0,
+            279.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "INR"
+      },
+      "line_items": [
+        {
+          "description": "Masala Tea 1kg",
+          "hsn_sac": "0902",
+          "quantity": 3.0,
+          "unit": "PKT",
+          "unit_price": 391.0,
+          "discount": null,
+          "tax_pct": 5.0,
+          "tax_amount": 58.65,
+          "line_total": 1173.0,
+          "extraction_confidence": 0.994,
+          "bbox": [
+            63.0,
+            420.0,
+            1158.0,
+            463.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Refined Sunflower Oil",
+          "hsn_sac": "1512",
+          "quantity": 10.0,
+          "unit": null,
+          "unit_price": 1811.32,
+          "discount": null,
+          "tax_pct": 5.0,
+          "tax_amount": 905.66,
+          "line_total": 18113.2,
+          "extraction_confidence": 0.9991,
+          "bbox": [
+            65.0,
+            454.0,
+            1158.0,
+            499.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Laptop 14 inch i5 15L",
+          "hsn_sac": "8471",
+          "quantity": 1.0,
+          "unit": "PCS",
+          "unit_price": 46835.55,
+          "discount": null,
+          "tax_pct": 18.0,
+          "tax_amount": 8430.4,
+          "line_total": 46835.55,
+          "extraction_confidence": 0.9955,
+          "bbox": [
+            102.0,
+            501.0,
+            1159.0,
+            558.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Cotton Shirt 4",
+          "hsn_sac": "6205",
+          "quantity": 10.0,
+          "unit": "PCS",
+          "unit_price": 952.0,
+          "discount": null,
+          "tax_pct": 5.0,
+          "tax_amount": 476.0,
+          "line_total": 9520.0,
+          "extraction_confidence": 0.9982,
+          "bbox": [
+            68.0,
+            539.0,
+            1161.0,
+            593.0
+          ],
+          "extraction_method": "column_aligned_table"
+        }
+      ],
+      "financial_summary": {
+        "subtotal": {
+          "value": 75641.75,
+          "confidence": 0.9775,
+          "bbox": [
+            785.0,
+            603.0,
+            1160.0,
+            634.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "tax": {
+          "value": 9870.71,
+          "confidence": 0.9951,
+          "bbox": [
+            785.0,
+            635.0,
+            1159.0,
+            668.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "grand_total": {
+          "value": 85512.0,
+          "confidence": 0.9966,
+          "bbox": [
+            787.0,
+            698.0,
+            1160.0,
+            731.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        }
+      },
+      "validation": {
+        "arithmetic_status": "CONSISTENT",
+        "checks_run": 6,
+        "checks_passed": 6,
+        "budget_status": "NOT_CHECKED",
+        "warnings": []
+      }
+    }
+  },
+  {
+    "source_dataset": "jsdnrs/ICDAR2019-SROIE",
+    "extraction": {
+      "document_id": "sroie_X00016469670",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "tan chay yee",
+          "confidence": 0.9999,
+          "bbox": [
+            98.0,
+            23.0,
+            312.0,
+            64.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "No GSTIN pattern detected"
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": "PEGIV-1030765",
+          "confidence": 0.941,
+          "bbox": [
+            26.0,
+            324.0,
+            255.0,
+            344.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "date": {
+          "value": "2019-01-15",
+          "confidence": 0.9942,
+          "bbox": [
+            24.0,
+            345.0,
+            328.0,
+            368.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "INR"
+      },
+      "line_items": [
+        {
+          "description": "000000111 KINGS SAFETY SHOES KWD B05",
+          "hsn_sac": null,
+          "quantity": 1.0,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 193.0,
+          "extraction_confidence": 0.9992,
+          "bbox": [
+            22.0,
+            547.0,
+            384.0,
+            591.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "Qty: 1",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 193.0,
+          "extraction_confidence": 0.9945,
+          "bbox": [
+            25.0,
+            611.0,
+            360.0,
+            634.0
+          ],
+          "extraction_method": "column_aligned_table"
+        }
+      ],
+      "financial_summary": {
+        "subtotal": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Amount field not detected"
+        },
+        "tax": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Amount field not detected"
+        },
+        "grand_total": {
+          "value": 193.0,
+          "confidence": 0.998,
+          "bbox": [
+            173.0,
+            697.0,
+            358.0,
+            719.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        }
+      },
+      "validation": {
+        "arithmetic_status": "INSUFFICIENT_DATA",
+        "checks_run": 0,
+        "checks_passed": 0,
+        "budget_status": "NOT_CHECKED",
+        "warnings": []
+      }
+    }
+  },
+  {
+    "source_dataset": "jsdnrs/ICDAR2019-SROIE",
+    "extraction": {
+      "document_id": "sroie_X00016469671",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "tan chay yee",
+          "confidence": 0.9976,
+          "bbox": [
+            114.0,
+            51.0,
+            328.0,
+            92.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "No GSTIN pattern detected"
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": "PEGIV-1030531",
+          "confidence": 0.9724,
+          "bbox": [
+            26.0,
+            322.0,
+            239.0,
+            342.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "date": {
+          "value": "2019-01-02",
+          "confidence": 0.9895,
+          "bbox": [
+            25.0,
+            344.0,
+            317.0,
+            366.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "INR"
+      },
+      "line_items": [
+        {
+          "description": "000000111",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": 170.0,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 170.0,
+          "extraction_confidence": 0.9931,
+          "bbox": [
+            22.0,
+            450.0,
+            317.0,
+            469.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "KINGS SAFETY SHOES KWD 805",
+          "hsn_sac": null,
+          "quantity": 4.0,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": null,
+          "extraction_confidence": 0.9743,
+          "bbox": [
+            23.0,
+            470.0,
+            206.0,
+            507.0
+          ],
+          "extraction_method": "column_aligned_table"
+        }
+      ],
+      "financial_summary": {
+        "subtotal": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Amount field not detected"
+        },
+        "tax": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Amount field not detected"
+        },
+        "grand_total": {
+          "value": 170.0,
+          "confidence": 0.9994,
+          "bbox": [
+            157.0,
+            585.0,
+            316.0,
+            606.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        }
+      },
+      "validation": {
+        "arithmetic_status": "INSUFFICIENT_DATA",
+        "checks_run": 0,
+        "checks_passed": 0,
+        "budget_status": "NOT_CHECKED",
+        "warnings": []
+      }
+    }
+  },
+  {
+    "source_dataset": "jsdnrs/ICDAR2019-SROIE",
+    "extraction": {
+      "document_id": "sroie_X51005200931",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "h02032",
+          "confidence": 0.6746,
+          "bbox": [
+            576.0,
+            194.0,
+            646.0,
+            220.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "No GSTIN pattern detected"
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Invoice number not detected"
+        },
+        "date": {
+          "value": "2018-02-09",
+          "confidence": 0.9897,
+          "bbox": [
+            331.0,
+            458.0,
+            663.0,
+            483.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "MYR"
+      },
+      "line_items": [
+        {
+          "description": "6783 SR CERAMIC CAP",
+          "hsn_sac": null,
+          "quantity": 1809.0,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": null,
+          "extraction_confidence": 0.9781,
+          "bbox": [
+            329.0,
+            543.0,
+            670.0,
+            582.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "2954",
+          "hsn_sac": null,
+          "quantity": 1809.0,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": null,
+          "extraction_confidence": 0.9642,
+          "bbox": [
+            330.0,
+            583.0,
+            670.0,
+            607.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "1760",
+          "hsn_sac": null,
+          "quantity": 1.0,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": null,
+          "extraction_confidence": 0.9121,
+          "bbox": [
+            331.0,
+            628.0,
+            669.0,
+            648.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "3496",
+          "hsn_sac": null,
+          "quantity": 3.0,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": null,
+          "extraction_confidence": 0.8958,
+          "bbox": [
+            329.0,
+            668.0,
+            669.0,
+            690.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "2460",
+          "hsn_sac": null,
+          "quantity": 43.0,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": null,
+          "extraction_confidence": 0.891,
+          "bbox": [
+            329.0,
+            708.0,
+            668.0,
+            733.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "9428",
+          "hsn_sac": null,
+          "quantity": 4.0,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": null,
+          "extraction_confidence": 0.9256,
+          "bbox": [
+            328.0,
+            750.0,
+            669.0,
+            773.0
+          ],
+          "extraction_method": "column_aligned_table"
+        },
+        {
+          "description": "TOT QTY:",
+          "hsn_sac": null,
+          "quantity": 45.0,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": null,
+          "extraction_confidence": 0.9647,
+          "bbox": [
+            365.0,
+            791.0,
+            666.0,
+            810.0
+          ],
+          "extraction_method": "column_aligned_table"
+        }
+      ],
+      "financial_summary": {
+        "subtotal": {
+          "value": 411.5,
+          "confidence": 0.9973,
+          "bbox": [
+            378.0,
+            824.0,
+            663.0,
+            845.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "tax": {
+          "value": 24.69,
+          "confidence": 0.9961,
+          "bbox": [
+            335.0,
+            1072.0,
+            659.0,
+            1093.0
+          ],
+          "method": "label_next_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "grand_total": {
+          "value": 24.69,
+          "confidence": 0.9712,
+          "bbox": [
+            426.0,
+            1098.0,
+            659.0,
+            1118.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        }
+      },
+      "validation": {
+        "arithmetic_status": "DISCREPANCY_DETECTED",
+        "checks_run": 1,
+        "checks_passed": 0,
+        "budget_status": "NOT_CHECKED",
+        "warnings": [
+          "Subtotal (411.50) + tax (24.69) = 436.19 != grand_total (24.69)"
+        ]
+      }
+    }
+  },
+  {
+    "source_dataset": "WildReceipt",
+    "extraction": {
+      "document_id": "wild_0",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "CHO EUN",
+          "confidence": 0.9858,
+          "bbox": [
+            110.0,
+            0.0,
+            232.0,
+            21.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "No GSTIN pattern detected"
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Invoice number not detected"
+        },
+        "date": {
+          "value": "2016-12-30",
+          "confidence": 0.9879,
+          "bbox": [
+            22.0,
+            106.0,
+            307.0,
+            128.0
+          ],
+          "method": "spatial_same_row",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "USD"
+      },
+      "line_items": [],
+      "financial_summary": {
+        "subtotal": {
+          "value": 55.96,
+          "confidence": 0.9997,
+          "bbox": [
+            7.0,
+            258.0,
+            326.0,
+            287.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        },
+        "tax": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Amount field not detected"
+        },
+        "grand_total": {
+          "value": 60.44,
+          "confidence": 0.9998,
+          "bbox": [
+            7.0,
+            306.0,
+            330.0,
+            338.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        }
+      },
+      "validation": {
+        "arithmetic_status": "CONSISTENT",
+        "checks_run": 1,
+        "checks_passed": 1,
+        "budget_status": "NOT_CHECKED",
+        "warnings": []
+      }
+    }
+  },
+  {
+    "source_dataset": "WildReceipt",
+    "extraction": {
+      "document_id": "wild_1",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "ILIO'S",
+          "confidence": 0.9976,
+          "bbox": [
+            367.0,
+            172.0,
+            485.0,
+            247.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "No GSTIN pattern detected"
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Invoice number not detected"
+        },
+        "date": {
+          "value": "1321-07-10",
+          "confidence": 0.9604,
+          "bbox": [
+            60.0,
+            608.0,
+            794.0,
+            660.0
+          ],
+          "method": "regex_date_fallback",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "EUR"
+      },
+      "line_items": [
+        {
+          "description": "4x Löwenbräu Original a 12,00 1",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 3.0,
+          "extraction_confidence": 0.9912,
+          "bbox": [
+            114.0,
+            699.0,
+            816.0,
+            751.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "8x Weissbier dunkel a",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": 3.3,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 26401.0,
+          "extraction_confidence": 0.9939,
+          "bbox": [
+            112.0,
+            743.0,
+            819.0,
+            791.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "3xHefe-Weissbier a",
+          "hsn_sac": null,
+          "quantity": 3.3,
+          "unit": null,
+          "unit_price": 9.9,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 1.0,
+          "extraction_confidence": 0.886,
+          "bbox": [
+            112.0,
+            787.0,
+            811.0,
+            835.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "1x Saft 0,25",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": 2.5,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 1.0,
+          "extraction_confidence": 0.8464,
+          "bbox": [
+            113.0,
+            832.0,
+            811.0,
+            882.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "1x Grosses Wasser",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": 2.4,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 1.0,
+          "extraction_confidence": 0.9941,
+          "bbox": [
+            114.0,
+            878.0,
+            812.0,
+            925.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "1x Vegetarische Varia",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": 9.9,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 1.0,
+          "extraction_confidence": 0.999,
+          "bbox": [
+            112.0,
+            924.0,
+            813.0,
+            973.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "1x Gyros",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": 8.9,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 1.0,
+          "extraction_confidence": 0.9425,
+          "bbox": [
+            111.0,
+            970.0,
+            816.0,
+            1019.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "1x Baby Kalamari Gefu",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 12.9,
+          "extraction_confidence": 0.9962,
+          "bbox": [
+            107.0,
+            1010.0,
+            788.0,
+            1066.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "2x Gyros Folie a 9,90",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 19.8,
+          "extraction_confidence": 0.9939,
+          "bbox": [
+            106.0,
+            1058.0,
+            787.0,
+            1111.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "1x Schafskäse Ofen",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": 6.9,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 1.0,
+          "extraction_confidence": 0.9851,
+          "bbox": [
+            107.0,
+            1105.0,
+            813.0,
+            1155.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "1x Bifteki Metaxa",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 11.9,
+          "extraction_confidence": 0.9879,
+          "bbox": [
+            108.0,
+            1152.0,
+            789.0,
+            1199.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "1x Schweinefilet Meta",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": 13.9,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 1.0,
+          "extraction_confidence": 0.992,
+          "bbox": [
+            112.0,
+            1198.0,
+            816.0,
+            1244.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "1x Stifado",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": 14.9,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 1.0,
+          "extraction_confidence": 0.989,
+          "bbox": [
+            108.0,
+            1245.0,
+            818.0,
+            1292.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "Netto(1) Eur",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 129.75,
+          "extraction_confidence": 0.9891,
+          "bbox": [
+            51.0,
+            1384.0,
+            479.0,
+            1430.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        },
+        {
+          "description": "+ 19,0% MwSt:",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 24.65,
+          "extraction_confidence": 0.9794,
+          "bbox": [
+            44.0,
+            1430.0,
+            478.0,
+            1479.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        }
+      ],
+      "financial_summary": {
+        "subtotal": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Amount field not detected"
+        },
+        "tax": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Amount field not detected"
+        },
+        "grand_total": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Amount field not detected"
+        }
+      },
+      "validation": {
+        "arithmetic_status": "DISCREPANCY_DETECTED",
+        "checks_run": 1,
+        "checks_passed": 0,
+        "budget_status": "NOT_CHECKED",
+        "warnings": [
+          "Line item 3 ('3xHefe-Weissbier a'): qty(3.3) * unit_price(9.9) = 32.67 != line_total(1.0)"
+        ]
+      }
+    }
+  },
+  {
+    "source_dataset": "WildReceipt",
+    "extraction": {
+      "document_id": "wild_2",
+      "document_status": "PROCESSED",
+      "page_count": 1,
+      "supplier": {
+        "name": {
+          "value": "Cstoeractivated Purchase/Capture",
+          "confidence": 0.6858,
+          "bbox": [
+            216.0,
+            136.0,
+            400.0,
+            172.0
+          ],
+          "method": "top_header_row",
+          "validation_status": "UNVERIFIED",
+          "warning": null
+        },
+        "gstin": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "No GSTIN pattern detected"
+        }
+      },
+      "invoice": {
+        "number": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Invoice number not detected"
+        },
+        "date": {
+          "value": "2018-10-26",
+          "confidence": 0.9978,
+          "bbox": [
+            207.0,
+            614.0,
+            326.0,
+            638.0
+          ],
+          "method": "regex_date_fallback",
+          "validation_status": "VALID_FORMAT",
+          "warning": null
+        },
+        "currency": "USD"
+      },
+      "line_items": [
+        {
+          "description": "FUEL TOTAL +",
+          "hsn_sac": null,
+          "quantity": null,
+          "unit": null,
+          "unit_price": null,
+          "discount": null,
+          "tax_pct": null,
+          "tax_amount": null,
+          "line_total": 6.69,
+          "extraction_confidence": 0.9147,
+          "bbox": [
+            199.0,
+            803.0,
+            433.0,
+            837.0
+          ],
+          "extraction_method": "heuristic_row_fallback"
+        }
+      ],
+      "financial_summary": {
+        "subtotal": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Amount field not detected"
+        },
+        "tax": {
+          "value": null,
+          "confidence": null,
+          "bbox": null,
+          "method": "none",
+          "validation_status": "MISSING",
+          "warning": "Amount field not detected"
+        },
+        "grand_total": {
+          "value": 6.69,
+          "confidence": 0.9147,
+          "bbox": [
+            199.0,
+            803.0,
+            433.0,
+            837.0
+          ],
+          "method": "label_same_row",
+          "validation_status": "EXTRACTED",
+          "warning": null
+        }
+      },
+      "validation": {
+        "arithmetic_status": "INSUFFICIENT_DATA",
+        "checks_run": 0,
+        "checks_passed": 0,
+        "budget_status": "NOT_CHECKED",
+        "warnings": []
+      }
+    }
+  }
+]
