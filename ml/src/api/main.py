@@ -2,6 +2,7 @@
 
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -14,12 +15,23 @@ from ml.src.api.services.duplicate_service import DuplicateService
 from ml.src.api.services.extraction_service import ExtractionService
 from ml.src.api.services.matching_service import MatchingService
 from ml.src.api.services.review_service import ReviewService
+from ml.src.api.services.storage_service import EvidenceStorage
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    db_path = os.environ.get("LOANTRACK_DB_PATH", "ml/data/loantrack.db")
-    store = SQLiteStore(db_path=db_path)
+    database_url = os.environ.get("DATABASE_URL", "").strip()
+    if database_url:
+        from ml.src.api.db.postgres_store import PostgresStore
+
+        store = PostgresStore(database_url=database_url)
+        uploads_dir = "ml/data/uploads"
+    else:
+        db_path = os.environ.get("LOANTRACK_DB_PATH", "ml/data/loantrack.db")
+        store = SQLiteStore(db_path=db_path)
+        uploads_dir = str(Path(db_path).parent / "uploads")
+
+    storage = EvidenceStorage(local_uploads_dir=uploads_dir)
 
     cls_svc = ClassificationService()
     match_svc = MatchingService()
@@ -28,6 +40,7 @@ async def lifespan(app: FastAPI):
 
     app.state.services = {
         "store": store,
+        "storage": storage,
         "extraction": ExtractionService(),
         "classification": cls_svc,
         "matching": match_svc,

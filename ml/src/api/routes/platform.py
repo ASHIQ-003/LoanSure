@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Dict, Literal, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field
 
 from ml.src.api.dependencies.auth import require_reviewer_auth
@@ -121,12 +121,14 @@ def get_project(loan_id: str, request: Request, _auth: str = Depends(require_rev
 
 @router.get("/documents/{document_id}/file")
 def get_document_file(document_id: str, request: Request, _auth: str = Depends(require_reviewer_auth)):
-    store = request.app.state.services["store"]
-    subs = store.list_submissions(document_id=document_id)
+    svcs = request.app.state.services
+    subs = svcs["store"].list_submissions(document_id=document_id)
     for s in subs:
         fp = s.get("file_path")
-        if fp and Path(fp).exists():
-            return FileResponse(path=fp, media_type=s.get("mime_type") or "application/octet-stream", filename=s.get("filename") or document_id)
+        if fp:
+            data = svcs["storage"].read_file_bytes(fp)
+            if data is not None:
+                return Response(content=data, media_type=s.get("mime_type") or "application/octet-stream")
     raise HTTPException(status_code=404, detail=f"No stored file found for document '{document_id}'.")
 
 
@@ -154,12 +156,10 @@ async def respond_to_request(
             tmp_path, _ = validate_uploaded_file(file.filename or "", content)
         except ValueError as e:
             raise HTTPException(status_code=400, detail=str(e))
-        uploads_dir = Path(store.db_path).parent / "uploads"
-        uploads_dir.mkdir(parents=True, exist_ok=True)
         filename = Path(file.filename or "resubmission.bin").name
-        saved_path = str(uploads_dir / f"{doc_id}_{filename}")
-        Path(tmp_path).replace(saved_path)
         mime_type = file.content_type or "application/octet-stream"
+        saved_path = request.app.state.services["storage"].save_file(tmp_path, f"{doc_id}_{filename}", content_type=mime_type)
+        Path(tmp_path).unlink(missing_ok=True)
 
     record = {
         "submission_id": sub_id,

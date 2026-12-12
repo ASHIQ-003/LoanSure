@@ -79,11 +79,12 @@ async def analyze_document(
             duplicate_result=dup_result,
             ocr_confidence=ocr_conf,
         )
-        uploads_dir = Path(svcs["store"].db_path).parent / "uploads"
-        uploads_dir.mkdir(parents=True, exist_ok=True)
         safe_name = Path(file.filename or "document.bin").name
-        saved_path = uploads_dir / f"{doc_id}_{safe_name}"
-        shutil.copy2(tmp_path, saved_path)
+        saved_path = svcs["storage"].save_file(
+            tmp_path,
+            f"{doc_id}_{safe_name}",
+            content_type=file.content_type or "application/octet-stream",
+        )
         svcs["store"].save_submission({
             "submission_id": f"SUB-{uuid.uuid4().hex[:8].upper()}",
             "document_id": doc_id,
