@@ -1,6 +1,7 @@
 """Document validation, isolated PaddleOCR CPU invocation, and Phase 3 extraction service."""
 
 import json
+import os
 import subprocess
 import tempfile
 from pathlib import Path
@@ -14,7 +15,9 @@ from ml.src.ocr.token_schema import PageOCRResult
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff", ".pdf"}
 MAX_FILE_BYTES = 10 * 1024 * 1024
 MAX_PDF_PAGES = 10
-PADDLE_PYTHON = Path("C:/LoanTrack_envs/loantrack-paddle/Scripts/python.exe")
+PADDLE_PYTHON = Path(
+    os.environ.get("LOANTRACK_PADDLE_PYTHON", "C:/LoanTrack_envs/loantrack-paddle/Scripts/python.exe")
+)
 
 
 def validate_uploaded_file(filename: str, content: bytes) -> Tuple[str, str]:
