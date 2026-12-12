@@ -1,98 +1,212 @@
-# LoanTrack — Loan Utilisation Tracking & Verification Platform
+# LoanTrack
 
-> **Prototype Notice:** This is a functional prototype evaluated using public invoice/receipt datasets and synthetic loan-utilisation scenarios. It has not yet been validated on real government-loan utilisation records with human-reviewed labels. No government department endorsement or institutional partnership is implied.
+**Evidence-based loan utilisation tracking and verification platform powered by explainable machine learning and human review.**
 
-## 1. Overview & Problem Statement
-Disbursing a livelihood or MSME loan is not the same as verifying how the funds were utilised. **LoanTrack** is an evidence-based post-disbursement verification and decision-support platform that helps authorised lending institutions and government officials compare beneficiary-submitted purchase evidence (invoices, receipts, PDFs) against approved project plans.
+> **Prototype & Scope Notice:** LoanTrack is a functional prototype evaluated using **public invoice/receipt datasets** (`Divya52/indian-gst-invoices`, `SROIE`, `WildReceipt`) and **synthetic loan-utilisation scenarios**. **Zero real government-loan `HUMAN_REVIEWED` invoices** have been collected yet. No government endorsement, institutional partnership, or production deployment is implied. Review-priority levels (`PRIORITY_1`–`PRIORITY_3`) are triage signals for human officials—**never** fraud probabilities or automatic loan decisions.
 
-**What LoanTrack is NOT:** LoanTrack is not a loan origination app, EMI calculator, credit-scoring engine, or automated fraud-accusation system. Final verification decisions always remain with an authorised human reviewer.
+---
 
-## 2. Core Features & Architecture
+## Table of Contents
+- [Problem Statement & USP](#problem-statement--usp)
+- [Key Features & User Workflows](#key-features--user-workflows)
+- [System Architecture](#system-architecture)
+- [ML Pipeline & Evaluation Summary](#ml-pipeline--evaluation-summary)
+- [Application Screenshots](#application-screenshots)
+- [Technology Stack](#technology-stack)
+- [Repository Structure](#repository-structure)
+- [Local Setup & Demo (Windows)](#local-setup--demo-windows)
+- [Verification Results (Local)](#verification-results-local)
+- [Google Cloud Architecture & Status](#google-cloud-architecture--status)
+- [Security, Privacy & Known Limitations](#security-privacy--known-limitations)
+- [Roadmap, Contributing & License](#roadmap-contributing--license)
+
+---
+
+## Problem Statement & USP
+
+Existing loan-tracking systems record how much money is **sanctioned and disbursed**, but disbursement does not prove how funds were actually spent. Manual verification of invoices and receipts is slow, inconsistent, and prone to missed duplicates or unreadable documents.
+
+**Our USP:** Evidence-based **post-disbursement loan utilisation verification** combining a multi-stage explainable ML pipeline with mandatory **human-in-the-loop review**—using the beneficiary's *actual approved project plan* as the source of truth rather than generic credit scoring or automatic fraud accusation.
+
+**What LoanTrack is NOT:** LoanTrack is not a loan origination app, EMI calculator, credit-scoring model, or automated rejection engine. **Human officials retain final authority for every decision.**
+
+---
+
+## Key Features & User Workflows
+
+| Role | Portal Route | Capabilities |
+|---|---|---|
+| **Beneficiary** | `/beneficiary` | Mobile-first upload (`JPG`, `JPEG`, `PNG`, `PDF`), capture-quality guidance, non-accusatory extraction results (internal priority & duplicate flags stripped server-side), and resubmission/explanation responses preserving original files. |
+| **Verification Official** | `/official` & `/official/assessments/[id]` | Overview KPI cards, filterable & paginated review queue, side-by-side original invoice preview with extracted line items, ML explanations, duplicate & budget checks, two-step confirmation dialogs, and append-only human audit history. |
+| **Senior Adjudicator** | `/annotations` | Dedicated Gold Human Annotation workflow for overriding/confirming purchase categories and purpose-matching labels (mandatory override reason), independent second review, disagreement tracking, adjudication, and CSV/JSON export. |
+
+---
+
+## System Architecture
+
 ```mermaid
 flowchart LR
-    B["Beneficiary Portal (Next.js)"] -->|"Upload Invoice / PDF"| P["Server-Side API Proxy (RBAC + CSRF)"]
-    P -->|"X-API-Key"| API["FastAPI ML Backend"]
-    API --> R["RF Document Router (94.1% Macro F1)"]
-    R -->|"Photo / Scan"| D["V2 Deskew + PaddleOCR PP-OCRv5 CPU"]
-    R -->|"Clean / Receipt"| O["Original + PaddleOCR PP-OCRv5 CPU"]
-    D --> T["V3 Table Intelligence & Arithmetic Validator"]
-    O --> T
-    T --> C["MiniLM + LogReg V2 Purchase Classifier"]
-    T --> M["Hybrid Loan-Purpose Matcher V2"]
-    T --> DUP["Hybrid Duplicate Evidence Detector"]
-    C --> REV["Explainable Review-Priority Engine"]
-    M --> REV
+    U["Beneficiary / Official / Adjudicator"] --> WEB["Next.js 15 Frontend (web/)"]
+    WEB -->|"Server-Side Proxy (RBAC + CSRF + X-API-Key)"| API["FastAPI Backend (ml/src/api/)"]
+    API --> RTR["RF Document Router (V4)"]
+    RTR -->|"Skewed Photo / Scan"| DSK["V2 Deskew + PaddleOCR PP-OCRv5 CPU"]
+    RTR -->|"Clean / Folded Receipt"| ORIG["Original + PaddleOCR PP-OCRv5 CPU"]
+    DSK --> TBL["V3 Table Intelligence & Arithmetic Checks"]
+    ORIG --> TBL
+    TBL --> CLS["MiniLM + LogReg V2 Purchase Classifier"]
+    TBL --> MAT["Hybrid Loan-Purpose Matcher V2"]
+    TBL --> DUP["Hybrid Duplicate Evidence Detector"]
+    CLS --> REV["Explainable Review-Priority Engine"]
+    MAT --> REV
     DUP --> REV
-    REV --> DB["SQLite Persistence & Append-Only Audit Log"]
-    DB --> OFF["Official Review Dashboard & Gold Annotation Queue"]
+    REV --> DB["SQLite (Local) / Cloud SQL PostgreSQL (GCP)"]
+    API --> ST["Local Disk (uploads/) / Cloud Storage (GCS)"]
 ```
 
-### ML Pipeline Components
-- **Adaptive Document Routing (`ml/src/document_routing/`):** Random Forest classifier (`0.9703` val / `0.9410` held-out Macro F1 across `200` documents, `92.7 ms/doc`) separating structured invoices, flat scans, mobile photos, thermal receipts, and folded receipts.
-- **OCR & Table Reconstruction (`ml/src/ocr/`, `ml/src/preprocessing/`, `ml/src/table_intelligence/`):** `PaddleOCR PP-OCRv5 Mobile CPU` + V2 geometric deskewing + V3 interval-based column reconstruction & deterministic arithmetic validation (`0.6515` complete-row accuracy on `396` held-out Indian GST line items vs `0.4596` V1).
-- **Purchase Classification (`ml/src/classification/`):** `all-MiniLM-L6-v2` + Logistic Regression V2 (`0.6249` Macro F1, `83.33%` top-2 accuracy on `n=30` held-out test split) with explicit abstention (`unknown_unclear`).
-- **Loan-Purpose Matching (`ml/src/matching/`):** Hybrid semantic + rule + restriction + budget matcher (`0.9143` Macro F1 on `12` hard unseen synthetic scenarios, `0.0000` observed false-alignment rate) using the beneficiary's actual approved project plan as the source of truth.
-- **Duplicate Evidence Detection (`ml/src/duplicate_detection/`):** SHA-256 exact match, perceptual image hashing, OCR text similarity, and structured invoice fingerprinting with `invoice_number_conflict` guard.
-- **Explainable Review-Priority Engine (`ml/src/review_engine/`):** Aggregates deterministic and ML signals into `PRIORITY_1`–`PRIORITY_3` triage flags with field-level provenance.
+---
 
-### Application Workflows (`web/`)
-- **Beneficiary Portal (`/beneficiary`):** Mobile-first upload (JPG/JPEG/PNG/PDF), capture-quality guidance, non-accusatory extraction view, and resubmission/explanation responses.
-- **Official Verification Dashboard (`/official`, `/official/assessments/[id]`):** Overview KPIs, filterable/paginated review queue, side-by-side invoice image preview + explanations, confirmation modals, and append-only human audit history.
-- **Gold Human Annotation Platform (`/annotations`):** Classification & matching overrides with mandatory reasons, independent second review, disagreement tracking, adjudicator resolution, and CSV/JSON export.
+## ML Pipeline & Evaluation Summary
 
-## 3. Technology Stack
-- **ML & Backend:** Python 3.12, FastAPI, Uvicorn, SQLite, PaddleOCR (`PP-OCRv5`), PyTorch, Sentence-Transformers (`all-MiniLM-L6-v2`), scikit-learn, OpenCV, ImageHash, RapidFuzz.
-- **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS v4, Vitest, Playwright.
+All metrics below are **measured local/held-out results** on public datasets or synthetic scenarios (see [docs/model_evaluation.md](docs/model_evaluation.md) and [docs/dataset_documentation.md](docs/dataset_documentation.md)). Raw third-party datasets are **not** redistributed in this repository.
 
-## 4. Setup, Run, Test & Demo
-### Environment Templates
-- Copy `web/.env.example` to `web/.env.local` and set `LOANTRACK_API_KEY` and `SESSION_SECRET`.
-- Backend environment variables: `LOANTRACK_API_KEY`, `LOANTRACK_DB_PATH` (default `ml/data/loantrack.db`), `HF_HOME`, `HF_HUB_CACHE`.
+| Pipeline Stage | Model / Approach | Measured Metric | Dataset / Split Type |
+|---|---|---|---|
+| **Document Routing** | Random Forest (`rf_router.joblib`, 11 OpenCV features) | **`0.9410` Macro F1** (`188/200`, `92.7 ms/doc`) | Public held-out & unseen (`Indian GST` + `WildReceipt`) |
+| **OCR & Table Extraction** | `PaddleOCR PP-OCRv5 Mobile CPU` + V2 Deskew + V3 Table Intelligence (RF-routed) | **`0.6515` complete-row acc** (`258/396`), `0.9235` desc F1 | Public synthetic (`Divya52/indian-gst-invoices`, `n=100` test) |
+| **Folded Receipts** | RF-routed original + heuristic fallback | `0.3731` desc F1 (`0.3211` complete-row) | Public real receipts (`WildReceipt`, `n=30` test, `190` items) |
+| **Purchase Classification** | `all-MiniLM-L6-v2` + Logistic Regression V2 (`st_logreg_v2.joblib`) | **`0.6249` Macro F1** (`83.33%` top-2 acc) | Mixed weak/synthetic held-out (`n=30`) |
+| **Loan-Purpose Matching** | Hybrid Matcher V2 (rule + semantic + budget + restrictions) | **`0.9143` Macro F1** (`0.0000` observed false-alignment) | Synthetic hard unseen scenarios (`n=12`) |
+| **Duplicate Detection** | Hybrid (SHA-256 + pHash + OCR sim + fingerprint + `invoice_number_conflict`) | **`0.9091` F1** (`1.0000` prec, `0%` observed FPR) | Real re-run OCR noise (`36` pairs: `12` pos, `24` hard neg) |
 
-### Start Application (Windows PowerShell)
+**Dataset Attribution:** `Divya52/indian-gst-invoices` (CC BY 4.0), `SROIE (ICDAR 2019)` (CC BY 4.0), `WildReceipt` (OpenMMLab / academic).
+
+---
+
+## Application Screenshots
+
+> All screenshots show **SYNTHETIC DEMO DATA (`DEMO-BEN-001`, Tailoring Business, ₹1,00,000)**.
+
+| Sign-In Portal | Official Review Dashboard |
+|---|---|
+| ![Login Portal](reports/phase15/screenshots/01_login_desktop.png) | ![Official Dashboard](reports/phase15/screenshots/02_official_dashboard.png) |
+
+| Side-by-Side Assessment Review | Beneficiary Portal (Mobile `390×844`) |
+|---|---|
+| ![Assessment Detail](reports/phase15/screenshots/03_official_assessment_detail.png) | ![Beneficiary Mobile](reports/phase15/screenshots/04_beneficiary_mobile.png) |
+
+| Beneficiary Upload Result | Gold Human Annotation Queue |
+|---|---|
+| ![Beneficiary Uploaded](reports/phase15/screenshots/05_beneficiary_uploaded.png) | ![Adjudicator Annotations](reports/phase15/screenshots/06_adjudicator_annotations.png) |
+
+---
+
+## Technology Stack
+
+- **ML & Document AI:** Python 3.12, `PaddleOCR` (`PP-OCRv5 Mobile CPU`), `PyTorch`, `Sentence-Transformers` (`all-MiniLM-L6-v2`), `scikit-learn`, `OpenCV`, `ImageHash`, `RapidFuzz`, `pypdfium2`.
+- **Backend & Persistence:** `FastAPI`, `Uvicorn`, `Pydantic`, `SQLite` (local default), `PostgreSQL` / `psycopg` (Cloud SQL adapter), `google-cloud-storage` (GCS adapter).
+- **Frontend & Testing:** `Next.js 15`, `React 19`, `TypeScript`, `Tailwind CSS v4`, `Vitest`, `Playwright`, `pytest`.
+- **Cloud-Ready Packaging:** Multi-venv `ml/Dockerfile`, standalone `web/Dockerfile`, `deploy/gcp/` Cloud Build & Cloud Run scripts.
+
+---
+
+## Repository Structure
+
+```text
+LoanTrack/
+├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── DEMO_READINESS_REPORT.md
+├── .github/
+│   └── PULL_REQUEST_TEMPLATE.md
+├── web/                  # Next.js 15 frontend, RBAC proxy, Vitest & Playwright E2E
+├── ml/                   # ML pipeline, FastAPI backend, configs, models & pytest suite
+├── deploy/gcp/           # Cloud Build YAMLs & Cloud Run provisioning scripts (not yet deployed)
+├── docs/                 # Architecture, ML pipeline, dataset, security & API docs
+├── scripts/              # Local startup, demo reset, atomic backup/restore & E2E scripts
+└── reports/              # Phase 14–16, GitHub release & presentation reports/screenshots
+```
+
+Explore folder indexes: [docs/README.md](docs/README.md) · [reports/README.md](reports/README.md) · [scripts/README.md](scripts/README.md) · [deploy/gcp/README.md](deploy/gcp/README.md).
+
+---
+
+## Local Setup & Demo (Windows)
+
+### Prerequisites
+- Two isolated Python 3.12 environments (see `ml/configs/env_torch_freeze.txt` and `ml/configs/env_paddle_freeze.txt`).
+- Node.js 22+ and npm.
+
+### Environment Variables
+1. Copy `web/.env.example` to `web/.env.local` and set:
+   - `LOANTRACK_API_URL=http://127.0.0.1:8000`
+   - `LOANTRACK_API_KEY=loantrack-dev-key` *(change before any non-local use)*
+   - `SESSION_SECRET=<your-local-secret>`
+2. Backend environment variables (defaults apply locally):
+   - `LOANTRACK_API_KEY`, `LOANTRACK_DB_PATH` (default `ml/data/loantrack.db`), `LOANTRACK_PADDLE_PYTHON`, `DATABASE_URL` (optional PostgreSQL), `LOANTRACK_GCS_BUCKET` (optional GCS).
+
+### Start & Reset the Demo
 ```powershell
+# Terminal 1: Start FastAPI (:8000) and Next.js (:3000)
 powershell -ExecutionPolicy Bypass -File scripts\start_dev.ps1
-```
-Or manually:
-```powershell
-# Terminal 1 (Backend)
-uvicorn ml.src.api.main:app --host 127.0.0.1 --port 8000
 
-# Terminal 2 (Frontend)
-cd web && npm install && npm run dev
+# Terminal 2 (after :8000 /health is ready): Seed / reset deterministic demo data
+powershell -ExecutionPolicy Bypass -File scripts\reset_demo.ps1
 ```
+Open `http://localhost:3000`. Demo accounts defined in [web/src/lib/auth.ts](web/src/lib/auth.ts):
+- **Beneficiary:** `DEMO-BEN-001` / `demo-ben-password`
+- **Verification Official:** `OFF-101` / `demo-official-password`
+- **Senior Adjudicator:** `ADJ-201` / `demo-adjudicator-password`
 
 ### Run Tests & Build
 ```powershell
-# Backend ML & API tests (34 tests)
+# Backend tests (ML, API, cloud adapters & reliability)
 pytest ml/tests/ -v
 
-# Frontend unit & RBAC tests (7 tests) + production build
+# Frontend unit/RBAC tests & production build
 cd web && npm test && npm run build
 
-# End-to-End Playwright browser acceptance
+# End-to-end Playwright browser acceptance (Microsoft Edge)
 powershell -ExecutionPolicy Bypass -File scripts\run_e2e.ps1
 ```
 
-### Fictional Demo (`DEMO-BEN-001`)
-Sign in at `http://localhost:3000` as `OFF-101` and click **Load Fictional Demo (DEMO-BEN-001)** (`POST /v1/demo/seed`), or reset anytime via `scripts/reset_demo.ps1`. All demo records are clearly labelled `SYNTHETIC DEMO DATA — NOT REAL BENEFICIARY RECORDS`.
+---
 
-## 5. Dataset Sources & Model Evaluation Summary
-Public datasets evaluated (not redistributed raw in this repo):
-- **Indian GST Invoices (`Divya52/indian-gst-invoices`)** — CC BY 4.0
-- **SROIE (ICDAR 2019)** — CC BY 4.0
-- **WildReceipt** — OpenMMLab / academic licence
+## Verification Results (Local)
 
-| Component | Measured Metric | Sample / Split |
-|---|---|---|
-| Document Router (RF V4) | `0.9410` Macro F1 | `n = 200` held-out & unseen |
-| Table Extraction (V3 RF-Routed) | `0.6515` complete-row acc (`0.9235` desc F1) | `396` Indian GST test items |
-| WildReceipt Extraction (V3 RF-Routed) | `0.3731` desc F1 (`0.3211` complete-row) | `n = 30` test (`190` items) |
-| Purchase Classifier (MiniLM V2) | `0.6249` Macro F1 (`83.33%` top-2) | `n = 30` held-out test |
-| Purpose Matcher (Hybrid V2) | `0.9143` Macro F1 (`0.0000` false-align) | `12` hard synthetic scenarios |
-| Duplicate Detector (Hybrid under OCR noise) | `0.9091` F1 (`1.0000` prec, `0%` FPR) | `36` pairs (`12` pos, `24` hard neg) |
+These results were verified **locally** on Windows 11 (Ryzen 7 7435HS, 16 GB RAM, CPU-mode OCR)—they are **not** cloud deployment metrics:
 
-## 6. Limitations & Future Work
-- Zero real government-loan `HUMAN_REVIEWED` invoices have been collected yet; pilot data collection (`reports/phase16/`) is the primary next step.
-- Demo login (`DEMO_USERS`) and SQLite are for prototype/controlled pilot only; production requires institutional OAuth2/SSO, PostgreSQL, and object storage.
-- Folded receipt (`WildReceipt`) and handwritten vernacular bill extraction require further real-world validation.
+| Check | Result |
+|---|---|
+| **Backend (`pytest ml/tests/ -v`)** | **`36 / 36 passed`** |
+| **Frontend (`npm test`)** | **`8 / 8 passed`** |
+| **Next.js Production Build (`npm run build`)** | **`10 / 10 routes compiled`** |
+| **Playwright E2E (`scripts/run_e2e.ps1`)** | **`1 / 1 passed`** (Official, Beneficiary desktop & mobile + real OCR upload, Adjudicator) |
+
+---
+
+## Google Cloud Architecture & Status
+
+- **Status:** **Prepared in code & configuration — NOT yet deployed.** Zero GCP resources have been provisioned.
+- **Target Architecture (Option A):** Two **Cloud Run** services (`loantrack-web`, `loantrack-api`), **Cloud SQL PostgreSQL** (`PostgresStore`), **Cloud Storage** (`EvidenceStorage`), **Secret Manager**, and **Cloud Logging** (structured JSON logs).
+- See [deploy/gcp/README.md](deploy/gcp/README.md) and [docs/architecture.md](docs/architecture.md).
+
+---
+
+## Security, Privacy & Known Limitations
+
+- **Security Controls:** Server-side API proxy (keeps `LOANTRACK_API_KEY` out of browser JS), HMAC-SHA256 `HttpOnly` `SameSite=Lax` cookies with `jti` logout revocation, fail-closed `Secure` cookies on all non-localhost hosts and HTTPS localhost, CSRF `Origin` validation, server-side RBAC, and isolated `POST /v1/demo/reset`. See [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md).
+- **Known Limitations:**
+  - Zero real government-loan `HUMAN_REVIEWED` invoices collected yet (pilot protocol prepared in [reports/phase16/](reports/phase16/)).
+  - Demo login (`DEMO_USERS`) and SQLite are for prototype/controlled pilot only; production requires institutional OAuth2/SSO, PostgreSQL, and object storage.
+  - Folded/crumpled receipts (`WildReceipt`) and handwritten vernacular bills remain challenging.
+  - Backend cold start is `~12 s`; single OCR upload takes `~6 s` on CPU (`OCR_SEMAPHORE=2`).
+
+---
+
+## Roadmap, Contributing & License
+
+- **Roadmap:** (1) Provision & verify live GCP Option A deployment (`Phase C`), (2) Partner with a lending institution for `100–200` authorised, redacted pilot invoices (`reports/phase16/`), (3) Evaluate ML against real `HUMAN_REVIEWED` gold labels, (4) Replace demo auth with institutional SSO/OAuth2.
+- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) and [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md).
+- **License:** Distributed under the terms of [LICENSE](LICENSE).
