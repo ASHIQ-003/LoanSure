@@ -135,23 +135,43 @@ Explore folder indexes: [docs/README.md](docs/README.md) · [reports/README.md](
 ## Local Setup & Demo (Windows)
 
 ### Prerequisites
-- Two isolated Python 3.12 environments (see `ml/configs/env_torch_freeze.txt` and `ml/configs/env_paddle_freeze.txt`).
-- Node.js 22+ and npm.
+- Two isolated Python 3.12 virtual environments (see `ml/configs/env_torch_freeze.txt` and `ml/configs/env_paddle_freeze.txt`).
+- **Node.js 24+** and npm (local Windows tests run on `v24.18.0`; `web/Dockerfile` uses `node:22-alpine` for Linux containers).
 
 ### Environment Variables
 1. Copy `web/.env.example` to `web/.env.local` and set:
    - `LOANTRACK_API_URL=http://127.0.0.1:8000`
    - `LOANTRACK_API_KEY=loantrack-dev-key` *(change before any non-local use)*
    - `SESSION_SECRET=<your-local-secret>`
-2. Backend environment variables (defaults apply locally):
-   - `LOANTRACK_API_KEY`, `LOANTRACK_DB_PATH` (default `ml/data/loantrack.db`), `LOANTRACK_PADDLE_PYTHON`, `DATABASE_URL` (optional PostgreSQL), `LOANTRACK_GCS_BUCKET` (optional GCS).
+2. Backend environment variables:
+   - `LOANTRACK_API_KEY` (default `loantrack-dev-key`), `LOANTRACK_DB_PATH` (default `ml/data/loantrack.db`), `LOANTRACK_PADDLE_PYTHON` (path to the PaddleOCR Python executable), `HF_HOME`, `HF_HUB_CACHE`, `DATABASE_URL` (optional PostgreSQL), `LOANTRACK_GCS_BUCKET` (optional GCS).
 
-### Start & Reset the Demo
+### Option A — Windows Helper Script (Hardcoded Local Paths)
+> Note: `scripts/start_dev.ps1` assumes the isolated Python 3.12 environments exist at `C:\LoanTrack_envs\loantrack-torch\Scripts\python.exe` and `C:\LoanTrack_envs\loantrack-paddle\Scripts\python.exe`, with caches at `C:\LoanTrack_cache\huggingface`. Use Option B if your environments live elsewhere.
+
 ```powershell
 # Terminal 1: Start FastAPI (:8000) and Next.js (:3000)
 powershell -ExecutionPolicy Bypass -File scripts\start_dev.ps1
 
 # Terminal 2 (after :8000 /health is ready): Seed / reset deterministic demo data
+powershell -ExecutionPolicy Bypass -File scripts\reset_demo.ps1
+```
+
+### Option B — Portable Manual Startup (Any Path)
+```powershell
+# Terminal 1 — Backend API (activate your torch/API venv first)
+$env:PYTHONPATH = (Get-Location).Path
+$env:LOANTRACK_API_KEY = "loantrack-dev-key"
+$env:LOANTRACK_PADDLE_PYTHON = "<path-to-paddle-venv>\Scripts\python.exe"
+python -m uvicorn ml.src.api.main:app --host 127.0.0.1 --port 8000
+
+# Terminal 2 — Frontend (Next.js)
+cd web
+copy .env.example .env.local   # set LOANTRACK_API_KEY=loantrack-dev-key and SESSION_SECRET
+npm install
+npm run dev
+
+# Terminal 3 (once :8000/health returns 200) — Seed / reset fictional demo data
 powershell -ExecutionPolicy Bypass -File scripts\reset_demo.ps1
 ```
 Open `http://localhost:3000`. Demo accounts defined in [web/src/lib/auth.ts](web/src/lib/auth.ts):
