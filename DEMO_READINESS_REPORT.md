@@ -1,8 +1,9 @@
 # LoanTrack Live Demo Readiness Report
 
-**Date:** 2026-12-11  
-**Audited Repository:** `https://github.com/ASHIQ-003/LoanTrack` (branch `main`, base commit `b94abf4d123463052011679e6848f925447b36c8`)  
-**Verdict:** **READY WITH LIMITATIONS** *(Ready for live hackathon/institutional demonstration using synthetic demo data; not yet validated on real government-loan records.)*
+**Original Audit Date:** 2026-12-11 *(base commit `b94abf4d123463052011679e6848f925447b36c8`)*  
+**Reconciled Verification Snapshot:** 2026-12-12 (`main` commit `09017906097132cec7b8effe93430c855f4ec678`) — *Documentation reconciled 2026-12-13 without re-running tests*  
+**Repository:** `https://github.com/ASHIQ-003/LoanTrack`  
+**Verdict:** **READY WITH LIMITATIONS** *(Verified for local live hackathon/institutional demonstration using synthetic demo data; not deployed to Google Cloud Platform and not yet validated on real government-loan records.)*
 
 ---
 
@@ -14,10 +15,10 @@
 ## 2. Startup, Reset & Test Verification
 - **Live Startup & Health:** FastAPI (`:8000/health`) and Next.js (`:3000`) started cleanly and returned `200 OK` (`HEALTH_OK`).
 - **Demo Reset (`scripts/reset_demo.ps1`):** Returned `RESET_AND_SEEDED`, restoring `DEMO-BEN-001` (`DEMO-LOAN-001`, Tailoring business ₹1,00,000, 6 fictional cases) without touching non-demo data.
-- **Backend Tests (`pytest ml/tests/ -v`):** **`34 / 34 passed in 44.18s`**.
+- **Backend Tests (`pytest ml/tests/ -v`):** **`36 / 36 passed`** *(at Phase B integration snapshot `09017906097132cec7b8effe93430c855f4ec678`, up from `34 / 34` in the initial 2026-12-11 audit)*.
 - **Frontend Tests (`npm test` in `web/`):** **`8 / 8 passed`**.
 - **Next.js Production Build (`npm run build` in `web/`):** **`10 / 10` routes compiled cleanly**.
-- **Playwright Browser E2E (`scripts/run_e2e.ps1`):** Verified live Official (`OFF-101`), Beneficiary (`DEMO-BEN-001`, desktop + `390x844` mobile + real OCR upload), and Adjudicator (`ADJ-201`) workflows (`1/1 passed`).
+- **Playwright Browser E2E (`scripts/run_e2e.ps1`):** **`1 / 1 passed`** — verified live Official (`OFF-101`), Beneficiary (`DEMO-BEN-001`, desktop + `390x844` mobile + real OCR upload), and Adjudicator (`ADJ-201`) workflows.
 
 ## 3. Security, RBAC & Data-Separation Verification (Live)
 - **Beneficiary Isolation (`DEMO-BEN-001`):**
@@ -35,10 +36,11 @@
 - `05_beneficiary_uploaded.png` — Beneficiary invoice upload & extraction result
 - `06_adjudicator_annotations.png` — Gold human annotation & adjudication queue
 
-## 5. Known Limitations
+## 5. Known Limitations & Deployment Status
 1. **Zero real government-loan `HUMAN_REVIEWED` invoices:** All ML metrics come from public datasets (`Divya52/indian-gst-invoices`, `SROIE`, `WildReceipt`) and synthetic scenarios.
-2. **Demo Auth & SQLite:** `DEMO_USERS` and SQLite are for controlled demo/pilot only; production requires institutional SSO/OAuth2 and PostgreSQL.
-3. **Cold Start & OCR Latency:** Backend cold start takes `~12 s`; single OCR upload takes `~6 s` on CPU (`OCR_SEMAPHORE=2`).
+2. **Local Verification vs. Google Cloud Platform (GCP):** All verified tests and demo runs were executed **locally**. GCP deployment configs/scripts (`deploy/gcp/`, Cloud Run, Cloud SQL PostgreSQL, GCS adapter) are prepared in code, but **no GCP resources are currently provisioned or live**.
+3. **Demo Auth & SQLite:** `DEMO_USERS` and SQLite are for controlled local demo/pilot only; production requires institutional SSO/OAuth2 and managed PostgreSQL.
+4. **Cold Start & OCR Latency:** Backend cold start takes `~12 s`; single OCR upload takes `~6 s` on CPU (`OCR_SEMAPHORE=2`).
 
 ---
 
@@ -54,8 +56,10 @@ powershell -ExecutionPolicy Bypass -File scripts\reset_demo.ps1
 ```
 
 ## 7. 5-Minute Live Demo Sequence
-- **0:00–0:45 — Problem & Portal Overview (`http://localhost:3000`):** Explain that loan disbursement ≠ utilisation verification, highlight the synthetic-data banner, and note that ML only assists human officials.
-- **0:45–2:00 — Beneficiary Journey (`DEMO-BEN-001`):** Show the ₹1,00,000 Tailoring plan and capture guidance; upload `ml/data/test_invoice.png`; point out that the beneficiary sees extracted items and quality notes—never internal fraud/priority labels. Sign out.
-- **2:00–3:45 — Official Verification (`OFF-101`):** Show the Dashboard KPIs and filter `PURPOSE_MISMATCH_REVIEW` (`DEMO-DOC-03` LED TV) or `POSSIBLE_DUPLICATE_REVIEW` (`DEMO-DOC-04`); open a case to show side-by-side invoice preview, MiniLM classification, purpose-matching explanation, and record a `VERIFIED` or `ADDITIONAL_INFORMATION_REQUESTED` decision with append-only audit history. Sign out.
-- **3:45–4:30 — Gold Human Annotation (`ADJ-201`):** Open `/annotations`, show human override + mandatory reason, 2nd review disagreement tracking, adjudication, and CSV/JSON export for future pilot training.
-- **4:30–5:00 — Honest Limitations & Pilot Ask:** State clearly that RC1 is verified end-to-end on public/synthetic data and that the next milestone is collecting `100–200` permissioned, redacted real-world invoices under `reports/phase16/`.
+- **0:00–0:45 — Problem & Portal Overview (`http://localhost:3000`):** Explain that loan disbursement ≠ utilisation verification, highlight the `SYNTHETIC DEMO DATA` banner, and note that ML only assists human officials.
+- **0:45–2:00 — Beneficiary Upload & Handoff (`DEMO-BEN-001`):** Show the ₹1,00,000 Tailoring plan and capture guidance; upload `ml/data/test_invoice.png` (generates a new `DOC-...` assessment in the database). Point out that the beneficiary sees extracted items and quality notes—never internal priority or duplicate/fraud labels. Sign out.
+- **2:00–3:45 — Official Verification (`OFF-101`):**
+  1. **Live Handoff:** Open the newly generated `DOC-...` case from the Official Dashboard queue to prove the beneficiary upload flows directly to `OFF-101` with side-by-side invoice preview, MiniLM classification, and purpose-matching explanation.
+  2. **Pre-Seeded Edge Cases & Human Decision:** Filter for `PURPOSE_MISMATCH_REVIEW` (`DEMO-DOC-03`, LED TV) and `POSSIBLE_DUPLICATE_REVIEW` (`DEMO-DOC-04`, possible duplicate); inspect the explainable review signals and record a human decision (`VERIFIED` or `ADDITIONAL_INFORMATION_REQUESTED`) with a mandatory reason, showing the append-only audit history. Sign out.
+- **3:45–4:30 — Gold Human Annotation (`ADJ-201`):** Open `/annotations`, demonstrate human category/matching override with a mandatory reason, 2nd-review disagreement tracking, adjudication, and **CSV/JSON export** for future pilot training.
+- **4:30–5:00 — Honest Limitations & Pilot Ask:** State clearly that LoanTrack is verified **locally** on public/synthetic data (not yet deployed to GCP and zero real government-loan `HUMAN_REVIEWED` records) and that the next milestone is a permissioned `100–200` invoice pilot under `reports/phase16/`.
