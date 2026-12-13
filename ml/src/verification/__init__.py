@@ -1,11 +1,4 @@
-"""Member 5 - Verification Logic & Risk Assessment (SIH25149 LoanTrack).
-
-Standalone, rule-based verification layer that sits between:
-  * Member 3 (backend loan / submission data), and
-  * Member 4 (ML & document intelligence output),
-and produces an *advisory* recommendation for the officer dashboard.
-
-Guardrails inherited from the rest of LoanTrack (see CONTRIBUTING.md):
+"""Guardrails inherited from the rest of LoanTrack (see CONTRIBUTING.md):
   * Output is a recommendation only. ``final_decision`` is always ``PENDING``.
   * Nothing here auto-approves, auto-rejects or labels anyone as fraudulent.
 
