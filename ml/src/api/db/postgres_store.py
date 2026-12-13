@@ -117,6 +117,48 @@ class PostgresStore:
                 updated_at TEXT NOT NULL
             )
             """,
+            """
+            CREATE TABLE IF NOT EXISTS document_events (
+                event_id TEXT PRIMARY KEY,
+                document_id TEXT NOT NULL,
+                assessment_id TEXT,
+                loan_id TEXT,
+                beneficiary_ref_id TEXT NOT NULL,
+                event_type TEXT NOT NULL,
+                stage TEXT NOT NULL,
+                status TEXT NOT NULL,
+                actor_id TEXT NOT NULL,
+                actor_role TEXT NOT NULL,
+                summary TEXT NOT NULL,
+                details_json TEXT,
+                is_internal_only INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL
+            )
+            """,
+            "CREATE INDEX IF NOT EXISTS idx_docevents_doc_time ON document_events(document_id, created_at)",
+            "CREATE INDEX IF NOT EXISTS idx_docevents_ben ON document_events(beneficiary_ref_id, created_at)",
+            """
+            CREATE TABLE IF NOT EXISTS notifications (
+                notification_id TEXT PRIMARY KEY,
+                recipient_user_id TEXT,
+                recipient_role TEXT NOT NULL,
+                beneficiary_ref_id TEXT,
+                loan_id TEXT,
+                document_id TEXT,
+                assessment_id TEXT,
+                event_type TEXT NOT NULL,
+                severity TEXT NOT NULL DEFAULT 'INFO',
+                title TEXT NOT NULL,
+                message TEXT NOT NULL,
+                action_url TEXT,
+                is_read INTEGER NOT NULL DEFAULT 0,
+                read_at TEXT,
+                read_by TEXT,
+                created_at TEXT NOT NULL
+            )
+            """,
+            "CREATE INDEX IF NOT EXISTS idx_notif_recipient ON notifications(recipient_role, recipient_user_id, is_read, created_at)",
+            "CREATE INDEX IF NOT EXISTS idx_notif_ben ON notifications(beneficiary_ref_id, is_read, created_at)",
         ]
         with self._lock, self._connect() as conn:
             with conn.cursor() as cur:
@@ -312,6 +354,31 @@ class PostgresStore:
                 out.append(d)
             return out
 
+    def get_project(self, loan_id: str) -> Optional[Dict[str, Any]]:
+        with self._lock, self._connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT * FROM loan_projects WHERE loan_id = %s", (loan_id,))
+                r = cur.fetchone()
+            if not r:
+                return None
+            d = dict(r)
+            d["approved_plan"] = json.loads(d.pop("approved_plan_json"))
+            d["is_demo"] = bool(d["is_demo"])
+            return d
+
+    def get_document_owner(self, document_id: str) -> Optional[str]:
+        with self._lock, self._connect() as conn:
+            with conn.cursor() as cur:
+                for tbl in ("assessments", "evidence_submissions", "document_events"):
+                    cur.execute(
+                        f"SELECT beneficiary_ref_id FROM {tbl} WHERE document_id = %s LIMIT 1",
+                        (document_id,),
+                    )
+                    row = cur.fetchone()
+                    if row and row.get("beneficiary_ref_id"):
+                        return str(row["beneficiary_ref_id"])
+            return None
+
     def save_submission(self, sub: Dict[str, Any]) -> None:
         with self._lock, self._connect() as conn:
             with conn.cursor() as cur:
@@ -441,6 +508,259 @@ class PostgresStore:
             d["is_synthetic_demo"] = bool(d["is_synthetic_demo"])
             return d
 
+    @staticmethod
+    def _row_to_event(row: Dict[str, Any]) -> Dict[str, Any]:
+        d = dict(row)
+        raw_details = d.pop("details_json", None)
+        d["details"] = json.loads(raw_details) if raw_details else {}
+        d["is_internal_only"] = bool(d.get("is_internal_only", 0))
+        return d
+
+    @staticmethod
+    def _row_to_notification(row: Dict[str, Any]) -> Dict[str, Any]:
+        d = dict(row)
+        d["is_read"] = bool(d.get("is_read", 0))
+        return d
+
+    @staticmethod
+    def _build_notification_filter(
+        recipient_role: str,
+        recipient_user_id: Optional[str] = None,
+        beneficiary_ref_id: Optional[str] = None,
+        unread_only: bool = False,
+    ) -> tuple[str, List[Any]]:
+        clauses: List[str] = []
+        params: List[Any] = []
+        if recipient_role == "BENEFICIARY":
+            ben_id = beneficiary_ref_id or recipient_user_id or ""
+            clauses.append("recipient_role = %s")
+            params.append("BENEFICIARY")
+            clauses.append("(beneficiary_ref_id = %s OR recipient_user_id = %s)")
+            params.extend([ben_id, ben_id])
+        elif recipient_role == "ADJUDICATOR":
+            clauses.append("recipient_role IN ('ADJUDICATOR', 'OFFICIAL')")
+            if recipient_user_id:
+                clauses.append("(recipient_user_id IS NULL OR recipient_user_id = %s)")
+                params.append(recipient_user_id)
+        else:
+            clauses.append("recipient_role = %s")
+            params.append(recipient_role)
+            if recipient_user_id:
+                clauses.append("(recipient_user_id IS NULL OR recipient_user_id = %s)")
+                params.append(recipient_user_id)
+        if unread_only:
+            clauses.append("is_read = 0")
+        return " AND ".join(clauses), params
+
+    def add_document_event(self, event: Dict[str, Any]) -> Dict[str, Any]:
+        details = event.get("details")
+        details_json = json.dumps(details) if details else event.get("details_json")
+        with self._lock, self._connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO document_events (
+                        event_id, document_id, assessment_id, loan_id, beneficiary_ref_id,
+                        event_type, stage, status, actor_id, actor_role, summary,
+                        details_json, is_internal_only, created_at
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        event["event_id"],
+                        event["document_id"],
+                        event.get("assessment_id"),
+                        event.get("loan_id"),
+                        event["beneficiary_ref_id"],
+                        event["event_type"],
+                        event["stage"],
+                        event["status"],
+                        event["actor_id"],
+                        event["actor_role"],
+                        event["summary"],
+                        details_json,
+                        1 if event.get("is_internal_only") else 0,
+                        event["created_at"],
+                    ),
+                )
+            conn.commit()
+        return {
+            "event_id": event["event_id"],
+            "document_id": event["document_id"],
+            "assessment_id": event.get("assessment_id"),
+            "loan_id": event.get("loan_id"),
+            "beneficiary_ref_id": event["beneficiary_ref_id"],
+            "event_type": event["event_type"],
+            "stage": event["stage"],
+            "status": event["status"],
+            "actor_id": event["actor_id"],
+            "actor_role": event["actor_role"],
+            "summary": event["summary"],
+            "details": json.loads(details_json) if details_json else {},
+            "is_internal_only": bool(event.get("is_internal_only")),
+            "created_at": event["created_at"],
+        }
+
+    def list_document_events(self, document_id: str, include_internal: bool = True) -> List[Dict[str, Any]]:
+        with self._lock, self._connect() as conn:
+            q = "SELECT * FROM document_events WHERE document_id = %s"
+            params: List[Any] = [document_id]
+            if not include_internal:
+                q += " AND is_internal_only = 0"
+            q += " ORDER BY created_at ASC"
+            with conn.cursor() as cur:
+                cur.execute(q, params)
+                rows = cur.fetchall()
+            return [self._row_to_event(r) for r in rows]
+
+    def create_notification(self, notif: Dict[str, Any]) -> Dict[str, Any]:
+        with self._lock, self._connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO notifications (
+                        notification_id, recipient_user_id, recipient_role, beneficiary_ref_id,
+                        loan_id, document_id, assessment_id, event_type, severity,
+                        title, message, action_url, is_read, read_at, read_by, created_at
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        notif["notification_id"],
+                        notif.get("recipient_user_id"),
+                        notif["recipient_role"],
+                        notif.get("beneficiary_ref_id"),
+                        notif.get("loan_id"),
+                        notif.get("document_id"),
+                        notif.get("assessment_id"),
+                        notif["event_type"],
+                        notif.get("severity", "INFO"),
+                        notif["title"],
+                        notif["message"],
+                        notif.get("action_url"),
+                        1 if notif.get("is_read") else 0,
+                        notif.get("read_at"),
+                        notif.get("read_by"),
+                        notif["created_at"],
+                    ),
+                )
+                cur.execute("SELECT * FROM notifications WHERE notification_id = %s", (notif["notification_id"],))
+                row = cur.fetchone()
+            conn.commit()
+            return self._row_to_notification(row)
+
+    def get_notification(self, notification_id: str) -> Optional[Dict[str, Any]]:
+        with self._lock, self._connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT * FROM notifications WHERE notification_id = %s", (notification_id,))
+                row = cur.fetchone()
+            return self._row_to_notification(row) if row else None
+
+    def list_notifications(
+        self,
+        recipient_role: str,
+        recipient_user_id: Optional[str] = None,
+        beneficiary_ref_id: Optional[str] = None,
+        unread_only: bool = False,
+        limit: int = 20,
+        offset: int = 0,
+    ) -> Dict[str, Any]:
+        where_sql, params = self._build_notification_filter(
+            recipient_role=recipient_role,
+            recipient_user_id=recipient_user_id,
+            beneficiary_ref_id=beneficiary_ref_id,
+            unread_only=unread_only,
+        )
+        unread_where, unread_params = self._build_notification_filter(
+            recipient_role=recipient_role,
+            recipient_user_id=recipient_user_id,
+            beneficiary_ref_id=beneficiary_ref_id,
+            unread_only=True,
+        )
+        with self._lock, self._connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute(f"SELECT COUNT(*) AS cnt FROM notifications WHERE {where_sql}", params)
+                total = cur.fetchone()["cnt"]
+                cur.execute(f"SELECT COUNT(*) AS cnt FROM notifications WHERE {unread_where}", unread_params)
+                unread_count = cur.fetchone()["cnt"]
+                cur.execute(
+                    f"SELECT * FROM notifications WHERE {where_sql} ORDER BY created_at DESC LIMIT %s OFFSET %s",
+                    [*params, limit, offset],
+                )
+                rows = cur.fetchall()
+            return {
+                "total": int(total),
+                "unread_count": int(unread_count),
+                "items": [self._row_to_notification(r) for r in rows],
+            }
+
+    def count_unread_notifications(
+        self,
+        recipient_role: str,
+        recipient_user_id: Optional[str] = None,
+        beneficiary_ref_id: Optional[str] = None,
+    ) -> int:
+        where_sql, params = self._build_notification_filter(
+            recipient_role=recipient_role,
+            recipient_user_id=recipient_user_id,
+            beneficiary_ref_id=beneficiary_ref_id,
+            unread_only=True,
+        )
+        with self._lock, self._connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute(f"SELECT COUNT(*) AS cnt FROM notifications WHERE {where_sql}", params)
+                cnt = cur.fetchone()["cnt"]
+            return int(cnt)
+
+    def mark_notification_read(
+        self,
+        notification_id: str,
+        read_by: str,
+        is_read: bool = True,
+        read_at: Optional[str] = None,
+    ) -> Optional[Dict[str, Any]]:
+        with self._lock, self._connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT 1 FROM notifications WHERE notification_id = %s", (notification_id,))
+                if not cur.fetchone():
+                    return None
+                if is_read:
+                    cur.execute(
+                        "UPDATE notifications SET is_read = 1, read_at = %s, read_by = %s WHERE notification_id = %s",
+                        (read_at, read_by, notification_id),
+                    )
+                else:
+                    cur.execute(
+                        "UPDATE notifications SET is_read = 0, read_at = NULL, read_by = NULL WHERE notification_id = %s",
+                        (notification_id,),
+                    )
+                cur.execute("SELECT * FROM notifications WHERE notification_id = %s", (notification_id,))
+                updated = cur.fetchone()
+            conn.commit()
+            return self._row_to_notification(updated)
+
+    def mark_all_notifications_read(
+        self,
+        recipient_role: str,
+        read_by: str,
+        recipient_user_id: Optional[str] = None,
+        beneficiary_ref_id: Optional[str] = None,
+        read_at: Optional[str] = None,
+    ) -> int:
+        where_sql, params = self._build_notification_filter(
+            recipient_role=recipient_role,
+            recipient_user_id=recipient_user_id,
+            beneficiary_ref_id=beneficiary_ref_id,
+            unread_only=True,
+        )
+        with self._lock, self._connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f"UPDATE notifications SET is_read = 1, read_at = %s, read_by = %s WHERE {where_sql}",
+                    [read_at, read_by, *params],
+                )
+                cnt = cur.rowcount
+            conn.commit()
+            return int(cnt)
+
     def reset_demo_data(self) -> Dict[str, int]:
         """Delete ONLY fictional DEMO-% / is_demo=1 records; never touch non-demo data."""
         with self._lock, self._connect() as conn:
@@ -463,10 +783,22 @@ class PostgresStore:
                 s_cnt = cur.rowcount
                 cur.execute("DELETE FROM annotation_records WHERE is_synthetic_demo = 1")
                 ann_cnt = cur.rowcount
+                cur.execute(
+                    "DELETE FROM document_events WHERE loan_id LIKE %s OR beneficiary_ref_id LIKE %s OR document_id LIKE %s",
+                    ("DEMO-%", "DEMO-%", "DEMO-%"),
+                )
+                evt_cnt = cur.rowcount
+                cur.execute(
+                    "DELETE FROM notifications WHERE loan_id LIKE %s OR beneficiary_ref_id LIKE %s OR recipient_user_id LIKE %s OR document_id LIKE %s",
+                    ("DEMO-%", "DEMO-%", "DEMO-%", "DEMO-%"),
+                )
+                ntf_cnt = cur.rowcount
             conn.commit()
             return {
                 "assessments_deleted": a_cnt,
                 "projects_deleted": p_cnt,
                 "submissions_deleted": s_cnt,
                 "annotations_deleted": ann_cnt,
+                "events_deleted": evt_cnt,
+                "notifications_deleted": ntf_cnt,
             }

@@ -49,3 +49,7 @@ class HumanReviewDecisionRequest(BaseModel):
         "ESCALATED",
     ]
     reason: str = Field(..., min_length=3)
+
+
+class NotificationReadUpdateRequest(BaseModel):
+    is_read: bool = True

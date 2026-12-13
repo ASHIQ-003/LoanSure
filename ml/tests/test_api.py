@@ -167,6 +167,8 @@ def test_end_to_end_real_image_ocr_analyze(monkeypatch, tmp_path: Path):
                 },
             )
         dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        print("\nSTATUS:", r.status_code)
+        print("RESPONSE BODY:", r.text)
         assert r.status_code == 200
         body = r.json()
         assert body["document_id"] == "DOC-E2E-IMG"

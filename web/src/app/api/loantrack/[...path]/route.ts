@@ -11,12 +11,35 @@ function getApiKey(): string {
 }
 
 function sanitizeForBeneficiary(data: Record<string, unknown>) {
-  // Never expose internal priority or fraud-adjacent review labels to beneficiaries
-  const { priority: _p, duplicate_signals: _d, ...rest } = data;
+  // Never expose internal priority, ML internals, or fraud-adjacent review labels to beneficiaries
+  const { priority: _p, duplicate_signals: _d, signals: _s, reasons: _r, ...rest } = data;
   return {
     ...rest,
     beneficiary_notice: "Submitted for verification. Official review determines final eligibility.",
   };
+}
+
+function sanitizePayloadForBeneficiary(apiPath: string, payload: Record<string, unknown>) {
+  if (apiPath === "v1/assessments" && Array.isArray(payload.items)) {
+    return {
+      ...payload,
+      items: payload.items.map((item) =>
+        item && typeof item === "object" ? sanitizeForBeneficiary(item as Record<string, unknown>) : item
+      ),
+    };
+  }
+  if (apiPath.startsWith("v1/projects/") && Array.isArray(payload.assessments)) {
+    return {
+      ...payload,
+      assessments: payload.assessments.map((item) =>
+        item && typeof item === "object" ? sanitizeForBeneficiary(item as Record<string, unknown>) : item
+      ),
+    };
+  }
+  if (apiPath.startsWith("v1/assessments/") || apiPath === "v1/documents/analyze") {
+    return sanitizeForBeneficiary(payload);
+  }
+  return payload;
 }
 
 async function handleProxy(req: NextRequest, context: { params: Promise<{ path: string[] }> }) {
@@ -41,9 +64,16 @@ async function handleProxy(req: NextRequest, context: { params: Promise<{ path: 
 
   const headers = new Headers();
   headers.set("X-API-Key", getApiKey());
+  if (session) {
+    headers.set("X-Actor-Id", session.userId);
+    headers.set("X-Actor-Role", session.role);
+    if (session.beneficiaryRefId) {
+      headers.set("X-Beneficiary-Ref-Id", session.beneficiaryRefId);
+    }
+  }
 
   let body: BodyInit | undefined = undefined;
-  if (req.method === "POST") {
+  if (req.method === "POST" || req.method === "PATCH") {
     const ctype = req.headers.get("content-type") || "";
     if (ctype.includes("multipart/form-data")) {
       const fd = await req.formData();
@@ -52,22 +82,25 @@ async function handleProxy(req: NextRequest, context: { params: Promise<{ path: 
       }
       body = fd;
     } else {
-      const jsonBody = await req.json().catch(() => ({})) as Record<string, unknown>;
-      // Enforce server-side identity for official reviews and annotations
-      if (apiPath.endsWith("/review") && session) {
-        jsonBody.reviewer_id = session.userId;
+      const rawText = await req.text();
+      if (rawText) {
+        const jsonBody = JSON.parse(rawText) as Record<string, unknown>;
+        // Enforce server-side identity for official reviews and annotations
+        if (apiPath.endsWith("/review") && session) {
+          jsonBody.reviewer_id = session.userId;
+        }
+        if (apiPath === "v1/annotations" && session) {
+          jsonBody.reviewer_id = session.userId;
+        }
+        if (apiPath.endsWith("/second-review") && session) {
+          jsonBody.second_reviewer_id = session.userId;
+        }
+        if (apiPath.endsWith("/adjudicate") && session) {
+          jsonBody.adjudicator_id = session.userId;
+        }
+        headers.set("Content-Type", "application/json");
+        body = JSON.stringify(jsonBody);
       }
-      if (apiPath === "v1/annotations" && session) {
-        jsonBody.reviewer_id = session.userId;
-      }
-      if (apiPath.endsWith("/second-review") && session) {
-        jsonBody.second_reviewer_id = session.userId;
-      }
-      if (apiPath.endsWith("/adjudicate") && session) {
-        jsonBody.adjudicator_id = session.userId;
-      }
-      headers.set("Content-Type", "application/json");
-      body = JSON.stringify(jsonBody);
     }
   }
 
@@ -80,19 +113,30 @@ async function handleProxy(req: NextRequest, context: { params: Promise<{ path: 
     });
 
     const outType = upstream.headers.get("content-type") || "";
-    if (outType.includes("image/") || outType.includes("application/pdf") || outType.includes("text/csv")) {
+    const outDisp = upstream.headers.get("content-disposition") || "";
+    if (
+      outType.includes("image/") ||
+      outType.includes("application/pdf") ||
+      outType.includes("text/csv") ||
+      outType.includes("application/octet-stream") ||
+      outDisp.length > 0
+    ) {
       const buf = await upstream.arrayBuffer();
+      const respHeaders: Record<string, string> = { "Content-Type": outType || "application/octet-stream" };
+      const nosniff = upstream.headers.get("x-content-type-options");
+      if (nosniff) respHeaders["X-Content-Type-Options"] = nosniff;
+      if (outDisp) respHeaders["Content-Disposition"] = outDisp;
       return new NextResponse(buf, {
         status: upstream.status,
-        headers: { "Content-Type": outType },
+        headers: respHeaders,
       });
     }
 
     const payload = await upstream.json().catch(() => ({ error: "Invalid upstream response" }));
     if (upstream.ok && session?.role === "BENEFICIARY" && payload && typeof payload === "object") {
-      if (apiPath.startsWith("v1/assessments/") || apiPath === "v1/documents/analyze") {
-        return NextResponse.json(sanitizeForBeneficiary(payload as Record<string, unknown>), { status: upstream.status });
-      }
+      return NextResponse.json(sanitizePayloadForBeneficiary(apiPath, payload as Record<string, unknown>), {
+        status: upstream.status,
+      });
     }
     return NextResponse.json(payload, { status: upstream.status });
   } catch (err) {
@@ -105,5 +149,9 @@ export async function GET(req: NextRequest, context: { params: Promise<{ path: s
 }
 
 export async function POST(req: NextRequest, context: { params: Promise<{ path: string[] }> }) {
+  return handleProxy(req, context);
+}
+
+export async function PATCH(req: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   return handleProxy(req, context);
 }

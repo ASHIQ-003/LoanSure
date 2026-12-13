@@ -12,8 +12,9 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Reques
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from pydantic import BaseModel, Field
 
-from ml.src.api.dependencies.auth import require_reviewer_auth
+from ml.src.api.dependencies.auth import ActorContext, enforce_beneficiary_scope, get_actor_context
 from ml.src.api.services.extraction_service import validate_uploaded_file
+from ml.src.api.services.workflow_service import sanitize_assessment_for_beneficiary
 
 router = APIRouter(prefix="/v1", tags=["Platform"])
 
@@ -49,7 +50,9 @@ class AdjudicationIn(BaseModel):
 
 
 @router.get("/overview")
-def get_overview(request: Request, _auth: str = Depends(require_reviewer_auth)):
+def get_overview(request: Request, actor: ActorContext = Depends(get_actor_context)):
+    if actor.is_beneficiary:
+        raise HTTPException(status_code=403, detail="Official authorization required.")
     store = request.app.state.services["store"]
     projects = store.list_projects()
     all_a = store.list_assessments(limit=1000, offset=0)["items"]
@@ -79,56 +82,76 @@ def list_assessments(
     search: Optional[str] = None,
     limit: int = Query(25, ge=1, le=200),
     offset: int = Query(0, ge=0),
-    _auth: str = Depends(require_reviewer_auth),
+    actor: ActorContext = Depends(get_actor_context),
 ):
     store = request.app.state.services["store"]
-    return store.list_assessments(
-        priority=priority,
+    effective_ben = actor.beneficiary_ref_id if actor.is_beneficiary else beneficiary_ref_id
+    res = store.list_assessments(
+        priority=None if actor.is_beneficiary else priority,
         review_status=review_status,
         final_decision=final_decision,
         loan_id=loan_id,
-        beneficiary_ref_id=beneficiary_ref_id,
+        beneficiary_ref_id=effective_ben,
         search=search,
         limit=limit,
         offset=offset,
     )
+    if actor.is_beneficiary:
+        res["items"] = [sanitize_assessment_for_beneficiary(item) for item in res["items"]]
+    return res
 
 
 @router.get("/projects")
 def list_projects(
     request: Request,
     beneficiary_ref_id: Optional[str] = None,
-    _auth: str = Depends(require_reviewer_auth),
+    actor: ActorContext = Depends(get_actor_context),
 ):
     store = request.app.state.services["store"]
-    projects = store.list_projects(beneficiary_ref_id=beneficiary_ref_id)
+    effective_ben = actor.beneficiary_ref_id if actor.is_beneficiary else beneficiary_ref_id
+    projects = store.list_projects(beneficiary_ref_id=effective_ben)
     for p in projects:
         p["submissions"] = store.list_submissions(loan_id=p["loan_id"])
     return {"projects": projects}
 
 
 @router.get("/projects/{loan_id}")
-def get_project(loan_id: str, request: Request, _auth: str = Depends(require_reviewer_auth)):
+def get_project(loan_id: str, request: Request, actor: ActorContext = Depends(get_actor_context)):
     store = request.app.state.services["store"]
-    projs = [p for p in store.list_projects() if p["loan_id"] == loan_id]
-    if not projs:
+    proj = store.get_project(loan_id)
+    if not proj:
         raise HTTPException(status_code=404, detail=f"Project '{loan_id}' not found.")
-    proj = projs[0]
+    enforce_beneficiary_scope(actor, proj.get("beneficiary_ref_id"))
     proj["submissions"] = store.list_submissions(loan_id=loan_id)
-    proj["assessments"] = store.list_assessments(loan_id=loan_id, limit=200)["items"]
+    assessments = store.list_assessments(loan_id=loan_id, limit=200)["items"]
+    if actor.is_beneficiary:
+        assessments = [sanitize_assessment_for_beneficiary(a) for a in assessments]
+    proj["assessments"] = assessments
     return proj
 
 
 @router.get("/documents/{document_id}/file")
-def get_document_file(document_id: str, request: Request, _auth: str = Depends(require_reviewer_auth)):
+def get_document_file(document_id: str, request: Request, actor: ActorContext = Depends(get_actor_context)):
     svcs = request.app.state.services
     subs = svcs["store"].list_submissions(document_id=document_id)
+    owner = svcs["store"].get_document_owner(document_id)
+    if not subs and owner is None:
+        raise HTTPException(status_code=404, detail=f"No stored file found for document '{document_id}'.")
+    enforce_beneficiary_scope(actor, owner)
     for s in subs:
         fp = s.get("file_path")
         if fp:
             data = svcs["storage"].read_file_bytes(fp)
             if data is not None:
-                return Response(content=data, media_type=s.get("mime_type") or "application/octet-stream")
+                safe_name = Path(s.get("filename") or f"{document_id}.bin").name.replace('"', "")
+                return Response(
+                    content=data,
+                    media_type=s.get("mime_type") or "application/octet-stream",
+                    headers={
+                        "X-Content-Type-Options": "nosniff",
+                        "Content-Disposition": f'inline; filename="{safe_name}"',
+                    },
+                )
     raise HTTPException(status_code=404, detail=f"No stored file found for document '{document_id}'.")
 
 
@@ -141,9 +164,39 @@ async def respond_to_request(
     submission_type: Literal["RESUBMISSION", "ADDITIONAL_DOCUMENT", "EXPLANATION"] = Form("RESUBMISSION"),
     notes: str = Form(""),
     file: Optional[UploadFile] = File(None),
-    _auth: str = Depends(require_reviewer_auth),
+    actor: ActorContext = Depends(get_actor_context),
 ):
-    store = request.app.state.services["store"]
+    svcs = request.app.state.services
+    store = svcs["store"]
+    workflow = svcs["workflow"]
+
+    effective_ben_id = actor.beneficiary_ref_id if actor.is_beneficiary else beneficiary_ref_id
+    proj = store.get_project(loan_id)
+    if actor.is_beneficiary:
+        if proj is None:
+            raise HTTPException(status_code=403, detail="Access denied: loan project not found.")
+        enforce_beneficiary_scope(actor, proj.get("beneficiary_ref_id"))
+
+    # Resolve and validate the parent before saving any uploaded file.
+    parent_ref = parent_submission_id.strip() or None
+    parent_doc_id = None
+    if parent_ref:
+        parent_submissions = store.list_submissions(document_id=parent_ref)
+        parent = next((s for s in parent_submissions if s.get("loan_id") == loan_id), None)
+
+        if parent is not None:
+            enforce_beneficiary_scope(actor, parent.get("beneficiary_ref_id"))
+            parent_doc_id = parent_ref
+        else:
+            parent = next(
+                (s for s in store.list_submissions(loan_id=loan_id)
+                 if s.get("submission_id") == parent_ref),
+                None,
+            )
+            if parent is None:
+                raise HTTPException(status_code=404, detail="Parent submission not found for this loan.")
+            enforce_beneficiary_scope(actor, parent.get("beneficiary_ref_id"))
+            parent_doc_id = parent.get("document_id")
     sub_id = f"SUB-{uuid.uuid4().hex[:8].upper()}"
     doc_id = f"DOC-RESUB-{uuid.uuid4().hex[:6].upper()}"
     saved_path = None
@@ -158,16 +211,17 @@ async def respond_to_request(
             raise HTTPException(status_code=400, detail=str(e))
         filename = Path(file.filename or "resubmission.bin").name
         mime_type = file.content_type or "application/octet-stream"
-        saved_path = request.app.state.services["storage"].save_file(tmp_path, f"{doc_id}_{filename}", content_type=mime_type)
+        saved_path = svcs["storage"].save_file(tmp_path, f"{doc_id}_{filename}", content_type=mime_type)
         Path(tmp_path).unlink(missing_ok=True)
+
 
     record = {
         "submission_id": sub_id,
         "document_id": doc_id,
         "assessment_id": None,
         "loan_id": loan_id,
-        "beneficiary_ref_id": beneficiary_ref_id,
-        "parent_submission_id": parent_submission_id or None,
+        "beneficiary_ref_id": effective_ben_id,
+        "parent_submission_id": parent_ref,
         "submission_type": submission_type,
         "file_path": saved_path,
         "filename": filename,
@@ -176,17 +230,26 @@ async def respond_to_request(
         "submitted_at": datetime.now(timezone.utc).isoformat(),
     }
     store.save_submission(record)
+    workflow.on_beneficiary_response_submitted(
+        submission=record,
+        actor_id=actor.actor_id if actor.is_beneficiary else effective_ben_id,
+        parent_document_id=parent_doc_id,
+    )
     return {"status": "RECORDED", "submission": record}
 
 
 @router.get("/annotations")
-def list_annotations(request: Request, _auth: str = Depends(require_reviewer_auth)):
+def list_annotations(request: Request, actor: ActorContext = Depends(get_actor_context)):
+    if actor.is_beneficiary:
+        raise HTTPException(status_code=403, detail="Official authorization required.")
     store = request.app.state.services["store"]
     return {"annotations": store.list_annotations()}
 
 
 @router.post("/annotations")
-def create_annotation(body: AnnotationCreateIn, request: Request, _auth: str = Depends(require_reviewer_auth)):
+def create_annotation(body: AnnotationCreateIn, request: Request, actor: ActorContext = Depends(get_actor_context)):
+    if actor.is_beneficiary:
+        raise HTTPException(status_code=403, detail="Official authorization required.")
     store = request.app.state.services["store"]
     if body.human_cls_status == "OVERRIDDEN" and not (body.override_reason or "").strip():
         raise HTTPException(status_code=422, detail="override_reason is required when overriding model category.")
@@ -214,8 +277,11 @@ def create_annotation(body: AnnotationCreateIn, request: Request, _auth: str = D
 
 
 @router.post("/annotations/{annotation_id}/second-review")
-def second_review_annotation(annotation_id: str, body: SecondReviewIn, request: Request, _auth: str = Depends(require_reviewer_auth)):
-    store = request.app.state.services["store"]
+def second_review_annotation(annotation_id: str, body: SecondReviewIn, request: Request, actor: ActorContext = Depends(get_actor_context)):
+    if actor.is_beneficiary:
+        raise HTTPException(status_code=403, detail="Official authorization required.")
+    svcs = request.app.state.services
+    store = svcs["store"]
     ann = store.get_annotation(annotation_id)
     if not ann:
         raise HTTPException(status_code=404, detail="Annotation not found.")
@@ -229,11 +295,16 @@ def second_review_annotation(annotation_id: str, body: SecondReviewIn, request: 
     ann["disagreement_flag"] = disagree
     ann["adjudication_status"] = "PENDING" if disagree else "AGREED"
     ann["updated_at"] = datetime.now(timezone.utc).isoformat()
-    return store.save_annotation(ann)
+    saved = store.save_annotation(ann)
+    if disagree:
+        svcs["workflow"].on_annotation_disagreement(annotation=saved, second_reviewer_id=body.second_reviewer_id)
+    return saved
 
 
 @router.post("/annotations/{annotation_id}/adjudicate")
-def adjudicate_annotation(annotation_id: str, body: AdjudicationIn, request: Request, _auth: str = Depends(require_reviewer_auth)):
+def adjudicate_annotation(annotation_id: str, body: AdjudicationIn, request: Request, actor: ActorContext = Depends(get_actor_context)):
+    if actor.is_beneficiary or (not actor.is_direct_api and actor.role != "ADJUDICATOR"):
+        raise HTTPException(status_code=403, detail="Adjudicator role required.")
     store = request.app.state.services["store"]
     ann = store.get_annotation(annotation_id)
     if not ann:
@@ -251,8 +322,10 @@ def adjudicate_annotation(annotation_id: str, body: AdjudicationIn, request: Req
 def export_annotations(
     request: Request,
     fmt: Literal["json", "csv"] = Query("json"),
-    _auth: str = Depends(require_reviewer_auth),
+    actor: ActorContext = Depends(get_actor_context),
 ):
+    if actor.is_beneficiary:
+        raise HTTPException(status_code=403, detail="Official authorization required.")
     store = request.app.state.services["store"]
     anns = store.list_annotations()
     if fmt == "json":
@@ -266,10 +339,13 @@ def export_annotations(
 
 
 @router.post("/demo/seed")
-def seed_deterministic_demo(request: Request, _auth: str = Depends(require_reviewer_auth)):
+def seed_deterministic_demo(request: Request, actor: ActorContext = Depends(get_actor_context)):
     """Create deterministic fictional demo scenario for DEMO-BEN-001 (Tailoring business ₹1,00,000)."""
+    if actor.is_beneficiary:
+        raise HTTPException(status_code=403, detail="Official authorization required.")
     svcs = request.app.state.services
     store = svcs["store"]
+    workflow = svcs["workflow"]
     now = datetime.now(timezone.utc).isoformat()
 
     plan = {
@@ -347,15 +423,39 @@ def seed_deterministic_demo(request: Request, _auth: str = Depends(require_revie
             "notes": "SYNTHETIC DEMO DATA — NOT REAL BENEFICIARY RECORDS",
             "submitted_at": now,
         })
+        workflow.on_document_validated(
+            document_id=doc_id,
+            loan_id="DEMO-LOAN-001",
+            beneficiary_ref_id="DEMO-BEN-001",
+            filename=f"{doc_id}.png",
+            content_type="image/png",
+        )
+        workflow.on_assessment_created(assessment, source="DEMO_SEED")
+        if doc_id == "DEMO-DOC-05":
+            workflow.notify(
+                recipient_role="BENEFICIARY",
+                recipient_user_id="DEMO-BEN-001",
+                beneficiary_ref_id="DEMO-BEN-001",
+                loan_id="DEMO-LOAN-001",
+                document_id=doc_id,
+                assessment_id=assessment["assessment_id"],
+                event_type="ADDITIONAL_INFO_REQUESTED",
+                severity="ACTION_REQUIRED",
+                title="Clearer Photo Needed for DEMO-DOC-05",
+                message="Please upload a sharper copy of DEMO-DOC-05 so an official can complete verification.",
+                action_url="/beneficiary",
+            )
         created_ids.append(assessment["assessment_id"])
 
     return {"status": "SEEDED", "loan_id": "DEMO-LOAN-001", "created_assessments": created_ids, "label": "SYNTHETIC DEMO DATA — NOT REAL BENEFICIARY RECORDS"}
 
 
 @router.post("/demo/reset")
-def reset_deterministic_demo(request: Request, _auth: str = Depends(require_reviewer_auth)):
+def reset_deterministic_demo(request: Request, actor: ActorContext = Depends(get_actor_context)):
     """Reset ONLY DEMO-% / synthetic demo records and re-seed; non-demo data is untouched."""
+    if actor.is_beneficiary:
+        raise HTTPException(status_code=403, detail="Official authorization required.")
     store = request.app.state.services["store"]
     deleted = store.reset_demo_data()
-    seeded = seed_deterministic_demo(request, _auth)
+    seeded = seed_deterministic_demo(request, actor)
     return {"status": "RESET_AND_SEEDED", "deleted": deleted, "seeded": seeded}

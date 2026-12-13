@@ -9,13 +9,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from ml.src.api.db.sqlite_store import SQLiteStore
 from ml.src.api.middleware.logging_middleware import PseudonymousLoggingMiddleware
 from ml.src.api.middleware.rate_limiter import RateLimitMiddleware
-from ml.src.api.routes import assessments, documents, health, platform
+from ml.src.api.routes import assessments, documents, health, platform, workflow
 from ml.src.api.services.classification_service import ClassificationService
 from ml.src.api.services.duplicate_service import DuplicateService
 from ml.src.api.services.extraction_service import ExtractionService
 from ml.src.api.services.matching_service import MatchingService
 from ml.src.api.services.review_service import ReviewService
 from ml.src.api.services.storage_service import EvidenceStorage
+from ml.src.api.services.workflow_service import WorkflowTrackingService
 
 
 @asynccontextmanager
@@ -46,6 +47,7 @@ async def lifespan(app: FastAPI):
         "matching": match_svc,
         "duplicate": DuplicateService(store=store),
         "review": ReviewService(store=store),
+        "workflow": WorkflowTrackingService(store=store),
     }
     yield
 
@@ -66,8 +68,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type", "X-API-Key"],
+    allow_methods=["GET", "POST", "PATCH"],
+    allow_headers=["Content-Type", "X-API-Key", "X-Actor-Id", "X-Actor-Role", "X-Beneficiary-Ref-Id"],
 )
 app.add_middleware(RateLimitMiddleware)
 app.add_middleware(PseudonymousLoggingMiddleware)
@@ -76,3 +78,4 @@ app.include_router(health.router)
 app.include_router(documents.router)
 app.include_router(assessments.router)
 app.include_router(platform.router)
+app.include_router(workflow.router)

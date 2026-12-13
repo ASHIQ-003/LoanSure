@@ -3,7 +3,16 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
-import { Upload, CheckCircle2, AlertTriangle, FileText, Camera, Send } from "lucide-react";
+import { Upload, CheckCircle2, AlertTriangle, FileText, Camera, Send, Clock } from "lucide-react";
+
+interface TimelineEvent {
+  event_id: string;
+  event_type: string;
+  stage: string;
+  status: string;
+  summary: string;
+  created_at: string;
+}
 
 interface Project {
   loan_id: string;
@@ -53,6 +62,19 @@ export default function BeneficiaryPage() {
   const [respondNotes, setRespondNotes] = useState("");
   const [respondFile, setRespondFile] = useState<File | null>(null);
   const [respondStatus, setRespondStatus] = useState("");
+  const [timelineDocId, setTimelineDocId] = useState<string | null>(null);
+  const [timelineEvents, setTimelineEvents] = useState<TimelineEvent[]>([]);
+
+  async function viewTimeline(docId: string) {
+    setTimelineDocId(docId);
+    const res = await fetch(`/api/loantrack/v1/documents/${docId}/timeline`);
+    if (res.ok) {
+      const data = await res.json();
+      setTimelineEvents(Array.isArray(data?.events) ? data.events : []);
+    } else {
+      setTimelineEvents([]);
+    }
+  }
 
   async function loadData() {
     const sRes = await fetch("/api/auth/session");
@@ -357,7 +379,8 @@ export default function BeneficiaryPage() {
                     <th className="py-2 pr-4">Vendor</th>
                     <th className="py-2 pr-4">Items Extracted</th>
                     <th className="py-2 pr-4">Total</th>
-                    <th className="py-2">Status</th>
+                    <th className="py-2 pr-4">Status</th>
+                    <th className="py-2 text-right">Timeline</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -373,16 +396,49 @@ export default function BeneficiaryPage() {
                           ? `₹${a.extraction_results.financial_summary.grand_total.value.toLocaleString("en-IN")}`
                           : "—"}
                       </td>
-                      <td className="py-2.5">
+                      <td className="py-2.5 pr-4">
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-800">
                           {a.final_decision === "ADDITIONAL_INFORMATION_REQUESTED" && <AlertTriangle className="w-3 h-3 text-amber-600" aria-hidden="true" />}
                           {a.final_decision === "PENDING" ? "Under Official Review" : a.final_decision.replaceAll("_", " ")}
                         </span>
                       </td>
+                      <td className="py-2.5 text-right">
+                        <button
+                          type="button"
+                          onClick={() => viewTimeline(a.document_id)}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-300 hover:bg-slate-100 text-xs text-slate-700"
+                        >
+                          <Clock className="w-3 h-3" aria-hidden="true" /> Timeline
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+            </div>
+          )}
+          {timelineDocId && (
+            <div className="mt-4 border-t border-slate-200 pt-4 space-y-2">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-800">
+                <span>Processing &amp; Review Timeline ({timelineDocId})</span>
+                <button type="button" onClick={() => setTimelineDocId(null)} className="text-slate-500 hover:text-slate-800">
+                  Close
+                </button>
+              </div>
+              {timelineEvents.length === 0 ? (
+                <p className="text-xs text-slate-500">No timeline events recorded yet.</p>
+              ) : (
+                <ul className="space-y-1.5">
+                  {timelineEvents.map((ev) => (
+                    <li key={ev.event_id} className="text-xs bg-slate-50 border border-slate-200 rounded p-2 flex flex-wrap justify-between gap-2">
+                      <div>
+                        <span className="font-semibold text-slate-900">[{ev.stage}]</span> {ev.summary}
+                      </div>
+                      <span className="text-slate-500">{new Date(ev.created_at).toLocaleString()}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           )}
         </section>

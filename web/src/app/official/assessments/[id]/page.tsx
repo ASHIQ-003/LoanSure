@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
-import { ArrowLeft, CheckCircle2, AlertCircle, Tag } from "lucide-react";
+import { ArrowLeft, CheckCircle2, AlertCircle, Tag, Clock } from "lucide-react";
 
 const TAXONOMY_CATEGORIES = [
   "machinery_equipment",
@@ -29,6 +29,15 @@ export default function AssessmentDetailPage() {
   const [confirmPending, setConfirmPending] = useState(false);
   const [msg, setMsg] = useState("");
   const [annStatus, setAnnStatus] = useState("");
+  const [timeline, setTimeline] = useState<Array<Record<string, any>>>([]);
+
+  async function loadTimeline(docId: string) {
+    const tRes = await fetch(`/api/loantrack/v1/documents/${docId}/timeline`);
+    if (tRes.ok) {
+      const tData = await tRes.json();
+      setTimeline(Array.isArray(tData?.events) ? tData.events : []);
+    }
+  }
 
   async function load() {
     const sRes = await fetch("/api/auth/session");
@@ -45,7 +54,11 @@ export default function AssessmentDetailPage() {
 
     const res = await fetch(`/api/loantrack/v1/assessments/${id}`);
     if (res.ok) {
-      setData(await res.json());
+      const loaded = await res.json();
+      setData(loaded);
+      if (loaded?.document_id) {
+        await loadTimeline(loaded.document_id);
+      }
     }
   }
 
@@ -65,7 +78,11 @@ export default function AssessmentDetailPage() {
       }),
     });
     if (res.ok) {
-      setData(await res.json());
+      const updated = await res.json();
+      setData(updated);
+      if (updated?.document_id) {
+        await loadTimeline(updated.document_id);
+      }
       setReason("");
       setConfirmPending(false);
       setMsg("Human decision recorded. Original machine assessment remains preserved.");
@@ -281,6 +298,20 @@ export default function AssessmentDetailPage() {
                     <div key={idx} className="text-xs bg-slate-50 border border-slate-200 rounded p-2">
                       <span className="font-semibold">{h.decision}</span> by {h.reviewer_id} — {h.reason}{" "}
                       <span className="text-slate-500">({h.timestamp})</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {timeline.length > 0 && (
+                <div className="pt-3 border-t border-slate-200 space-y-1.5">
+                  <div className="text-xs font-semibold text-slate-700 flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" /> Document Processing &amp; Workflow Timeline
+                  </div>
+                  {timeline.map((ev) => (
+                    <div key={ev.event_id} className="text-xs bg-slate-50 border border-slate-200 rounded p-2">
+                      <span className="font-semibold">[{ev.stage}] {ev.event_type}</span> — {ev.summary}{" "}
+                      <span className="text-slate-500">({ev.actor_id}, {ev.created_at})</span>
                     </div>
                   ))}
                 </div>
