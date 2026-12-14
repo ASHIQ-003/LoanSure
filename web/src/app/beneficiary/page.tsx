@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
+import { GovFooter } from "@/components/GovShell";
+import { useLanguage } from "@/lib/i18n";
 import { Upload, CheckCircle2, AlertTriangle, FileText, Camera, Send } from "lucide-react";
 
 interface Project {
@@ -40,6 +42,7 @@ interface BeneficiaryAssessment {
 
 export default function BeneficiaryPage() {
   const router = useRouter();
+  const { t } = useLanguage();
   const [user, setUser] = useState<{ userId: string; displayName: string; role: string; beneficiaryRefId: string | null } | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
   const [assessments, setAssessments] = useState<BeneficiaryAssessment[]>([]);
@@ -54,8 +57,8 @@ export default function BeneficiaryPage() {
   const [respondFile, setRespondFile] = useState<File | null>(null);
   const [respondStatus, setRespondStatus] = useState("");
 
-  async function loadData() {
-    const sRes = await fetch("/api/auth/session");
+  const loadData = useCallback(async (signal?: AbortSignal) => {
+    const sRes = await fetch("/api/auth/session", { signal });
     if (!sRes.ok) {
       router.push("/");
       return;
@@ -64,8 +67,8 @@ export default function BeneficiaryPage() {
     setUser(sData.user);
 
     const [pRes, aRes] = await Promise.all([
-      fetch("/api/loantrack/v1/projects"),
-      fetch("/api/loantrack/v1/assessments?limit=50"),
+      fetch("/api/loantrack/v1/projects", { signal }),
+      fetch("/api/loantrack/v1/assessments?limit=50", { signal }),
     ]);
     if (pRes.ok) {
       const pJson = await pRes.json();
@@ -75,15 +78,25 @@ export default function BeneficiaryPage() {
       const aJson = await aRes.json();
       setAssessments(aJson.items || []);
     }
-  }
+  }, [router]);
 
   useEffect(() => {
-    loadData();
-  }, []);
+    const controller = new AbortController();
+    loadData(controller.signal).catch((err) => {
+      if (err?.name !== "AbortError") {
+        // Ignore aborted fetches
+      }
+    });
+    return () => controller.abort();
+  }, [loadData]);
 
   const activeProject = projects[0];
-  const outstandingRequests = assessments.filter(
-    (a) => a.final_decision === "ADDITIONAL_INFORMATION_REQUESTED" || a.review_status === "ADDITIONAL_INFORMATION_REQUIRED"
+  const outstandingRequests = useMemo(
+    () =>
+      assessments.filter(
+        (a) => a.final_decision === "ADDITIONAL_INFORMATION_REQUESTED" || a.review_status === "ADDITIONAL_INFORMATION_REQUIRED"
+      ),
+    [assessments]
   );
 
   async function handleUpload(e: React.FormEvent) {
@@ -146,35 +159,42 @@ export default function BeneficiaryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-[#f4f6f9] flex flex-col">
       <Navbar user={user} />
-      <main className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-        <section aria-labelledby="proj-heading" className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs">
-          <div className="flex flex-wrap items-start justify-between gap-4">
+      <main id="main-content" className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
+        <section aria-labelledby="proj-heading" className="bg-white border border-slate-400 shadow-xs">
+          <div className="bg-[#003366] text-white px-4 py-2.5 text-sm font-bold flex items-center justify-between">
+            <span>{t("benRef")}: {user?.beneficiaryRefId || user?.userId || "Loading..."}</span>
+            {activeProject && (
+              <span className="text-xs font-normal text-amber-300">
+                {t("loanIdLabel")}: {activeProject.loan_id}
+              </span>
+            )}
+          </div>
+          <div className="p-5 flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-teal-700 uppercase tracking-wide">Beneficiary Reference</p>
-              <h1 id="proj-heading" className="text-xl font-bold text-slate-900 mt-0.5">
+              <h1 id="proj-heading" className="text-lg sm:text-xl font-bold text-slate-900">
                 {user?.beneficiaryRefId || user?.userId || "Loading..."}
               </h1>
-              <p className="text-sm text-slate-600 mt-1">
-                {activeProject ? `Approved Activity: ${activeProject.approved_activity}` : "No registered loan project loaded yet."}
+              <p className="text-sm text-slate-700 mt-1">
+                {activeProject ? `${t("approvedActivityLabel")}: ${activeProject.approved_activity}` : t("noProjectLoaded")}
               </p>
             </div>
             {activeProject && (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
-                <div className="bg-slate-50 border border-slate-200 rounded p-3">
-                  <div className="text-xs text-slate-500">Sanctioned Amount</div>
-                  <div className="font-semibold text-slate-900">₹{activeProject.sanctioned_amount.toLocaleString("en-IN")}</div>
+                <div className="bg-slate-50 border border-slate-300 p-3">
+                  <div className="text-xs text-slate-600">{t("sanctionedAmt")}</div>
+                  <div className="font-bold text-[#003366] tabular-nums">₹{activeProject.sanctioned_amount.toLocaleString("en-IN")}</div>
                 </div>
-                <div className="bg-slate-50 border border-slate-200 rounded p-3">
-                  <div className="text-xs text-slate-500">Disbursed Amount</div>
-                  <div className="font-semibold text-slate-900">
-                    {activeProject.disbursed_amount != null ? `₹${activeProject.disbursed_amount.toLocaleString("en-IN")}` : "Not recorded"}
+                <div className="bg-slate-50 border border-slate-300 p-3">
+                  <div className="text-xs text-slate-600">{t("disbursedAmt")}</div>
+                  <div className="font-bold text-[#138808] tabular-nums">
+                    {activeProject.disbursed_amount != null ? `₹${activeProject.disbursed_amount.toLocaleString("en-IN")}` : t("notRecorded")}
                   </div>
                 </div>
-                <div className="bg-slate-50 border border-slate-200 rounded p-3 col-span-2 sm:col-span-1">
-                  <div className="text-xs text-slate-500">Submitted Evidence</div>
-                  <div className="font-semibold text-slate-900">{assessments.length} document(s)</div>
+                <div className="bg-slate-50 border border-slate-300 p-3 col-span-2 sm:col-span-1">
+                  <div className="text-xs text-slate-600">{t("submittedEvidence")}</div>
+                  <div className="font-bold text-slate-900 tabular-nums">{assessments.length} {t("documentUnit")}</div>
                 </div>
               </div>
             )}
@@ -182,28 +202,31 @@ export default function BeneficiaryPage() {
         </section>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <section aria-labelledby="upload-heading" className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-4">
-            <h2 id="upload-heading" className="text-base font-semibold text-slate-900 flex items-center gap-2">
-              <Upload className="w-4 h-4 text-teal-700" aria-hidden="true" />
-              <span>Upload Purchase Evidence</span>
-            </h2>
+          <section aria-labelledby="upload-heading" className="bg-white border border-slate-400 shadow-xs">
+            <div className="bg-slate-200 border-b border-slate-300 px-4 py-2.5">
+              <h2 id="upload-heading" className="text-sm font-bold text-[#003366] flex items-center gap-2">
+                <Upload className="w-4 h-4" aria-hidden="true" />
+                <span>{t("uploadHeading")}</span>
+              </h2>
+            </div>
+            <div className="p-5 space-y-4">
             <div className="bg-slate-50 border border-slate-200 rounded p-3 text-xs text-slate-700 space-y-1">
               <div className="font-medium flex items-center gap-1.5 text-slate-900">
                 <Camera className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
-                <span>Document Capture Guidance</span>
+                <span>{t("captureGuidance")}</span>
               </div>
               <ul className="list-disc pl-4 space-y-0.5">
-                <li>Ensure the entire receipt and all four corners are visible.</li>
-                <li>Avoid flash glare and hold the camera steady.</li>
-                <li>Improve lighting and retake unclear photographs.</li>
-                <li>Supported formats: JPG, JPEG, PNG, PDF.</li>
+                <li>{t("guide1")}</li>
+                <li>{t("guide2")}</li>
+                <li>{t("guide3")}</li>
+                <li>{t("guide4")}</li>
               </ul>
             </div>
 
             <form onSubmit={handleUpload} className="space-y-3">
               <div>
                 <label htmlFor="invoice-file" className="block text-xs font-medium text-slate-700 mb-1">
-                  Select Invoice or Receipt File
+                  {t("selectInvoiceLabel")}
                 </label>
                 <input
                   id="invoice-file"
@@ -234,9 +257,9 @@ export default function BeneficiaryPage() {
               <button
                 type="submit"
                 disabled={!selectedFile || uploading || !activeProject}
-                className="w-full py-2 px-4 bg-[#0f1e36] hover:bg-slate-800 text-white text-sm font-medium rounded disabled:opacity-50"
+                className="w-full py-2.5 px-4 bg-[#0b2545] hover:bg-[#133560] text-white text-sm font-semibold rounded disabled:opacity-50 transition"
               >
-                {uploading ? "Uploading & Extracting..." : "Submit Evidence"}
+                {uploading ? t("uploadingExtracting") : t("submitEvidence")}
               </button>
             </form>
 
@@ -244,62 +267,66 @@ export default function BeneficiaryPage() {
               <div className="border border-teal-200 bg-teal-50/50 rounded p-3 text-xs space-y-2">
                 <div className="font-semibold text-teal-900 flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-teal-700" aria-hidden="true" />
-                  <span>Submission Recorded ({uploadResult.document_id})</span>
+                  <span>{t("submissionRecorded")} ({uploadResult.document_id})</span>
                 </div>
-                <div>Vendor: {uploadResult.extraction_results?.supplier?.name?.value || "Not detected"}</div>
-                <div>Grand Total: ₹{uploadResult.extraction_results?.financial_summary?.grand_total?.value ?? "—"}</div>
+                <div>{t("vendorLabel")}: {uploadResult.extraction_results?.supplier?.name?.value || t("notDetected")}</div>
+                <div>{t("grandTotalLabel")}: ₹{uploadResult.extraction_results?.financial_summary?.grand_total?.value ?? "—"}</div>
                 {uploadResult.warnings?.length > 0 && (
                   <div className="text-amber-900 bg-amber-50 border border-amber-200 rounded p-2">
-                    Quality / Document Notes: {uploadResult.warnings.join(", ")}
+                    {t("qualityNotesLabel")}: {uploadResult.warnings.join(", ")}
                   </div>
                 )}
               </div>
             )}
+            </div>
           </section>
 
-          <section aria-labelledby="respond-heading" className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-4">
-            <h2 id="respond-heading" className="text-base font-semibold text-slate-900 flex items-center gap-2">
-              <Send className="w-4 h-4 text-teal-700" aria-hidden="true" />
-              <span>Respond to Document Requests ({outstandingRequests.length})</span>
-            </h2>
+          <section aria-labelledby="respond-heading" className="bg-white border border-slate-400 shadow-xs">
+            <div className="bg-slate-200 border-b border-slate-300 px-4 py-2.5">
+              <h2 id="respond-heading" className="text-sm font-bold text-[#003366] flex items-center gap-2">
+                <Send className="w-4 h-4" aria-hidden="true" />
+                <span>{t("respondHeading")} ({outstandingRequests.length})</span>
+              </h2>
+            </div>
+            <div className="p-5 space-y-4">
             {outstandingRequests.length > 0 ? (
               <div className="space-y-2">
                 {outstandingRequests.map((req) => (
                   <div key={req.assessment_id} className="text-xs bg-amber-50 border border-amber-200 rounded p-2.5 flex items-start justify-between gap-2">
                     <div>
                       <div className="font-medium text-amber-950">{req.document_id}</div>
-                      <div className="text-amber-900">Status: Additional documentation or clearer image requested</div>
+                      <div className="text-amber-900">{t("statusInfoRequested")}</div>
                     </div>
                     <button
                       type="button"
                       onClick={() => setRespondDocId(req.document_id)}
                       className="px-2 py-1 bg-white border border-amber-300 rounded text-amber-950 hover:bg-amber-100"
                     >
-                      Select
+                      {t("selectBtn")}
                     </button>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-slate-600">No outstanding official requests. You may still submit supporting explanations below.</p>
+              <p className="text-xs text-slate-600">{t("noOutstandingRequests")}</p>
             )}
 
             <form onSubmit={handleRespond} className="space-y-3">
               <div>
-                <label htmlFor="resp-type" className="block text-xs font-medium text-slate-700 mb-1">Response Type</label>
+                <label htmlFor="resp-type" className="block text-xs font-medium text-slate-700 mb-1">{t("responseTypeLabel")}</label>
                 <select
                   id="resp-type"
                   value={respondType}
                   onChange={(e) => setRespondType(e.target.value as "RESUBMISSION" | "ADDITIONAL_DOCUMENT" | "EXPLANATION")}
                   className="w-full px-3 py-2 text-sm border border-slate-300 rounded"
                 >
-                  <option value="RESUBMISSION">Corrected Photograph / Resubmission</option>
-                  <option value="ADDITIONAL_DOCUMENT">Additional Invoice / Supporting Document</option>
-                  <option value="EXPLANATION">Supporting Explanation</option>
+                  <option value="RESUBMISSION">{t("respResubmission")}</option>
+                  <option value="ADDITIONAL_DOCUMENT">{t("respAdditional")}</option>
+                  <option value="EXPLANATION">{t("respExplanation")}</option>
                 </select>
               </div>
               <div>
-                <label htmlFor="resp-ref" className="block text-xs font-medium text-slate-700 mb-1">Reference Document ID (optional)</label>
+                <label htmlFor="resp-ref" className="block text-xs font-medium text-slate-700 mb-1">{t("refDocIdLabel")}</label>
                 <input
                   id="resp-ref"
                   value={respondDocId}
@@ -309,7 +336,7 @@ export default function BeneficiaryPage() {
                 />
               </div>
               <div>
-                <label htmlFor="resp-notes" className="block text-xs font-medium text-slate-700 mb-1">Explanation / Details</label>
+                <label htmlFor="resp-notes" className="block text-xs font-medium text-slate-700 mb-1">{t("explanationLabel")}</label>
                 <textarea
                   id="resp-notes"
                   rows={2}
@@ -320,7 +347,7 @@ export default function BeneficiaryPage() {
                 />
               </div>
               <div>
-                <label htmlFor="resp-file" className="block text-xs font-medium text-slate-700 mb-1">Attach File (optional)</label>
+                <label htmlFor="resp-file" className="block text-xs font-medium text-slate-700 mb-1">{t("attachFileLabel")}</label>
                 <input
                   id="resp-file"
                   type="file"
@@ -333,50 +360,54 @@ export default function BeneficiaryPage() {
               <button
                 type="submit"
                 disabled={!activeProject}
-                className="w-full py-2 px-4 bg-teal-700 hover:bg-teal-800 text-white text-sm font-medium rounded disabled:opacity-50"
+                className="w-full py-2.5 px-4 bg-[#138808] hover:bg-[#0f6d06] text-white text-sm font-semibold disabled:opacity-50 transition"
               >
-                Submit Response
+                {t("submitResponse")}
               </button>
             </form>
+            </div>
           </section>
         </div>
 
-        <section aria-labelledby="history-heading" className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs">
-          <h2 id="history-heading" className="text-base font-semibold text-slate-900 mb-3 flex items-center gap-2">
-            <FileText className="w-4 h-4 text-teal-700" aria-hidden="true" />
-            <span>Submitted Purchase Evidence ({assessments.length})</span>
-          </h2>
+        <section aria-labelledby="history-heading" className="bg-white border border-slate-400 shadow-xs">
+          <div className="bg-[#003366] text-white px-4 py-2.5">
+            <h2 id="history-heading" className="text-sm font-bold flex items-center gap-2">
+              <FileText className="w-4 h-4" aria-hidden="true" />
+              <span>{t("submittedHistoryHeading")} ({assessments.length})</span>
+            </h2>
+          </div>
+          <div className="p-5">
           {assessments.length === 0 ? (
-            <p className="text-sm text-slate-600">No submissions recorded yet.</p>
+            <p className="text-sm text-slate-600">{t("noSubmissionsYet")}</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm border-collapse">
+              <table className="w-full text-left text-sm border border-slate-300 border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs text-slate-500 uppercase">
-                    <th className="py-2 pr-4">Document</th>
-                    <th className="py-2 pr-4">Vendor</th>
-                    <th className="py-2 pr-4">Items Extracted</th>
-                    <th className="py-2 pr-4">Total</th>
-                    <th className="py-2">Status</th>
+                  <tr className="bg-slate-200 text-[#003366] text-xs font-bold uppercase border-b border-slate-300">
+                    <th className="py-2.5 px-3 border-r border-slate-300">{t("colDocument")}</th>
+                    <th className="py-2.5 px-3 border-r border-slate-300">{t("colVendor")}</th>
+                    <th className="py-2.5 px-3 border-r border-slate-300">{t("colItems")}</th>
+                    <th className="py-2.5 px-3 border-r border-slate-300">{t("colTotal")}</th>
+                    <th className="py-2.5 px-3">{t("colStatus")}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-200">
                   {assessments.map((a) => (
-                    <tr key={a.assessment_id}>
-                      <td className="py-2.5 pr-4 font-medium text-slate-900">{a.document_id}</td>
-                      <td className="py-2.5 pr-4 text-slate-700">{a.extraction_results?.supplier?.name?.value || "Not detected"}</td>
-                      <td className="py-2.5 pr-4 text-slate-700">
+                    <tr key={a.assessment_id} className="even:bg-slate-50">
+                      <td className="py-2.5 px-3 font-medium text-slate-900 border-r border-slate-200">{a.document_id}</td>
+                      <td className="py-2.5 px-3 text-slate-700 border-r border-slate-200">{a.extraction_results?.supplier?.name?.value || t("notDetected")}</td>
+                      <td className="py-2.5 px-3 text-slate-700 border-r border-slate-200">
                         {(a.extraction_results?.line_items || []).map((li) => li.description).join(", ") || "—"}
                       </td>
-                      <td className="py-2.5 pr-4 text-slate-900">
+                      <td className="py-2.5 px-3 text-slate-900 tabular-nums border-r border-slate-200">
                         {a.extraction_results?.financial_summary?.grand_total?.value != null
                           ? `₹${a.extraction_results.financial_summary.grand_total.value.toLocaleString("en-IN")}`
                           : "—"}
                       </td>
-                      <td className="py-2.5">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-800">
+                      <td className="py-2.5 px-3">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 border border-slate-300 text-xs font-medium bg-slate-100 text-slate-800">
                           {a.final_decision === "ADDITIONAL_INFORMATION_REQUESTED" && <AlertTriangle className="w-3 h-3 text-amber-600" aria-hidden="true" />}
-                          {a.final_decision === "PENDING" ? "Under Official Review" : a.final_decision.replaceAll("_", " ")}
+                          {a.final_decision === "PENDING" ? t("underOfficialReview") : a.final_decision.replaceAll("_", " ")}
                         </span>
                       </td>
                     </tr>
@@ -385,8 +416,10 @@ export default function BeneficiaryPage() {
               </table>
             </div>
           )}
+          </div>
         </section>
       </main>
+      <GovFooter />
     </div>
   );
 }

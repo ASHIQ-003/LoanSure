@@ -138,7 +138,7 @@ async def respond_to_request(
     loan_id: str = Form(...),
     beneficiary_ref_id: str = Form(...),
     parent_submission_id: str = Form(""),
-    submission_type: Literal["RESUBMISSION", "ADDITIONAL_DOCUMENT", "EXPLANATION"] = Form("RESUBMISSION"),
+    submission_type: Literal["RESUBMISSION", "ADDITIONAL_DOCUMENT", "EXPLANATION", "FIELD_INSPECTION_PHOTO"] = Form("RESUBMISSION"),
     notes: str = Form(""),
     file: Optional[UploadFile] = File(None),
     _auth: str = Depends(require_reviewer_auth),
