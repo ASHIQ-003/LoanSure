@@ -1,9 +1,11 @@
 """Pre-extracted assessment & human-review decision routes."""
 
+from datetime import datetime, timezone
+import uuid
 from fastapi import APIRouter, Depends, HTTPException, Request
 
 from ml.src.api.dependencies.auth import require_reviewer_auth
-from ml.src.api.schemas.requests import AssessmentRequest, HumanReviewDecisionRequest
+from ml.src.api.schemas.requests import AssessmentRequest, FieldInspectionRequest, HumanReviewDecisionRequest
 from ml.src.api.schemas.responses import AssessmentResponse
 
 router = APIRouter(prefix="/v1/assessments", tags=["Assessments"])
@@ -73,3 +75,43 @@ def submit_human_review(
     if rec is None:
         raise HTTPException(status_code=404, detail=f"Assessment '{assessment_id}' not found.")
     return rec
+
+
+@router.get("/{assessment_id}/inspections", summary="List physical field inspections for an assessment")
+def list_field_inspections(
+    assessment_id: str,
+    request: Request,
+    _auth: str = Depends(require_reviewer_auth),
+):
+    store = request.app.state.services["store"]
+    if store.get_assessment(assessment_id) is None:
+        raise HTTPException(status_code=404, detail=f"Assessment '{assessment_id}' not found.")
+    return {"inspections": store.list_field_inspections(assessment_id)}
+
+
+@router.post("/{assessment_id}/inspections", summary="Record a structured physical field inspection report")
+def create_field_inspection(
+    assessment_id: str,
+    body: FieldInspectionRequest,
+    request: Request,
+    _auth: str = Depends(require_reviewer_auth),
+):
+    store = request.app.state.services["store"]
+    rec = store.get_assessment(assessment_id)
+    if rec is None:
+        raise HTTPException(status_code=404, detail=f"Assessment '{assessment_id}' not found.")
+    inspection = {
+        "inspection_id": f"INSP-{uuid.uuid4().hex[:8].upper()}",
+        "assessment_id": assessment_id,
+        "loan_id": rec["loan_id"],
+        "inspector_id": body.inspector_id,
+        "district_block": body.district_block,
+        "gps_coordinates": body.gps_coordinates,
+        "asset_present": body.asset_present,
+        "serial_matches": body.serial_matches,
+        "premises_active": body.premises_active,
+        "site_photo_doc_id": body.site_photo_doc_id,
+        "notes": body.notes,
+        "inspected_at": datetime.now(timezone.utc).isoformat(),
+    }
+    return {"status": "RECORDED", "inspection": store.save_field_inspection(inspection)}

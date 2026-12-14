@@ -42,3 +42,27 @@ def test_evidence_storage_local_fallback_and_mock_gcs(tmp_path: Path):
     uri = gcs_st.save_file(str(src), "DOC-2_sample.txt", "text/plain")
     assert uri == "gs://demo-bucket/uploads/DOC-2_sample.txt"
     assert gcs_st.read_file_bytes(uri) == b"hello-gcs"
+
+
+def test_sqlite_field_inspections_roundtrip(tmp_path):
+    store = SQLiteStore(db_path=str(tmp_path / "insp.db"))
+    rec = {
+        "inspection_id": "INSP-001",
+        "assessment_id": "ASSESS-1",
+        "loan_id": "LOAN-1",
+        "inspector_id": "INSP-301",
+        "district_block": "Madurai North",
+        "gps_coordinates": "9.9252 N, 78.1198 E",
+        "asset_present": True,
+        "serial_matches": True,
+        "premises_active": True,
+        "site_photo_doc_id": "DOC-PHOTO-1",
+        "notes": "Verified sewing machine on site.",
+        "inspected_at": "2026-12-15T00:00:00+00:00",
+    }
+    store.save_field_inspection(rec)
+    rows = store.list_field_inspections("ASSESS-1")
+    assert len(rows) == 1
+    assert rows[0]["inspection_id"] == "INSP-001"
+    assert rows[0]["asset_present"] is True
+    assert rows[0]["district_block"] == "Madurai North"

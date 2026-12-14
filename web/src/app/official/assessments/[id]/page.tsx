@@ -42,6 +42,7 @@ export default function AssessmentDetailPage() {
   const [districtBlock, setDistrictBlock] = useState("");
   const [gpsLocation, setGpsLocation] = useState("");
   const [inspectionPhoto, setInspectionPhoto] = useState<File | null>(null);
+  const [inspections, setInspections] = useState<Array<Record<string, any>>>([]);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     const sRes = await fetch("/api/auth/session", { signal });
@@ -56,9 +57,16 @@ export default function AssessmentDetailPage() {
     }
     setUser(sData.user);
 
-    const res = await fetch(`/api/loantrack/v1/assessments/${id}`, { signal });
+    const [res, inspRes] = await Promise.all([
+      fetch(`/api/loantrack/v1/assessments/${id}`, { signal }),
+      fetch(`/api/loantrack/v1/assessments/${id}/inspections`, { signal }),
+    ]);
     if (res.ok) {
       setData(await res.json());
+    }
+    if (inspRes.ok) {
+      const ij = await inspRes.json();
+      setInspections(ij.inspections || []);
     }
   }, [id, router]);
 
@@ -83,6 +91,7 @@ export default function AssessmentDetailPage() {
       if (inspectionChecks.serialMatches) checks.push("SerialMatch=YES");
       if (inspectionChecks.premisesActive) checks.push("PremisesActive=YES");
       if (checks.length > 0) inspectionParts.push(`FieldChecklist[${checks.join(", ")}]`);
+      let sitePhotoDocId: string | null = null;
       if (inspectionPhoto && data) {
         const fd = new FormData();
         fd.append("loan_id", String(data.loan_id || ""));
@@ -98,7 +107,31 @@ export default function AssessmentDetailPage() {
         if (upRes.ok) {
           const upJson = await upRes.json();
           const photoDocId = upJson?.submission?.document_id;
-          if (photoDocId) inspectionParts.push(`SitePhoto=${photoDocId}`);
+          if (photoDocId) {
+            sitePhotoDocId = photoDocId;
+            inspectionParts.push(`SitePhoto=${photoDocId}`);
+          }
+        }
+      }
+      // Persist structured report into dedicated field_inspections table
+      const inspPost = await fetch(`/api/loantrack/v1/assessments/${id}/inspections`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          inspector_id: user?.userId || "OFFICIAL",
+          district_block: districtBlock.trim() || null,
+          gps_coordinates: gpsLocation.trim() || null,
+          asset_present: inspectionChecks.assetPresent,
+          serial_matches: inspectionChecks.serialMatches,
+          premises_active: inspectionChecks.premisesActive,
+          site_photo_doc_id: sitePhotoDocId,
+          notes: reason.trim(),
+        }),
+      });
+      if (inspPost.ok) {
+        const ij = await inspPost.json();
+        if (ij.inspection) {
+          setInspections((prev) => [ij.inspection, ...prev]);
         }
       }
     }
@@ -425,6 +458,28 @@ export default function AssessmentDetailPage() {
                     <div key={idx} className="text-xs bg-slate-50 border border-slate-200 rounded p-2">
                       <span className="font-semibold">{h.decision}</span> by {h.reviewer_id} — {h.reason}{" "}
                       <span className="text-slate-500">({h.timestamp})</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {inspections.length > 0 && (
+                <div className="pt-3 border-t border-slate-200 space-y-1.5">
+                  <div className="text-xs font-semibold text-[#7F1D1D] flex items-center gap-1">
+                    <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" /> Recorded Physical Field Inspections ({inspections.length})
+                  </div>
+                  {inspections.map((insp) => (
+                    <div key={insp.inspection_id} className="text-xs bg-red-50/50 border border-red-200 p-2 space-y-0.5">
+                      <div className="font-semibold text-slate-900">
+                        {insp.inspection_id} by {insp.inspector_id}{" "}
+                        {insp.district_block ? `• ${insp.district_block}` : ""}{" "}
+                        {insp.gps_coordinates ? `(${insp.gps_coordinates})` : ""}
+                      </div>
+                      <div className="text-slate-700">
+                        Asset Present: {insp.asset_present ? "Yes" : "No"} | Serial Match: {insp.serial_matches ? "Yes" : "No"} | Active Site: {insp.premises_active ? "Yes" : "No"}
+                        {insp.site_photo_doc_id ? ` | Site Photo: ${insp.site_photo_doc_id}` : ""}
+                      </div>
+                      <div className="text-slate-600">{insp.notes}</div>
                     </div>
                   ))}
                 </div>

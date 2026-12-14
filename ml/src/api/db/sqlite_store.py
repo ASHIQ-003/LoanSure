@@ -112,6 +112,22 @@ class SQLiteStore:
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL
                 );
+
+                CREATE TABLE IF NOT EXISTS field_inspections (
+                    inspection_id TEXT PRIMARY KEY,
+                    assessment_id TEXT NOT NULL,
+                    loan_id TEXT NOT NULL,
+                    inspector_id TEXT NOT NULL,
+                    district_block TEXT,
+                    gps_coordinates TEXT,
+                    asset_present INTEGER NOT NULL DEFAULT 0,
+                    serial_matches INTEGER NOT NULL DEFAULT 0,
+                    premises_active INTEGER NOT NULL DEFAULT 0,
+                    site_photo_doc_id TEXT,
+                    notes TEXT NOT NULL,
+                    inspected_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_insp_assess ON field_inspections(assessment_id);
                 """
             )
 
@@ -321,6 +337,48 @@ class SQLiteStore:
                 params.append(document_id)
             q += " ORDER BY submitted_at DESC"
             return [dict(r) for r in conn.execute(q, params).fetchall()]
+
+    def save_field_inspection(self, rec: Dict[str, Any]) -> Dict[str, Any]:
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                """
+                INSERT OR REPLACE INTO field_inspections (
+                    inspection_id, assessment_id, loan_id, inspector_id,
+                    district_block, gps_coordinates, asset_present, serial_matches,
+                    premises_active, site_photo_doc_id, notes, inspected_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    rec["inspection_id"],
+                    rec["assessment_id"],
+                    rec["loan_id"],
+                    rec["inspector_id"],
+                    rec.get("district_block"),
+                    rec.get("gps_coordinates"),
+                    1 if rec.get("asset_present") else 0,
+                    1 if rec.get("serial_matches") else 0,
+                    1 if rec.get("premises_active") else 0,
+                    rec.get("site_photo_doc_id"),
+                    rec["notes"],
+                    rec["inspected_at"],
+                ),
+            )
+        return rec
+
+    def list_field_inspections(self, assessment_id: str) -> List[Dict[str, Any]]:
+        with self._lock, self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM field_inspections WHERE assessment_id = ? ORDER BY inspected_at DESC",
+                (assessment_id,),
+            ).fetchall()
+            out = []
+            for r in rows:
+                d = dict(r)
+                d["asset_present"] = bool(d.get("asset_present"))
+                d["serial_matches"] = bool(d.get("serial_matches"))
+                d["premises_active"] = bool(d.get("premises_active"))
+                out.append(d)
+            return out
 
     def save_annotation(self, ann: Dict[str, Any]) -> Dict[str, Any]:
         with self._lock, self._connect() as conn:

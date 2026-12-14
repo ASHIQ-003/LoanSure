@@ -10,7 +10,7 @@ export default function LoginPage() {
   const router = useRouter();
   const { t } = useLanguage();
   const [loginTab, setLoginTab] = useState<"DEPARTMENTAL" | "BENEFICIARY">("DEPARTMENTAL");
-  const [deptRole, setDeptRole] = useState<"OFFICIAL" | "ADJUDICATOR">("OFFICIAL");
+  const [deptRole, setDeptRole] = useState<"OFFICIAL" | "ADJUDICATOR" | "FIELD_INSPECTOR">("OFFICIAL");
   const [userId, setUserId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -23,7 +23,7 @@ export default function LoginPage() {
     setPassword("");
   }
 
-  function switchDeptRole(role: "OFFICIAL" | "ADJUDICATOR") {
+  function switchDeptRole(role: "OFFICIAL" | "ADJUDICATOR" | "FIELD_INSPECTOR") {
     setDeptRole(role);
     setError("");
     setUserId("");
@@ -189,11 +189,12 @@ export default function LoginPage() {
                   <select
                     id="dept-role"
                     value={deptRole}
-                    onChange={(e) => switchDeptRole(e.target.value as "OFFICIAL" | "ADJUDICATOR")}
+                    onChange={(e) => switchDeptRole(e.target.value as "OFFICIAL" | "ADJUDICATOR" | "FIELD_INSPECTOR")}
                     className="w-full px-3 py-2 text-sm border border-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-[#003366]"
                   >
                     <option value="OFFICIAL">Verification Official</option>
                     <option value="ADJUDICATOR">Senior Adjudicator</option>
+                    <option value="FIELD_INSPECTOR">Field Inspector</option>
                   </select>
                 </div>
               )}
