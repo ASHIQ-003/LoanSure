@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { UserCheck, Building2, Scale, FileScan, ShieldAlert, CheckSquare } from "lucide-react";
-import { GovEmblem, GovFooter, GovUtilityStrip } from "@/components/GovShell";
+import { UserCheck, Building2, Scale, Lock, FileText, CheckCircle2, ClipboardCheck } from "lucide-react";
+import { GovFooter, GovMasthead, GovNoticeStrip, GovUtilityStrip } from "@/components/GovShell";
 import { useLanguage } from "@/lib/i18n";
 
 export default function LoginPage() {
@@ -40,164 +40,193 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f4f6f9]">
-      <GovUtilityStrip demoNotice="SYNTHETIC DEMO DATA — NOT REAL BENEFICIARY RECORDS. Final verification decisions always remain with authorised human officials." />
-
-      <main id="main-content" className="flex-1 flex items-center justify-center p-4 sm:p-8">
-        <div className="w-full max-w-5xl grid md:grid-cols-12 bg-white border border-slate-300 rounded-md shadow-sm overflow-hidden">
-          <div className="md:col-span-7 bg-[#0b2545] text-white p-6 sm:p-8 flex flex-col justify-between border-b-4 md:border-b-0 md:border-r-4 border-[#7f1d1d]">
-            <div>
-              <div className="flex items-center gap-3.5 pb-5 border-b border-slate-700/80 mb-5">
-                <GovEmblem className="w-12 h-12 shrink-0" />
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#FBBF24]">
-                    தமிழ்நாடு அரசு • Government of Tamil Nadu (Demo)
-                  </div>
-                  <div className="text-xl font-bold tracking-tight text-white">
-                    LoanTrack Portal
-                  </div>
-                  <div className="text-xs text-slate-300">
-                    கடன் பயன்பாடு சரிபார்ப்பு மற்றும் சான்று மேலாண்மை தளம்
-                  </div>
-                </div>
-              </div>
-
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight mb-3 text-white">
-                {t("loginTitle")}
-              </h1>
-              <p className="text-sm text-slate-200 leading-relaxed mb-6">
-                {t("loginSubtitle")}
-              </p>
-
-              <div className="space-y-3">
-                <div className="flex items-start gap-3 bg-[#071930]/80 border border-slate-700 rounded p-3">
-                  <FileScan className="w-5 h-5 text-[#FF9933] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <div className="text-xs font-semibold text-white">Online Bill Upload &amp; ML Extraction</div>
-                    <div className="text-xs text-slate-300">
-                      Extracts vendor, invoice totals, and line items automatically from uploaded receipts.
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 bg-[#071930]/80 border border-slate-700 rounded p-3">
-                  <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <div className="text-xs font-semibold text-white">Approved Plan Comparison &amp; Anomaly Flags</div>
-                    <div className="text-xs text-slate-300">
-                      Classifies items against the sanctioned business plan and flags potential duplicates or mismatches.
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 bg-[#071930]/80 border border-slate-700 rounded p-3">
-                  <CheckSquare className="w-5 h-5 text-[#22c55e] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <div className="text-xs font-semibold text-white">Centralised Official Review &amp; Escalation</div>
-                    <div className="text-xs text-slate-300">
-                      Officials verify evidence, request clarifications, or escalate cases for physical field inspection.
-                    </div>
-                  </div>
-                </div>
-              </div>
+    <div className="min-h-screen flex flex-col bg-[#f1f5f9]">
+      <header>
+        <GovUtilityStrip />
+        <GovMasthead />
+        <nav aria-label="Portal navigation" className="bg-[#003366] text-white border-b-2 border-[#D97706]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between text-xs sm:text-sm">
+            <div className="flex items-center">
+              <span className="px-4 py-2.5 bg-[#002244] text-[#FBBF24] font-semibold border-r border-blue-900/60">
+                Portal Home
+              </span>
+              <a href="#process-section" className="px-4 py-2.5 hover:bg-[#004080] border-r border-blue-900/60">
+                Verification Process
+              </a>
+              <a href="#login-panel" className="px-4 py-2.5 hover:bg-[#004080] border-r border-blue-900/60">
+                Official &amp; Beneficiary Login
+              </a>
             </div>
-
-            <div className="mt-6 pt-4 border-t border-slate-700/80 text-[11px] text-slate-400">
-              Server-side session authentication &amp; API proxy enabled. Automated analysis assists prioritisation only; final decisions remain human-controlled.
+            <div className="hidden sm:block text-[11px] text-slate-200 py-2">
+              Session Auth &amp; Server Proxy Active
             </div>
           </div>
+        </nav>
+        <GovNoticeStrip notice="SYNTHETIC DEMO DATA — NOT REAL BENEFICIARY RECORDS. Final verification decisions always remain with authorised human officials." />
+      </header>
 
-          <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-center">
-            <div className="border-l-4 border-[#1e40af] pl-3 mb-5">
-              <h2 className="text-lg font-bold text-slate-900">{t("signInHeading")}</h2>
-              <p className="text-xs text-slate-600">{t("signInSub")}</p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-2.5 mb-5">
-              <button
-                type="button"
-                onClick={() => signIn("DEMO-BEN-001", "demo-ben-password")}
-                className="flex items-center gap-3 p-3 text-left rounded border border-slate-300 hover:border-[#138808] hover:bg-emerald-50/40 transition"
-              >
-                <div className="p-2 rounded bg-emerald-50 border border-emerald-200">
-                  <UserCheck className="w-4 h-4 text-[#138808] shrink-0" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-slate-900">Beneficiary Portal (DEMO-BEN-001)</div>
-                  <div className="text-xs text-slate-600">Upload invoices &amp; respond to document requests</div>
-                </div>
-              </button>
-              <button
-                type="button"
-                onClick={() => signIn("OFF-101", "demo-official-password")}
-                className="flex items-center gap-3 p-3 text-left rounded border border-slate-300 hover:border-[#1e40af] hover:bg-blue-50/40 transition"
-              >
-                <div className="p-2 rounded bg-blue-50 border border-blue-200">
-                  <Building2 className="w-4 h-4 text-[#0b2545] shrink-0" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-slate-900">Verification Official (OFF-101)</div>
-                  <div className="text-xs text-slate-600">Review queue, side-by-side verification &amp; escalation</div>
-                </div>
-              </button>
-              <button
-                type="button"
-                onClick={() => signIn("ADJ-201", "demo-adjudicator-password")}
-                className="flex items-center gap-3 p-3 text-left rounded border border-slate-300 hover:border-[#FF9933] hover:bg-amber-50/40 transition"
-              >
-                <div className="p-2 rounded bg-amber-50 border border-amber-200">
-                  <Scale className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-slate-900">Senior Adjudicator (ADJ-201)</div>
-                  <div className="text-xs text-slate-600">Gold annotation queue, disagreement resolution &amp; export</div>
-                </div>
-              </button>
-            </div>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                signIn(userId, password);
-              }}
-              className="space-y-3 border-t border-slate-200 pt-4"
-            >
-              <div>
-                <label htmlFor="userId" className="block text-xs font-semibold text-slate-700 mb-1">
-                  User Reference ID
-                </label>
-                <input
-                  id="userId"
-                  value={userId}
-                  onChange={(e) => setUserId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-[#1e40af]"
-                  required
-                />
+      <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="grid lg:grid-cols-12 gap-6 items-start">
+          {/* Left 7 Cols: Official Government Portal Info & Workflow */}
+          <div className="lg:col-span-7 space-y-5">
+            <section className="bg-white border border-slate-300 shadow-xs">
+              <div className="bg-[#003366] text-white px-4 py-2.5 text-sm font-bold flex items-center justify-between">
+                <span>{t("loginTitle")}</span>
+                <span className="text-[11px] font-normal text-[#FBBF24]">e-Governance Portal</span>
               </div>
-              <div>
-                <label htmlFor="password" className="block text-xs font-semibold text-slate-700 mb-1">
-                  Password
-                </label>
-                <input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-[#1e40af]"
-                  required
-                />
-              </div>
-              {error && (
-                <p role="alert" className="text-xs text-red-700 bg-red-50 border border-red-200 rounded px-3 py-2">
-                  {error}
+              <div className="p-5 space-y-4">
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  {t("loginSubtitle")}
                 </p>
-              )}
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-2.5 px-4 bg-[#0b2545] hover:bg-[#133560] text-white text-sm font-semibold rounded disabled:opacity-50 transition"
+
+                <div id="process-section" className="border border-slate-300 bg-slate-50">
+                  <div className="bg-slate-200/80 px-3.5 py-2 text-xs font-bold text-[#003366] uppercase tracking-wide border-b border-slate-300">
+                    End-to-End Loan Utilisation Verification Workflow
+                  </div>
+                  <div className="divide-y divide-slate-200 text-xs">
+                    <div className="p-3.5 flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-xs bg-[#003366] text-white font-bold flex items-center justify-center shrink-0">1</span>
+                      <div>
+                        <div className="font-bold text-slate-900 flex items-center gap-1.5">
+                          <FileText className="w-3.5 h-3.5 text-[#003366]" aria-hidden="true" />
+                          <span>Online Bill &amp; Invoice Submission (Beneficiary)</span>
+                        </div>
+                        <p className="text-slate-600 mt-0.5">
+                          Beneficiaries upload purchase bills (JPG, PNG, PDF). ML extracts vendor, GSTIN, invoice totals, and line items.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="p-3.5 flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-xs bg-[#003366] text-white font-bold flex items-center justify-center shrink-0">2</span>
+                      <div>
+                        <div className="font-bold text-slate-900 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#138808]" aria-hidden="true" />
+                          <span>Approved Plan Comparison &amp; Anomaly Triage</span>
+                        </div>
+                        <p className="text-slate-600 mt-0.5">
+                          Items are classified against the sanctioned business plan and checked for potential duplicate bills or purpose mismatches.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="p-3.5 flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-xs bg-[#7F1D1D] text-white font-bold flex items-center justify-center shrink-0">3</span>
+                      <div>
+                        <div className="font-bold text-slate-900 flex items-center gap-1.5">
+                          <ClipboardCheck className="w-3.5 h-3.5 text-[#7F1D1D]" aria-hidden="true" />
+                          <span>Centralised Official Review &amp; Physical Inspection Escalation</span>
+                        </div>
+                        <p className="text-slate-600 mt-0.5">
+                          Authorised officials review evidence side-by-side, record final decisions, or escalate flagged cases for physical field inspection.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-blue-50 border border-blue-200 p-3 text-xs text-slate-700">
+                  <strong className="text-[#003366]">Transparency Notice:</strong> Machine extraction and priority flags assist officer triage only. Final verification decisions always remain with authorised human officials.
+                </div>
+              </div>
+            </section>
+          </div>
+
+          {/* Right 5 Cols: Official Government Login Box */}
+          <div id="login-panel" className="lg:col-span-5 bg-white border border-slate-300 shadow-xs">
+            <div className="bg-[#7F1D1D] text-white px-4 py-2.5 text-sm font-bold flex items-center gap-2">
+              <Lock className="w-4 h-4 text-[#FBBF24]" aria-hidden="true" />
+              <span>{t("signInHeading")}</span>
+            </div>
+
+            <div className="p-5 space-y-4">
+              <p className="text-xs text-slate-600">{t("signInSub")}</p>
+
+              {/* Quick Demo Role Access */}
+              <div className="space-y-2">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Quick Role Access (Demo Environment)
+                </div>
+                <button
+                  type="button"
+                  onClick={() => signIn("DEMO-BEN-001", "demo-ben-password")}
+                  className="w-full flex items-center gap-3 p-2.5 text-left border border-slate-300 bg-slate-50 hover:bg-emerald-50 hover:border-[#138808] transition"
+                >
+                  <UserCheck className="w-4 h-4 text-[#138808] shrink-0" aria-hidden="true" />
+                  <div>
+                    <div className="text-xs font-bold text-slate-900">Beneficiary Portal (DEMO-BEN-001)</div>
+                    <div className="text-[11px] text-slate-600">Upload invoices &amp; respond to document requests</div>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => signIn("OFF-101", "demo-official-password")}
+                  className="w-full flex items-center gap-3 p-2.5 text-left border border-slate-300 bg-slate-50 hover:bg-blue-50 hover:border-[#003366] transition"
+                >
+                  <Building2 className="w-4 h-4 text-[#003366] shrink-0" aria-hidden="true" />
+                  <div>
+                    <div className="text-xs font-bold text-slate-900">Verification Official (OFF-101)</div>
+                    <div className="text-[11px] text-slate-600">Review queue, side-by-side verification &amp; escalation</div>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => signIn("ADJ-201", "demo-adjudicator-password")}
+                  className="w-full flex items-center gap-3 p-2.5 text-left border border-slate-300 bg-slate-50 hover:bg-amber-50 hover:border-[#B45309] transition"
+                >
+                  <Scale className="w-4 h-4 text-[#B45309] shrink-0" aria-hidden="true" />
+                  <div>
+                    <div className="text-xs font-bold text-slate-900">Senior Adjudicator (ADJ-201)</div>
+                    <div className="text-[11px] text-slate-600">Gold annotation queue, disagreement resolution &amp; export</div>
+                  </div>
+                </button>
+              </div>
+
+              {/* Standard Credential Form */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  signIn(userId, password);
+                }}
+                className="space-y-3 border-t border-slate-300 pt-4"
               >
-                {loading ? t("signingIn") : t("signInBtn")}
-              </button>
-            </form>
+                <div>
+                  <label htmlFor="userId" className="block text-xs font-bold text-slate-700 mb-1">
+                    User Reference ID
+                  </label>
+                  <input
+                    id="userId"
+                    value={userId}
+                    onChange={(e) => setUserId(e.target.value)}
+                    className="w-full px-3 py-2 text-sm border border-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-[#003366]"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="password" className="block text-xs font-bold text-slate-700 mb-1">
+                    Password
+                  </label>
+                  <input
+                    id="password"
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full px-3 py-2 text-sm border border-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-[#003366]"
+                    required
+                  />
+                </div>
+                {error && (
+                  <p role="alert" className="text-xs text-red-800 bg-red-50 border border-red-300 px-3 py-2">
+                    {error}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-2.5 px-4 bg-[#003366] hover:bg-[#002244] text-white text-sm font-bold disabled:opacity-50 transition"
+                >
+                  {loading ? t("signingIn") : t("signInBtn")}
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </main>
