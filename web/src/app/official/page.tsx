@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { GovFooter } from "@/components/GovShell";
-import { useLanguage } from "@/lib/i18n";
+import { formatEnumLabel, useLanguage } from "@/lib/i18n";
 import { Database, Filter, ChevronLeft, ChevronRight, ArrowRight, ClipboardCheck } from "lucide-react";
 
 interface Overview {
@@ -35,7 +35,7 @@ interface AssessmentSummary {
 
 export default function OfficialDashboardPage() {
   const router = useRouter();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [user, setUser] = useState<{ userId: string; displayName: string; role: string } | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
   const [items, setItems] = useState<AssessmentSummary[]>([]);
@@ -101,40 +101,42 @@ export default function OfficialDashboardPage() {
     <div className="min-h-screen bg-[#f4f6f9] flex flex-col">
       <Navbar user={user} />
       <main id="main-content" className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
-        <div className="bg-white border border-slate-300 border-l-4 border-l-[#0b2545] rounded-md p-4 shadow-xs flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1e40af]">
-              {t("officialConsole")}
+        <div className="bg-white border border-slate-400 shadow-xs">
+          <div className="bg-[#003366] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+                {t("officialConsole")}
+              </div>
+              <h1 className="text-lg sm:text-xl font-bold">{t("officialTitle")}</h1>
             </div>
-            <h1 className="text-xl font-bold text-slate-900">{t("officialTitle")}</h1>
-            <p className="text-xs text-slate-600 mt-0.5">
-              Review priorities assist officer triage only and are never automated findings of fraud. Escalate cases requiring field verification for physical inspection.
-            </p>
+            <button
+              type="button"
+              onClick={handleSeedDemo}
+              disabled={seeding}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#7F1D1D] hover:bg-[#991b1b] text-white text-xs font-semibold border border-amber-300/40 disabled:opacity-50 transition"
+            >
+              <Database className="w-4 h-4 text-amber-300" aria-hidden="true" />
+              <span>{seeding ? t("seedingDemo") : t("loadDemo")}</span>
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={handleSeedDemo}
-            disabled={seeding}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#0b2545] hover:bg-[#133560] text-white text-xs font-semibold disabled:opacity-50 transition"
-          >
-            <Database className="w-4 h-4 text-[#FF9933]" aria-hidden="true" />
-            <span>{seeding ? "Seeding Demo..." : t("loadDemo")}</span>
-          </button>
+          <div className="px-4 py-2.5 bg-slate-50 text-xs sm:text-sm text-slate-700 border-t border-slate-300">
+            {t("officialSubtitle")}
+          </div>
         </div>
 
         {overview && (
           <section aria-label="Overview metrics" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {[
-              ["Registered Cases", overview.total_registered_cases, "border-t-[#0b2545]"],
-              ["Awaiting Review", overview.awaiting_review, "border-t-[#1e40af]"],
-              ["Info Requested", overview.additional_info_requests, "border-t-[#FF9933]"],
-              ["Duplicate Reviews", overview.duplicate_reviews, "border-t-red-600"],
-              ["Purpose Mismatch", overview.purpose_mismatch_reviews, "border-t-amber-600"],
-              ["Completed Reviews", overview.completed_human_reviews, "border-t-[#138808]"],
-            ].map(([label, val, accent]) => (
-              <div key={String(label)} className={`bg-white border border-slate-300 border-t-4 ${accent} rounded-md p-3.5 shadow-xs`}>
-                <div className="text-xs font-medium text-slate-600">{label}</div>
-                <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">{val}</div>
+              [t("kpiRegistered"), overview.total_registered_cases, "text-[#003366]"],
+              [t("kpiAwaiting"), overview.awaiting_review, "text-[#1e40af]"],
+              [t("kpiInfoReq"), overview.additional_info_requests, "text-[#b45309]"],
+              [t("kpiDuplicate"), overview.duplicate_reviews, "text-[#7F1D1D]"],
+              [t("kpiMismatch"), overview.purpose_mismatch_reviews, "text-amber-700"],
+              [t("kpiCompleted"), overview.completed_human_reviews, "text-[#138808]"],
+            ].map(([label, val, color]) => (
+              <div key={String(label)} className="bg-white border border-slate-400 p-3.5 shadow-xs">
+                <div className="text-xs font-semibold text-slate-700">{label}</div>
+                <div className={`text-2xl font-bold mt-1 tabular-nums ${color}`}>{val}</div>
               </div>
             ))}
           </section>
@@ -149,10 +151,10 @@ export default function OfficialDashboardPage() {
               setOffset(0);
               if (finalDecision === "ESCALATED") setFinalDecision("");
             }}
-            className={`px-3.5 py-2 rounded text-xs font-semibold border transition ${
+            className={`px-4 py-2 text-xs sm:text-sm font-bold border transition ${
               finalDecision !== "ESCALATED"
-                ? "bg-[#0b2545] text-white border-[#0b2545]"
-                : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+                ? "bg-[#003366] text-white border-[#003366]"
+                : "bg-white text-slate-700 border-slate-400 hover:bg-slate-100"
             }`}
           >
             {t("allQueueTab")}
@@ -165,111 +167,112 @@ export default function OfficialDashboardPage() {
               setOffset(0);
               setFinalDecision("ESCALATED");
             }}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded text-xs font-semibold border transition ${
+            className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold border transition ${
               finalDecision === "ESCALATED"
-                ? "bg-[#7f1d1d] text-white border-[#7f1d1d]"
-                : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+                ? "bg-[#7F1D1D] text-white border-[#7F1D1D]"
+                : "bg-white text-slate-700 border-slate-400 hover:bg-slate-100"
             }`}
           >
-            <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
+            <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
             <span>{t("escalatedTab")}</span>
           </button>
         </div>
 
-        <section aria-labelledby="queue-heading" className="bg-white border border-slate-300 border-t-4 border-t-[#1e40af] rounded-md p-5 shadow-xs space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="queue-heading" className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Filter className="w-4 h-4 text-[#1e40af]" aria-hidden="true" />
+        <section aria-labelledby="queue-heading" className="bg-white border border-slate-400 shadow-xs">
+          <div className="bg-slate-200 border-b border-slate-300 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="queue-heading" className="text-sm sm:text-base font-bold text-[#003366] flex items-center gap-2">
+              <Filter className="w-4 h-4" aria-hidden="true" />
               <span>{t("queueHeading")} ({total})</span>
             </h2>
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <select aria-label="Filter by priority" value={priority} onChange={(e) => { setOffset(0); setPriority(e.target.value); }} className="border border-slate-300 rounded px-2.5 py-1.5">
-                <option value="">All Priorities</option>
-                <option value="PRIORITY_1">PRIORITY_1</option>
-                <option value="PRIORITY_2">PRIORITY_2</option>
-                <option value="PRIORITY_3">PRIORITY_3</option>
+              <select aria-label="Filter by priority" value={priority} onChange={(e) => { setOffset(0); setPriority(e.target.value); }} className="border border-slate-300 px-2.5 py-1.5 bg-white">
+                <option value="">{t("allPriorities")}</option>
+                <option value="PRIORITY_1">{formatEnumLabel("PRIORITY_1", lang)}</option>
+                <option value="PRIORITY_2">{formatEnumLabel("PRIORITY_2", lang)}</option>
+                <option value="PRIORITY_3">{formatEnumLabel("PRIORITY_3", lang)}</option>
               </select>
-              <select aria-label="Filter by review status" value={reviewStatus} onChange={(e) => { setOffset(0); setReviewStatus(e.target.value); }} className="border border-slate-300 rounded px-2.5 py-1.5">
-                <option value="">All Review Statuses</option>
-                <option value="POSSIBLE_DUPLICATE_REVIEW">POSSIBLE_DUPLICATE_REVIEW</option>
-                <option value="PURPOSE_MISMATCH_REVIEW">PURPOSE_MISMATCH_REVIEW</option>
-                <option value="DOCUMENT_VALIDATION_REVIEW">DOCUMENT_VALIDATION_REVIEW</option>
-                <option value="ADDITIONAL_INFORMATION_REQUIRED">ADDITIONAL_INFORMATION_REQUIRED</option>
-                <option value="NO_IMMEDIATE_REVIEW_FLAG">NO_IMMEDIATE_REVIEW_FLAG</option>
+              <select aria-label="Filter by review status" value={reviewStatus} onChange={(e) => { setOffset(0); setReviewStatus(e.target.value); }} className="border border-slate-300 px-2.5 py-1.5 bg-white">
+                <option value="">{t("allReviewStatuses")}</option>
+                <option value="POSSIBLE_DUPLICATE_REVIEW">{formatEnumLabel("POSSIBLE_DUPLICATE_REVIEW", lang)}</option>
+                <option value="PURPOSE_MISMATCH_REVIEW">{formatEnumLabel("PURPOSE_MISMATCH_REVIEW", lang)}</option>
+                <option value="DOCUMENT_VALIDATION_REVIEW">{formatEnumLabel("DOCUMENT_VALIDATION_REVIEW", lang)}</option>
+                <option value="ADDITIONAL_INFORMATION_REQUIRED">{formatEnumLabel("ADDITIONAL_INFORMATION_REQUIRED", lang)}</option>
+                <option value="NO_IMMEDIATE_REVIEW_FLAG">{formatEnumLabel("NO_IMMEDIATE_REVIEW_FLAG", lang)}</option>
               </select>
-              <select aria-label="Filter by completion status" value={finalDecision} onChange={(e) => { setOffset(0); setFinalDecision(e.target.value); }} className="border border-slate-300 rounded px-2.5 py-1.5">
-                <option value="">All Decisions</option>
-                <option value="PENDING">PENDING</option>
-                <option value="VERIFIED">VERIFIED</option>
-                <option value="ADDITIONAL_INFORMATION_REQUESTED">ADDITIONAL_INFORMATION_REQUESTED</option>
-                <option value="REJECTED_AFTER_HUMAN_REVIEW">REJECTED_AFTER_HUMAN_REVIEW</option>
-                <option value="ESCALATED">ESCALATED</option>
+              <select aria-label="Filter by completion status" value={finalDecision} onChange={(e) => { setOffset(0); setFinalDecision(e.target.value); }} className="border border-slate-300 px-2.5 py-1.5 bg-white">
+                <option value="">{t("allDecisions")}</option>
+                <option value="PENDING">{formatEnumLabel("PENDING", lang)}</option>
+                <option value="VERIFIED">{formatEnumLabel("VERIFIED", lang)}</option>
+                <option value="ADDITIONAL_INFORMATION_REQUESTED">{formatEnumLabel("ADDITIONAL_INFORMATION_REQUESTED", lang)}</option>
+                <option value="REJECTED_AFTER_HUMAN_REVIEW">{formatEnumLabel("REJECTED_AFTER_HUMAN_REVIEW", lang)}</option>
+                <option value="ESCALATED">{formatEnumLabel("ESCALATED", lang)}</option>
               </select>
               <form onSubmit={(e) => { e.preventDefault(); setOffset(0); fetchDashboard(); }} className="flex gap-1">
                 <input
                   aria-label="Search assessments"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search vendor / doc..."
-                  className="border border-slate-300 rounded px-2.5 py-1.5 w-40"
+                  placeholder={t("searchPlaceholder")}
+                  className="border border-slate-300 px-2.5 py-1.5 w-40 bg-white"
                 />
-                <button type="submit" className="px-2.5 py-1.5 bg-[#0f1e36] text-white rounded">Go</button>
+                <button type="submit" className="px-2.5 py-1.5 bg-[#003366] text-white font-semibold">{t("goBtn")}</button>
               </form>
             </div>
           </div>
 
+          <div className="p-4 space-y-4">
           {items.length === 0 ? (
-            <div className="text-sm text-slate-600 py-8 text-center border border-dashed border-slate-200 rounded">
-              No assessments match the current filter. Click &ldquo;Load Fictional Demo (DEMO-BEN-001)&rdquo; above to populate sample cases.
+            <div className="text-sm text-slate-600 py-8 text-center border border-dashed border-slate-300">
+              {t("emptyQueueMsg")}
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm border-collapse">
+              <table className="w-full text-left text-sm border border-slate-300 border-collapse">
                 <thead>
-                  <tr className="bg-[#0b2545] text-white text-xs uppercase">
-                    <th className="py-2.5 px-3">{t("colAssessmentDoc")}</th>
-                    <th className="py-2.5 px-3">{t("colBeneficiaryLoan")}</th>
-                    <th className="py-2.5 px-3">{t("colVendorTotal")}</th>
-                    <th className="py-2.5 px-3">{t("colPriority")}</th>
-                    <th className="py-2.5 px-3">{t("colMachineStatus")}</th>
-                    <th className="py-2.5 px-3">{t("colHumanDecision")}</th>
+                  <tr className="bg-[#003366] text-white text-xs uppercase">
+                    <th className="py-2.5 px-3 border-r border-blue-900/60">{t("colAssessmentDoc")}</th>
+                    <th className="py-2.5 px-3 border-r border-blue-900/60">{t("colBeneficiaryLoan")}</th>
+                    <th className="py-2.5 px-3 border-r border-blue-900/60">{t("colVendorTotal")}</th>
+                    <th className="py-2.5 px-3 border-r border-blue-900/60">{t("colPriority")}</th>
+                    <th className="py-2.5 px-3 border-r border-blue-900/60">{t("colMachineStatus")}</th>
+                    <th className="py-2.5 px-3 border-r border-blue-900/60">{t("colHumanDecision")}</th>
                     <th className="py-2.5 px-3 text-right">{t("colAction")}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-200">
                   {items.map((it) => (
-                    <tr key={it.assessment_id} className="hover:bg-slate-50">
-                      <td className="py-2.5 pr-3">
-                        <div className="font-medium text-slate-900">{it.document_id}</div>
-                        <div className="text-xs text-slate-500">{it.assessment_id}</div>
+                    <tr key={it.assessment_id} className="even:bg-slate-50 hover:bg-blue-50/40">
+                      <td className="py-2.5 px-3 border-r border-slate-200">
+                        <div className="font-semibold text-slate-900">{it.document_id}</div>
+                        <div className="text-xs text-slate-600">{it.assessment_id}</div>
                       </td>
-                      <td className="py-2.5 pr-3">
+                      <td className="py-2.5 px-3 border-r border-slate-200">
                         <div className="text-slate-900">{it.beneficiary_ref_id}</div>
-                        <div className="text-xs text-slate-500">{it.loan_id}</div>
+                        <div className="text-xs text-slate-600">{it.loan_id}</div>
                       </td>
-                      <td className="py-2.5 pr-3">
+                      <td className="py-2.5 px-3 border-r border-slate-200">
                         <div className="text-slate-900">{it.extraction_results?.supplier?.name?.value || "Not detected"}</div>
-                        <div className="text-xs text-slate-600">
+                        <div className="text-xs text-slate-700 tabular-nums">
                           {it.extraction_results?.financial_summary?.grand_total?.value != null
                             ? `₹${it.extraction_results.financial_summary.grand_total.value.toLocaleString("en-IN")}`
                             : "—"}
                         </div>
                       </td>
-                      <td className="py-2.5 pr-3">
-                        <span className={`px-2 py-0.5 rounded text-xs font-medium ${
-                          it.priority === "PRIORITY_1" ? "bg-red-100 text-red-900" :
-                          it.priority === "PRIORITY_2" ? "bg-amber-100 text-amber-900" :
-                          "bg-slate-100 text-slate-800"
+                      <td className="py-2.5 px-3 border-r border-slate-200">
+                        <span className={`px-2 py-0.5 text-xs font-semibold border ${
+                          it.priority === "PRIORITY_1" ? "bg-red-100 text-red-900 border-red-300" :
+                          it.priority === "PRIORITY_2" ? "bg-amber-100 text-amber-900 border-amber-300" :
+                          "bg-slate-100 text-slate-800 border-slate-300"
                         }`}>
-                          {it.priority}
+                          {formatEnumLabel(it.priority, lang)}
                         </span>
                       </td>
-                      <td className="py-2.5 pr-3 text-xs text-slate-700">{it.review_status}</td>
-                      <td className="py-2.5 pr-3 text-xs font-medium text-slate-900">{it.final_decision}</td>
-                      <td className="py-2.5 text-right">
+                      <td className="py-2.5 px-3 text-xs text-slate-800 border-r border-slate-200">{formatEnumLabel(it.review_status, lang)}</td>
+                      <td className="py-2.5 px-3 text-xs font-semibold text-slate-900 border-r border-slate-200">{formatEnumLabel(it.final_decision, lang)}</td>
+                      <td className="py-2.5 px-3 text-right">
                         <Link
                           href={`/official/assessments/${it.assessment_id}`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#0f1e36] hover:bg-slate-800 text-white text-xs"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#003366] hover:bg-[#002244] text-white text-xs font-semibold"
                         >
                           <span>{t("reviewBtn")}</span>
                           <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -283,25 +286,26 @@ export default function OfficialDashboardPage() {
           )}
 
           <div className="flex items-center justify-between pt-2 text-xs text-slate-600">
-            <span>Showing {items.length === 0 ? 0 : offset + 1}–{offset + items.length} of {total}</span>
+            <span>{t("showingLabel")} {items.length === 0 ? 0 : offset + 1}–{offset + items.length} {t("ofLabel")} {total}</span>
             <div className="flex gap-2">
               <button
                 type="button"
                 disabled={offset === 0}
                 onClick={() => setOffset(Math.max(0, offset - limit))}
-                className="inline-flex items-center gap-1 px-2.5 py-1 border border-slate-300 rounded disabled:opacity-40"
+                className="inline-flex items-center gap-1 px-2.5 py-1 border border-slate-300 disabled:opacity-40"
               >
-                <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" /> Prev
+                <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" /> {t("prevBtn")}
               </button>
               <button
                 type="button"
                 disabled={offset + limit >= total}
                 onClick={() => setOffset(offset + limit)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 border border-slate-300 rounded disabled:opacity-40"
+                className="inline-flex items-center gap-1 px-2.5 py-1 border border-slate-300 disabled:opacity-40"
               >
-                Next <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                {t("nextBtn")} <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
+          </div>
           </div>
         </section>
       </main>

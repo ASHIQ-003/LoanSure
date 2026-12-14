@@ -60,7 +60,7 @@ test("Complete LoanTrack E2E Journeys: Official, Beneficiary, and Adjudicator", 
 
   await page.fill("#ann-desc", "Overlock stitching machine 4-thread E2E");
   await page.getByRole("button", { name: /Save Gold Annotation/i }).click();
-  await expect(page.getByText("Overlock stitching machine 4-thread E2E")).toBeVisible();
+  await expect(page.getByText("Overlock stitching machine 4-thread E2E").first()).toBeVisible();
   await page.getByRole("button", { name: /Confirm 2nd Review/i }).first().click();
   await page.getByRole("button", { name: /Adjudicate Final Gold Label/i }).first().click();
   await expect(page.getByText("ADJUDICATED").first()).toBeVisible();

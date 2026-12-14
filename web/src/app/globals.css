@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg-surface: #f4f6f9;
-  --tn-navy: #0b2545;
-  --tn-navy-dark: #071930;
-  --tn-maroon: #7f1d1d;
-  --tn-gold: #d97706;
-  --tn-green: #138808;
-  --tn-blue: #1e40af;
-  --tn-saffron: #ff9933;
+  --bg-surface: #f5f7fa;
+  --portal-navy: #003366;
+  --portal-navy-dark: #002244;
+  --portal-slate: #1b2a4a;
+  --portal-maroon: #7f1d1d;
+  --portal-green: #138808;
+  --portal-amber: #b45309;
+  --portal-border: #cbd5e1;
 }
 
 html {
@@ -21,13 +21,32 @@ body {
   font-family: "Noto Sans Tamil", "Noto Sans", "Latha", "Vijaya", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.gov-tricolour-strip {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  height: 4px;
-  width: 100%;
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* GIGW 3.0 High Contrast Accessibility Mode */
+html.high-contrast body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html.high-contrast a {
+  text-decoration: underline;
+}
+
+html.high-contrast .bg-white,
+html.high-contrast .bg-slate-50,
+html.high-contrast .bg-\[\#f5f7fa\],
+html.high-contrast .bg-\[\#f1f5f9\] {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+html.high-contrast .bg-\[\#003366\],
+html.high-contrast .bg-\[\#1b2a4a\],
+html.high-contrast .bg-\[\#7F1D1D\] {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
 }

@@ -1,6 +1,7 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, fireEvent } from "@testing-library/react";
+import { LanguageProvider } from "@/lib/i18n";
 import "@testing-library/jest-dom";
 
 vi.mock("next/navigation", () => ({
@@ -21,9 +22,9 @@ describe("LoanTrack Frontend Workflows", () => {
 
   it("renders login page with synthetic demo notice and role buttons", () => {
     render(React.createElement(LoginPage));
-    expect(screen.getByText(/SYNTHETIC DEMO DATA/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/SYNTHETIC DEMO DATA/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/Beneficiary Portal/i)).toBeInTheDocument();
-    expect(screen.getByText(/Verification Official/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Verification Official/i).length).toBeGreaterThanOrEqual(1);
   });
 
   it("renders beneficiary upload guidance and project summary", async () => {
@@ -73,10 +74,21 @@ describe("LoanTrack Frontend Workflows", () => {
       return new Response(JSON.stringify({ annotations: [] }), { status: 200 });
     }) as typeof fetch;
 
-    render(React.createElement(AnnotationsPage));
+    render(React.createElement(LanguageProvider, null, React.createElement(AnnotationsPage)));
     await waitFor(() => {
       expect(screen.getByText(/Human Annotation & Gold Dataset Queue/i)).toBeInTheDocument();
       expect(screen.getByText(/Export CSV/i)).toBeInTheDocument();
     });
+  });
+
+  it("switches entire login page UI to Tamil when தமிழ் is clicked", () => {
+    window.localStorage.clear();
+    render(React.createElement(LanguageProvider, null, React.createElement(LoginPage)));
+    const tamilBtn = screen.getByRole("button", { name: "தமிழ்" });
+    fireEvent.click(tamilBtn);
+    expect(screen.getByText(/டிஜிட்டல் கடன் பயன்பாடு கண்காணிப்பு மற்றும் சரிபார்ப்பு/i)).toBeInTheDocument();
+    expect(screen.getByText(/முழுமையான சரிபார்ப்புச் செயல்முறை/i)).toBeInTheDocument();
+    expect(screen.getByText(/பயனாளி அணுகல்/i)).toBeInTheDocument();
+    expect(screen.getByText(/துறை அதிகாரி/i)).toBeInTheDocument();
   });
 });

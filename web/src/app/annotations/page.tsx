@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { GovFooter } from "@/components/GovShell";
-import { useLanguage } from "@/lib/i18n";
+import { formatEnumLabel, useLanguage } from "@/lib/i18n";
 import { Download, Check, AlertTriangle, Scale } from "lucide-react";
 
 const CATEGORIES = [
@@ -51,7 +51,7 @@ interface AnnotationRecord {
 
 export default function AnnotationsPage() {
   const router = useRouter();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [user, setUser] = useState<{ userId: string; displayName: string; role: string } | null>(null);
   const [annotations, setAnnotations] = useState<AnnotationRecord[]>([]);
   const [desc, setDesc] = useState("");
@@ -156,48 +156,53 @@ export default function AnnotationsPage() {
     <div className="min-h-screen bg-[#f4f6f9] flex flex-col">
       <Navbar user={user} />
       <main id="main-content" className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
-        <div className="bg-white border border-slate-300 border-l-4 border-l-[#0b2545] rounded-md p-4 shadow-xs flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1e40af]">
-              Quality Assurance &amp; Adjudication
+        <div className="bg-white border border-slate-400 shadow-xs">
+          <div className="bg-[#003366] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+                {t("qaBadge")}
+              </div>
+              <h1 className="text-lg sm:text-xl font-bold">{t("annotationsTitle")}</h1>
             </div>
-            <h1 className="text-xl font-bold text-slate-900">{t("annotationsTitle")}</h1>
-            <p className="text-xs text-slate-600 mt-0.5">
-              {t("annotationsSub")}
-            </p>
+            <div className="flex gap-2">
+              <a
+                href="/api/loantrack/v1/annotations/export?fmt=csv"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-900"
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" /> {t("exportCsv")}
+              </a>
+              <a
+                href="/api/loantrack/v1/annotations/export?fmt=json"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#7F1D1D] hover:bg-[#991b1b] text-xs font-semibold text-white border border-amber-300/40"
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" /> {t("exportJson")}
+              </a>
+            </div>
           </div>
-          <div className="flex gap-2">
-            <a
-              href="/api/loantrack/v1/annotations/export?fmt=csv"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-800"
-            >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" /> {t("exportCsv")}
-            </a>
-            <a
-              href="/api/loantrack/v1/annotations/export?fmt=json"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0b2545] hover:bg-[#133560] text-xs font-semibold text-white"
-            >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" /> {t("exportJson")}
-            </a>
+          <div className="px-4 py-2.5 bg-slate-50 text-xs sm:text-sm text-slate-700 border-t border-slate-300">
+            {t("annotationsSub")}
           </div>
         </div>
 
-        <section className="bg-white border border-slate-300 border-t-4 border-t-[#1e40af] rounded-md p-5 shadow-xs space-y-4">
-          <h2 className="text-sm font-bold text-slate-900">{t("createAnnotationHeading")}</h2>
+        <section className="bg-white border border-slate-400 shadow-xs">
+          <div className="bg-slate-200 border-b border-slate-300 px-4 py-2.5">
+            <h2 className="text-sm font-bold text-[#003366]">{t("createAnnotationHeading")}</h2>
+          </div>
+          <div className="p-5">
           <form onSubmit={createAnnotation} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
             <div className="sm:col-span-2 lg:col-span-3">
-              <label htmlFor="ann-desc" className="block font-medium text-slate-700 mb-1">Purchase Description</label>
-              <input id="ann-desc" value={desc} onChange={(e) => setDesc(e.target.value)} required className="w-full border border-slate-300 rounded px-3 py-2 text-sm" />
+              <label htmlFor="ann-desc" className="block font-medium text-slate-700 mb-1">{t("purchaseDescLabel")}</label>
+              <input id="ann-desc" value={desc} onChange={(e) => setDesc(e.target.value)} required className="w-full border border-slate-300 px-3 py-2 text-sm bg-white" />
             </div>
             <div>
-              <label htmlFor="ann-hcat" className="block font-medium text-slate-700 mb-1">Human Category</label>
-              <select id="ann-hcat" value={humanCat} onChange={(e) => setHumanCat(e.target.value)} className="w-full border border-slate-300 rounded px-2.5 py-2">
-                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+              <label htmlFor="ann-hcat" className="block font-medium text-slate-700 mb-1">{t("humanCategoryLabel")}</label>
+              <select id="ann-hcat" value={humanCat} onChange={(e) => setHumanCat(e.target.value)} className="w-full border border-slate-300 px-2.5 py-2 bg-white">
+                {CATEGORIES.map((c) => <option key={c} value={c}>{formatEnumLabel(c, lang)}</option>)}
               </select>
             </div>
             <div>
-              <label htmlFor="ann-cstatus" className="block font-medium text-slate-700 mb-1">Category Review Action</label>
-              <select id="ann-cstatus" value={clsStatus} onChange={(e) => setClsStatus(e.target.value)} className="w-full border border-slate-300 rounded px-2.5 py-2">
+              <label htmlFor="ann-cstatus" className="block font-medium text-slate-700 mb-1">{t("categoryReviewActionLabel")}</label>
+              <select id="ann-cstatus" value={clsStatus} onChange={(e) => setClsStatus(e.target.value)} className="w-full border border-slate-300 px-2.5 py-2 bg-white">
                 <option value="CONFIRMED">CONFIRMED</option>
                 <option value="OVERRIDDEN">OVERRIDDEN</option>
                 <option value="AMBIGUOUS">AMBIGUOUS</option>
@@ -205,18 +210,18 @@ export default function AnnotationsPage() {
               </select>
             </div>
             <div>
-              <label htmlFor="ann-hmatch" className="block font-medium text-slate-700 mb-1">Human Matching Decision</label>
-              <select id="ann-hmatch" value={humanMatch} onChange={(e) => setHumanMatch(e.target.value)} className="w-full border border-slate-300 rounded px-2.5 py-2">
-                {MATCH_STATUSES.map((m) => <option key={m} value={m}>{m}</option>)}
+              <label htmlFor="ann-hmatch" className="block font-medium text-slate-700 mb-1">{t("humanMatchingDecisionLabel")}</label>
+              <select id="ann-hmatch" value={humanMatch} onChange={(e) => setHumanMatch(e.target.value)} className="w-full border border-slate-300 px-2.5 py-2 bg-white">
+                {MATCH_STATUSES.map((m) => <option key={m} value={m}>{formatEnumLabel(m, lang)}</option>)}
               </select>
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="ann-reason" className="block font-medium text-slate-700 mb-1">Override Reason (required if overriding model)</label>
-              <input id="ann-reason" value={overrideReason} onChange={(e) => setOverrideReason(e.target.value)} className="w-full border border-slate-300 rounded px-3 py-2" />
+              <label htmlFor="ann-reason" className="block font-medium text-slate-700 mb-1">{t("overrideReasonLabel")}</label>
+              <input id="ann-reason" value={overrideReason} onChange={(e) => setOverrideReason(e.target.value)} className="w-full border border-slate-300 px-3 py-2 bg-white" />
             </div>
             <div>
-              <label htmlFor="ann-comm" className="block font-medium text-slate-700 mb-1">Reviewer Comments</label>
-              <input id="ann-comm" value={comments} onChange={(e) => setComments(e.target.value)} className="w-full border border-slate-300 rounded px-3 py-2" />
+              <label htmlFor="ann-comm" className="block font-medium text-slate-700 mb-1">{t("reviewerCommentsLabel")}</label>
+              <input id="ann-comm" value={comments} onChange={(e) => setComments(e.target.value)} className="w-full border border-slate-300 px-3 py-2 bg-white" />
             </div>
             {error && <div className="sm:col-span-3 text-red-700 bg-red-50 border border-red-200 rounded p-2">{error}</div>}
             <div className="sm:col-span-3">
@@ -225,12 +230,16 @@ export default function AnnotationsPage() {
               </button>
             </div>
           </form>
+          </div>
         </section>
 
-        <section className="bg-white border border-slate-300 border-t-4 border-t-[#138808] rounded-md p-5 shadow-xs space-y-3">
-          <h2 className="text-sm font-bold text-slate-900">{t("annotationRecordsHeading")} ({annotations.length})</h2>
+        <section className="bg-white border border-slate-400 shadow-xs">
+          <div className="bg-[#003366] text-white px-4 py-2.5">
+            <h2 className="text-sm font-bold">{t("annotationRecordsHeading")} ({annotations.length})</h2>
+          </div>
+          <div className="p-5 space-y-3">
           {annotations.length === 0 ? (
-            <p className="text-xs text-slate-600">No annotations yet. Queue items from an assessment detail view or create one above.</p>
+            <p className="text-xs text-slate-600">{t("noAnnotationsYet")}</p>
           ) : (
             <div className="space-y-3">
               {annotations.map((a) => (
@@ -250,8 +259,8 @@ export default function AnnotationsPage() {
                     </div>
                   </div>
                   <div className="text-slate-600">
-                    Model: {a.predicted_category} / {a.predicted_matching_status} | Human ({a.reviewer_id}):{" "}
-                    <span className="font-medium text-slate-900">{a.human_category} / {a.human_matching_status}</span> ({a.human_cls_status})
+                    Model: {formatEnumLabel(a.predicted_category, lang)} / {formatEnumLabel(a.predicted_matching_status, lang)} | Human ({a.reviewer_id}):{" "}
+                    <span className="font-medium text-slate-900">{formatEnumLabel(a.human_category, lang)} / {formatEnumLabel(a.human_matching_status, lang)}</span> ({a.human_cls_status})
                   </div>
                   <div className="flex flex-wrap gap-2 pt-1">
                     {!a.second_reviewer_id && (
@@ -260,16 +269,16 @@ export default function AnnotationsPage() {
                         onClick={() => submitSecondReview(a.annotation_id, a.human_category, a.human_matching_status)}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-300 hover:bg-slate-100"
                       >
-                        <Check className="w-3 h-3" aria-hidden="true" /> Confirm 2nd Review
+                        <Check className="w-3 h-3" aria-hidden="true" /> {t("confirm2ndReviewBtn")}
                       </button>
                     )}
                     {user?.role === "ADJUDICATOR" && a.adjudication_status !== "ADJUDICATED" && (
                       <button
                         type="button"
                         onClick={() => submitAdjudication(a.annotation_id, a.human_category, a.human_matching_status)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#0f1e36] text-white hover:bg-slate-800"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#003366] text-white hover:bg-[#002244]"
                       >
-                        <Scale className="w-3 h-3" aria-hidden="true" /> Adjudicate Final Gold Label
+                        <Scale className="w-3 h-3" aria-hidden="true" /> {t("adjudicateBtn")}
                       </button>
                     )}
                   </div>
@@ -277,6 +286,7 @@ export default function AnnotationsPage() {
               ))}
             </div>
           )}
+          </div>
         </section>
       </main>
       <GovFooter />
