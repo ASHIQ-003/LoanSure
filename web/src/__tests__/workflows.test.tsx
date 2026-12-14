@@ -6,6 +6,7 @@ import "@testing-library/jest-dom";
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
   useParams: () => ({ id: "ASSESS-1" }),
+  usePathname: () => "/",
 }));
 
 import LoginPage from "@/app/page";

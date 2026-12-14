@@ -1,13 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --bg-surface: #f8fafc;
-  --navy-primary: #0f1e36;
-  --teal-accent: #0f766e;
+  --bg-surface: #f4f6f9;
+  --tn-navy: #0b2545;
+  --tn-navy-dark: #071930;
+  --tn-maroon: #7f1d1d;
+  --tn-gold: #d97706;
+  --tn-green: #138808;
+  --tn-blue: #1e40af;
+  --tn-saffron: #ff9933;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--bg-surface);
   color: #0f172a;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Noto Sans Tamil", "Noto Sans", "Latha", "Vijaya", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.gov-tricolour-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  height: 4px;
+  width: 100%;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

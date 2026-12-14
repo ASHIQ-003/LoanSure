@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
+import { GovFooter } from "@/components/GovShell";
+import { useLanguage } from "@/lib/i18n";
 import { Upload, CheckCircle2, AlertTriangle, FileText, Camera, Send } from "lucide-react";
 
 interface Project {
@@ -40,6 +42,7 @@ interface BeneficiaryAssessment {
 
 export default function BeneficiaryPage() {
   const router = useRouter();
+  const { t } = useLanguage();
   const [user, setUser] = useState<{ userId: string; displayName: string; role: string; beneficiaryRefId: string | null } | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
   const [assessments, setAssessments] = useState<BeneficiaryAssessment[]>([]);
@@ -54,8 +57,8 @@ export default function BeneficiaryPage() {
   const [respondFile, setRespondFile] = useState<File | null>(null);
   const [respondStatus, setRespondStatus] = useState("");
 
-  async function loadData() {
-    const sRes = await fetch("/api/auth/session");
+  const loadData = useCallback(async (signal?: AbortSignal) => {
+    const sRes = await fetch("/api/auth/session", { signal });
     if (!sRes.ok) {
       router.push("/");
       return;
@@ -64,8 +67,8 @@ export default function BeneficiaryPage() {
     setUser(sData.user);
 
     const [pRes, aRes] = await Promise.all([
-      fetch("/api/loantrack/v1/projects"),
-      fetch("/api/loantrack/v1/assessments?limit=50"),
+      fetch("/api/loantrack/v1/projects", { signal }),
+      fetch("/api/loantrack/v1/assessments?limit=50", { signal }),
     ]);
     if (pRes.ok) {
       const pJson = await pRes.json();
@@ -75,15 +78,25 @@ export default function BeneficiaryPage() {
       const aJson = await aRes.json();
       setAssessments(aJson.items || []);
     }
-  }
+  }, [router]);
 
   useEffect(() => {
-    loadData();
-  }, []);
+    const controller = new AbortController();
+    loadData(controller.signal).catch((err) => {
+      if (err?.name !== "AbortError") {
+        // Ignore aborted fetches
+      }
+    });
+    return () => controller.abort();
+  }, [loadData]);
 
   const activeProject = projects[0];
-  const outstandingRequests = assessments.filter(
-    (a) => a.final_decision === "ADDITIONAL_INFORMATION_REQUESTED" || a.review_status === "ADDITIONAL_INFORMATION_REQUIRED"
+  const outstandingRequests = useMemo(
+    () =>
+      assessments.filter(
+        (a) => a.final_decision === "ADDITIONAL_INFORMATION_REQUESTED" || a.review_status === "ADDITIONAL_INFORMATION_REQUIRED"
+      ),
+    [assessments]
   );
 
   async function handleUpload(e: React.FormEvent) {
@@ -146,13 +159,13 @@ export default function BeneficiaryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-[#f4f6f9] flex flex-col">
       <Navbar user={user} />
-      <main className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-        <section aria-labelledby="proj-heading" className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs">
+      <main id="main-content" className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
+        <section aria-labelledby="proj-heading" className="bg-white border border-slate-300 border-t-4 border-t-[#0b2545] rounded-md p-5 shadow-xs">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-teal-700 uppercase tracking-wide">Beneficiary Reference</p>
+              <p className="text-xs font-semibold text-[#1e40af] uppercase tracking-wider">{t("benRef")}</p>
               <h1 id="proj-heading" className="text-xl font-bold text-slate-900 mt-0.5">
                 {user?.beneficiaryRefId || user?.userId || "Loading..."}
               </h1>
@@ -162,19 +175,19 @@ export default function BeneficiaryPage() {
             </div>
             {activeProject && (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
-                <div className="bg-slate-50 border border-slate-200 rounded p-3">
-                  <div className="text-xs text-slate-500">Sanctioned Amount</div>
-                  <div className="font-semibold text-slate-900">₹{activeProject.sanctioned_amount.toLocaleString("en-IN")}</div>
+                <div className="bg-slate-50 border border-slate-300 border-l-4 border-l-[#0b2545] rounded p-3">
+                  <div className="text-xs text-slate-600">{t("sanctionedAmt")}</div>
+                  <div className="font-bold text-slate-900 tabular-nums">₹{activeProject.sanctioned_amount.toLocaleString("en-IN")}</div>
                 </div>
-                <div className="bg-slate-50 border border-slate-200 rounded p-3">
-                  <div className="text-xs text-slate-500">Disbursed Amount</div>
-                  <div className="font-semibold text-slate-900">
+                <div className="bg-slate-50 border border-slate-300 border-l-4 border-l-[#138808] rounded p-3">
+                  <div className="text-xs text-slate-600">{t("disbursedAmt")}</div>
+                  <div className="font-bold text-slate-900 tabular-nums">
                     {activeProject.disbursed_amount != null ? `₹${activeProject.disbursed_amount.toLocaleString("en-IN")}` : "Not recorded"}
                   </div>
                 </div>
-                <div className="bg-slate-50 border border-slate-200 rounded p-3 col-span-2 sm:col-span-1">
-                  <div className="text-xs text-slate-500">Submitted Evidence</div>
-                  <div className="font-semibold text-slate-900">{assessments.length} document(s)</div>
+                <div className="bg-slate-50 border border-slate-300 border-l-4 border-l-[#FF9933] rounded p-3 col-span-2 sm:col-span-1">
+                  <div className="text-xs text-slate-600">{t("submittedEvidence")}</div>
+                  <div className="font-bold text-slate-900 tabular-nums">{assessments.length} document(s)</div>
                 </div>
               </div>
             )}
@@ -182,15 +195,15 @@ export default function BeneficiaryPage() {
         </section>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <section aria-labelledby="upload-heading" className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-4">
-            <h2 id="upload-heading" className="text-base font-semibold text-slate-900 flex items-center gap-2">
-              <Upload className="w-4 h-4 text-teal-700" aria-hidden="true" />
-              <span>Upload Purchase Evidence</span>
+          <section aria-labelledby="upload-heading" className="bg-white border border-slate-300 border-t-4 border-t-[#1e40af] rounded-md p-5 shadow-xs space-y-4">
+            <h2 id="upload-heading" className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <Upload className="w-4 h-4 text-[#1e40af]" aria-hidden="true" />
+              <span>{t("uploadHeading")}</span>
             </h2>
             <div className="bg-slate-50 border border-slate-200 rounded p-3 text-xs text-slate-700 space-y-1">
               <div className="font-medium flex items-center gap-1.5 text-slate-900">
                 <Camera className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
-                <span>Document Capture Guidance</span>
+                <span>{t("captureGuidance")}</span>
               </div>
               <ul className="list-disc pl-4 space-y-0.5">
                 <li>Ensure the entire receipt and all four corners are visible.</li>
@@ -234,9 +247,9 @@ export default function BeneficiaryPage() {
               <button
                 type="submit"
                 disabled={!selectedFile || uploading || !activeProject}
-                className="w-full py-2 px-4 bg-[#0f1e36] hover:bg-slate-800 text-white text-sm font-medium rounded disabled:opacity-50"
+                className="w-full py-2.5 px-4 bg-[#0b2545] hover:bg-[#133560] text-white text-sm font-semibold rounded disabled:opacity-50 transition"
               >
-                {uploading ? "Uploading & Extracting..." : "Submit Evidence"}
+                {uploading ? "Uploading & Extracting..." : t("submitEvidence")}
               </button>
             </form>
 
@@ -257,10 +270,10 @@ export default function BeneficiaryPage() {
             )}
           </section>
 
-          <section aria-labelledby="respond-heading" className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-4">
-            <h2 id="respond-heading" className="text-base font-semibold text-slate-900 flex items-center gap-2">
-              <Send className="w-4 h-4 text-teal-700" aria-hidden="true" />
-              <span>Respond to Document Requests ({outstandingRequests.length})</span>
+          <section aria-labelledby="respond-heading" className="bg-white border border-slate-300 border-t-4 border-t-[#FF9933] rounded-md p-5 shadow-xs space-y-4">
+            <h2 id="respond-heading" className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <Send className="w-4 h-4 text-[#b45309]" aria-hidden="true" />
+              <span>{t("respondHeading")} ({outstandingRequests.length})</span>
             </h2>
             {outstandingRequests.length > 0 ? (
               <div className="space-y-2">
@@ -333,18 +346,18 @@ export default function BeneficiaryPage() {
               <button
                 type="submit"
                 disabled={!activeProject}
-                className="w-full py-2 px-4 bg-teal-700 hover:bg-teal-800 text-white text-sm font-medium rounded disabled:opacity-50"
+                className="w-full py-2.5 px-4 bg-[#138808] hover:bg-[#0f6d06] text-white text-sm font-semibold rounded disabled:opacity-50 transition"
               >
-                Submit Response
+                {t("submitResponse")}
               </button>
             </form>
           </section>
         </div>
 
-        <section aria-labelledby="history-heading" className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs">
-          <h2 id="history-heading" className="text-base font-semibold text-slate-900 mb-3 flex items-center gap-2">
-            <FileText className="w-4 h-4 text-teal-700" aria-hidden="true" />
-            <span>Submitted Purchase Evidence ({assessments.length})</span>
+        <section aria-labelledby="history-heading" className="bg-white border border-slate-300 border-t-4 border-t-[#138808] rounded-md p-5 shadow-xs">
+          <h2 id="history-heading" className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <FileText className="w-4 h-4 text-[#138808]" aria-hidden="true" />
+            <span>{t("submittedHistoryHeading")} ({assessments.length})</span>
           </h2>
           {assessments.length === 0 ? (
             <p className="text-sm text-slate-600">No submissions recorded yet.</p>
@@ -352,12 +365,12 @@ export default function BeneficiaryPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs text-slate-500 uppercase">
-                    <th className="py-2 pr-4">Document</th>
-                    <th className="py-2 pr-4">Vendor</th>
-                    <th className="py-2 pr-4">Items Extracted</th>
-                    <th className="py-2 pr-4">Total</th>
-                    <th className="py-2">Status</th>
+                  <tr className="bg-[#0b2545] text-white text-xs uppercase">
+                    <th className="py-2.5 px-3">{t("colDocument")}</th>
+                    <th className="py-2.5 px-3">{t("colVendor")}</th>
+                    <th className="py-2.5 px-3">{t("colItems")}</th>
+                    <th className="py-2.5 px-3">{t("colTotal")}</th>
+                    <th className="py-2.5 px-3">{t("colStatus")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -387,6 +400,7 @@ export default function BeneficiaryPage() {
           )}
         </section>
       </main>
+      <GovFooter />
     </div>
   );
 }
