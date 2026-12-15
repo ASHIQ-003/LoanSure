@@ -3,7 +3,7 @@ import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LoanTrack — Tamil Nadu Loan Utilisation Tracking & Verification Portal",
+  title: "LoanSure — Tamil Nadu Loan Utilisation Tracking & Verification Portal",
   description: "Evidence-based post-disbursement loan utilisation verification and human-controlled review platform.",
 };
 

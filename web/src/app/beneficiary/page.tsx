@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { GovFooter } from "@/components/GovShell";
+import { CameraCaptureModal } from "@/components/CameraCaptureModal";
 import { useLanguage } from "@/lib/i18n";
 import { Upload, CheckCircle2, AlertTriangle, FileText, Camera, Send, Clock } from "lucide-react";
 
@@ -56,6 +57,8 @@ export default function BeneficiaryPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [assessments, setAssessments] = useState<BeneficiaryAssessment[]>([]);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [submittedAmount, setSubmittedAmount] = useState("");
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -155,6 +158,7 @@ export default function BeneficiaryPage() {
       } else {
         setUploadResult(data);
         setSelectedFile(null);
+        if (fileInputRef.current) fileInputRef.current.value = "";
         setSubmittedAmount("");
         await loadData();
       }
@@ -256,16 +260,38 @@ export default function BeneficiaryPage() {
 
               <form onSubmit={handleUpload} className="space-y-3">
                 <div>
-                  <label htmlFor="invoice-file" className="block text-xs font-medium text-slate-700 mb-1">
+                  <label htmlFor="invoice-file" className="block text-xs font-medium text-slate-700 mb-1.5">
                     {t("selectInvoiceLabel")}
                   </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setCameraOpen(true)}
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 px-3 py-2 bg-[#0b2545] hover:bg-[#133560] text-white text-xs sm:text-sm font-semibold rounded transition"
+                    >
+                      <Camera className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>Take Photo</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs sm:text-sm font-medium rounded transition"
+                    >
+                      <Upload className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>Choose File</span>
+                    </button>
+                  </div>
                   <input
+                    ref={fileInputRef}
                     id="invoice-file"
                     type="file"
                     accept=".jpg,.jpeg,.png,.pdf"
                     onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
-                    className="block w-full text-sm text-slate-700 file:mr-3 file:py-2 file:px-3 file:rounded file:border file:border-slate-300 file:text-xs file:font-medium file:bg-slate-100 hover:file:bg-slate-200"
+                    className="sr-only"
                   />
+                  <p className="text-[11px] text-slate-500 mt-1">
+                    Supported formats: JPG, JPEG, PNG, PDF
+                  </p>
                 </div>
                 <div>
                   <label htmlFor="submitted-amount" className="block text-xs font-medium text-slate-700 mb-1">
@@ -502,6 +528,12 @@ export default function BeneficiaryPage() {
           </div>
         </section>
       </main>
+      <CameraCaptureModal
+        isOpen={cameraOpen}
+        onClose={() => setCameraOpen(false)}
+        onCapture={(file) => setSelectedFile(file)}
+        onFallbackChooseFile={() => fileInputRef.current?.click()}
+      />
       <GovFooter />
     </div>
   );

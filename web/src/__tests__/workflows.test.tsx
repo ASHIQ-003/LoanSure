@@ -91,4 +91,79 @@ describe("LoanTrack Frontend Workflows", () => {
     expect(screen.getByText(/பயனாளி அணுகல்/i)).toBeInTheDocument();
     expect(screen.getByText(/துறை அதிகாரி/i)).toBeInTheDocument();
   });
+
+  it("renders LoanSure branding and Take Photo / Choose File options on beneficiary portal", async () => {
+    window.localStorage.clear();
+    global.fetch = vi.fn(async (url: RequestInfo | URL) => {
+      const u = String(url);
+      if (u.includes("/api/auth/session")) {
+        return new Response(JSON.stringify({ user: { userId: "DEMO-BEN-001", displayName: "Demo Ben", role: "BENEFICIARY", beneficiaryRefId: "DEMO-BEN-001" } }), { status: 200 });
+      }
+      if (u.includes("/v1/projects")) {
+        return new Response(JSON.stringify({ projects: [{ loan_id: "DEMO-LOAN-001", beneficiary_ref_id: "DEMO-BEN-001", approved_activity: "Tailoring business", sanctioned_amount: 100000, disbursed_amount: 100000, approved_plan: {}, submissions: [] }] }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ items: [] }), { status: 200 });
+    }) as typeof fetch;
+
+    const stopSpy = vi.fn();
+    const getUserMediaMock = vi.fn().mockResolvedValue({
+      getTracks: () => [{ stop: stopSpy }],
+    });
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: { getUserMedia: getUserMediaMock },
+      configurable: true,
+    });
+
+    render(React.createElement(LanguageProvider, null, React.createElement(BeneficiaryPage)));
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Take Photo/i })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Choose File/i })).toBeInTheDocument();
+    });
+    expect(screen.getAllByText(/LoanSure/i).length).toBeGreaterThanOrEqual(1);
+
+    fireEvent.click(screen.getByRole("button", { name: /Take Photo/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/Capture Invoice \/ Receipt/i)).toBeInTheDocument();
+      expect(getUserMediaMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          video: expect.objectContaining({ facingMode: { ideal: "environment" } }),
+          audio: false,
+        })
+      );
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /^Cancel$/i }));
+    await waitFor(() => {
+      expect(stopSpy).toHaveBeenCalled();
+    });
+  });
+
+  it("handles camera permission denial gracefully", async () => {
+    global.fetch = vi.fn(async (url: RequestInfo | URL) => {
+      const u = String(url);
+      if (u.includes("/api/auth/session")) {
+        return new Response(JSON.stringify({ user: { userId: "DEMO-BEN-001", displayName: "Demo Ben", role: "BENEFICIARY", beneficiaryRefId: "DEMO-BEN-001" } }), { status: 200 });
+      }
+      if (u.includes("/v1/projects")) {
+        return new Response(JSON.stringify({ projects: [{ loan_id: "DEMO-LOAN-001", beneficiary_ref_id: "DEMO-BEN-001", approved_activity: "Tailoring business", sanctioned_amount: 100000, disbursed_amount: 100000, approved_plan: {}, submissions: [] }] }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ items: [] }), { status: 200 });
+    }) as typeof fetch;
+
+    const deniedErr = new DOMException("Permission denied", "NotAllowedError");
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: { getUserMedia: vi.fn().mockRejectedValue(deniedErr) },
+      configurable: true,
+    });
+
+    render(React.createElement(LanguageProvider, null, React.createElement(BeneficiaryPage)));
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Take Photo/i })).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Take Photo/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/Camera permission was denied/i)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Choose File Instead/i })).toBeInTheDocument();
+    });
+  });
 });

@@ -7,12 +7,12 @@ export type Lang = "en" | "ta";
 const DICTIONARY = {
   en: {
     // Utility & Masthead
-    prototypeTopTag: "LoanTrack Prototype • Digital Loan-Utilisation Verification Service (Synthetic Demo)",
+    prototypeTopTag: "LoanSure Prototype • Digital Loan-Utilisation Verification Service (Synthetic Demo)",
     skipToMain: "Skip to main content",
     highContrast: "High Contrast",
     normalContrast: "Standard",
     mastheadBadge: "PROTOTYPE PLATFORM • SYNTHETIC DEMO DATA • NO GOVERNMENT AFFILIATION IMPLIED",
-    mastheadTitle: "LoanTrack — Loan-Utilisation Verification Portal",
+    mastheadTitle: "LoanSure — Loan-Utilisation Verification Portal",
     mastheadSub: "Post-Disbursement Evidence Submission, Automated Triage & Human Official Review",
     gigwLabel: "Accessibility Features",
     humanControlled: "Human-Controlled Decisions",
@@ -209,7 +209,7 @@ const DICTIONARY = {
     adjudicateBtn: "Adjudicate Final Gold Label",
 
     // Footer
-    footerCol1Title: "LoanTrack — Prototype Verification Portal",
+    footerCol1Title: "LoanSure — Prototype Verification Portal",
     footerCol1Desc:
       "Digitising post-disbursement business loan verification. Beneficiaries upload bills online; officials review evidence centrally and escalate flagged cases for physical inspection.",
     footerCol2Title: "Governance & Safeguards",
@@ -219,16 +219,16 @@ const DICTIONARY = {
     footerCol3Title: "Prototype Disclaimer",
     footerCol3Desc:
       "This is a prototype platform using synthetic demo data. No official government department affiliation or endorsement is implied.",
-    footerCopyright: "LoanTrack Prototype • Digital Loan-Utilisation Verification Portal (Synthetic Demo)",
+    footerCopyright: "LoanSure Prototype • Digital Loan-Utilisation Verification Portal (Synthetic Demo)",
   },
   ta: {
     // Utility & Masthead
-    prototypeTopTag: "LoanTrack முன்மாதிரி • டிஜிட்டல் கடன் பயன்பாடு சரிபார்ப்புச் சேவை (மாதிரித் தரவு)",
+    prototypeTopTag: "LoanSure முன்மாதிரி • டிஜிட்டல் கடன் பயன்பாடு சரிபார்ப்புச் சேவை (மாதிரித் தரவு)",
     skipToMain: "முதன்மை உள்ளடக்கத்திற்குச் செல்லவும்",
     highContrast: "உயர் மாறுபாடு",
     normalContrast: "சாதாரண நிலை",
     mastheadBadge: "முன்மாதிரி தளம் • செயற்கை மாதிரித் தரவு • அரசு இணைப்பு அல்ல",
-    mastheadTitle: "LoanTrack — கடன் பயன்பாடு சரிபார்ப்பு தளம்",
+    mastheadTitle: "LoanSure — கடன் பயன்பாடு சரிபார்ப்பு தளம்",
     mastheadSub: "கடன் பட்டுவாடாவுக்குப் பின் சான்று சமர்ப்பிப்பு, தானியங்கி ஆய்வு மற்றும் அதிகாரி சரிபார்ப்பு",
     gigwLabel: "அணுகல்தன்மை வசதிகள்",
     humanControlled: "மனித அதிகாரிகள் முடிவு",
@@ -425,7 +425,7 @@ const DICTIONARY = {
     adjudicateBtn: "இறுதி தங்க லேபிளைத் தீர்மானி",
 
     // Footer
-    footerCol1Title: "LoanTrack — முன்மாதிரி சரிபார்ப்புத் தளம்",
+    footerCol1Title: "LoanSure — முன்மாதிரி சரிபார்ப்புத் தளம்",
     footerCol1Desc:
       "பட்டுவாடாவுக்குப் பிந்தைய தொழில் கடன் சரிபார்ப்பை டிஜிட்டல் மயமாக்குதல். பயனாளிகள் பில்களைப் பதிவேற்றுவார்கள்; அதிகாரிகள் மையத்தில் ஆய்வு செய்து கள ஆய்வுக்குப் பரிந்துரைப்பார்கள்.",
     footerCol2Title: "ஆளுமை மற்றும் பாதுகாப்பு",
@@ -435,7 +435,7 @@ const DICTIONARY = {
     footerCol3Title: "முன்மாதிரி பொறுப்புத் துறப்பு",
     footerCol3Desc:
       "இது செயற்கை மாதிரித் தரவைப் பயன்படுத்தும் முன்மாதிரி தளமாகும். எந்த அரசுத் துறையின் இணைப்பும் அங்கீகாரமும் குறிக்கப்படவில்லை.",
-    footerCopyright: "LoanTrack முன்மாதிரி • டிஜிட்டல் கடன் பயன்பாடு சரிபார்ப்புத் தளம் (மாதிரித் தரவு)",
+    footerCopyright: "LoanSure முன்மாதிரி • டிஜிட்டல் கடன் பயன்பாடு சரிபார்ப்புத் தளம் (மாதிரித் தரவு)",
   },
 } as const;
 
