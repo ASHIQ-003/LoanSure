@@ -6,7 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HF_HOME=/app/.cache/huggingface \
     HF_HUB_CACHE=/app/.cache/huggingface/hub \
     PADDLEX_HOME=/app/.cache/paddlex \
-    LOANTRACK_PADDLE_PYTHON=/opt/loantrack-paddle/bin/python
+    LoanSure_PADDLE_PYTHON=/opt/LoanSure-paddle/bin/python
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgl1 libglib2.0-0 libgomp1 libsm6 libxext6 libxrender1 \
@@ -15,26 +15,26 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # Isolated Torch/API virtualenv
-RUN python -m venv /opt/loantrack-torch && \
-    /opt/loantrack-torch/bin/pip install --no-cache-dir --upgrade pip && \
-    /opt/loantrack-torch/bin/pip install --no-cache-dir \
+RUN python -m venv /opt/LoanSure-torch && \
+    /opt/LoanSure-torch/bin/pip install --no-cache-dir --upgrade pip && \
+    /opt/LoanSure-torch/bin/pip install --no-cache-dir \
     fastapi uvicorn python-multipart pydantic \
     torch --index-url https://download.pytorch.org/whl/cpu && \
-    /opt/loantrack-torch/bin/pip install --no-cache-dir \
+    /opt/LoanSure-torch/bin/pip install --no-cache-dir \
     sentence-transformers scikit-learn joblib numpy pandas \
     opencv-python-headless pillow imagehash rapidfuzz pypdfium2 pyyaml \
     "psycopg[binary]" google-cloud-storage
 
 # Isolated PaddleOCR CPU virtualenv
-RUN python -m venv /opt/loantrack-paddle && \
-    /opt/loantrack-paddle/bin/pip install --no-cache-dir --upgrade pip && \
-    /opt/loantrack-paddle/bin/pip install --no-cache-dir \
+RUN python -m venv /opt/LoanSure-paddle && \
+    /opt/LoanSure-paddle/bin/pip install --no-cache-dir --upgrade pip && \
+    /opt/LoanSure-paddle/bin/pip install --no-cache-dir \
     paddlepaddle==3.2.0 paddleocr==3.8.0 opencv-python-headless pillow pypdfium2
 
 COPY ml/ /app/ml/
 
 # Pre-warm MiniLM embedder cache at build time
-RUN /opt/loantrack-torch/bin/python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
+RUN /opt/LoanSure-torch/bin/python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
 
 EXPOSE 8080
-CMD ["sh", "-c", "/opt/loantrack-torch/bin/uvicorn ml.src.api.main:app --host 0.0.0.0 --port ${PORT:-8080}"]
+CMD ["sh", "-c", "/opt/LoanSure-torch/bin/uvicorn ml.src.api.main:app --host 0.0.0.0 --port ${PORT:-8080}"]

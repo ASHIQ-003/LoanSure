@@ -1,4 +1,4 @@
-"""Isolated OCR benchmark runner for LoanTrack (EasyOCR or PaddleOCR, batch_size=1)."""
+"""Isolated OCR benchmark runner for LoanSure (EasyOCR or PaddleOCR, batch_size=1)."""
 
 import argparse
 import csv

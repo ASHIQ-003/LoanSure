@@ -1,16 +1,16 @@
-# LoanTrack Live Demo Readiness Report
+# LoanSure Live Demo Readiness Report
 
 **Original Audit Date:** 2026-12-11 *(base commit `b94abf4d123463052011679e6848f925447b36c8`)*  
 **Reconciled Verification Snapshot:** 2026-12-12 (`main` commit `09017906097132cec7b8effe93430c855f4ec678`) — *Documentation reconciled 2026-12-13 without re-running tests*  
-**Repository:** `https://github.com/ASHIQ-003/LoanTrack`  
+**Repository:** `https://github.com/ASHIQ-003/LoanSure`  
 **Verdict:** **READY WITH LIMITATIONS** *(Verified for local live hackathon/institutional demonstration using synthetic demo data; not deployed to Google Cloud Platform and not yet validated on real government-loan records.)*
 
 ---
 
 ## 1. Blocker Found & Fixed During Live Audit
-- **Issue Found:** `web/src/app/api/auth/login/route.ts` previously set `secure: process.env.NODE_ENV === "production"` on the `loantrack_session` cookie, causing `401 Unauthorized` on HTTP `http://127.0.0.1:3000` when running the production Next.js server (`next start`).
+- **Issue Found:** `web/src/app/api/auth/login/route.ts` previously set `secure: process.env.NODE_ENV === "production"` on the `LoanSure_session` cookie, causing `401 Unauthorized` on HTTP `http://127.0.0.1:3000` when running the production Next.js server (`next start`).
 - **Fix Applied:** Added `shouldUseSecureCookie(req)` in `web/src/lib/auth.ts` and wired it in `web/src/app/api/auth/login/route.ts`: non-`Secure` cookies are allowed **only** on explicit HTTP loopback (`localhost`, `127.0.0.1`, `::1`), while HTTPS localhost and **all** non-localhost hostnames always enforce `Secure: true` without trusting `X-Forwarded-Proto`.
-- **Runbook Clarification:** Updated `reports/phase15/demo_runbook.md` to note that `web/.env.local` must match `LOANTRACK_API_KEY=loantrack-dev-key` and that `scripts/reset_demo.ps1` should be run after startup so `DEMO-LOAN-001` is seeded before signing in as `DEMO-BEN-001`. *(No changes pushed to GitHub.)*
+- **Runbook Clarification:** Updated `reports/phase15/demo_runbook.md` to note that `web/.env.local` must match `LoanSure_API_KEY=LoanSure-dev-key` and that `scripts/reset_demo.ps1` should be run after startup so `DEMO-LOAN-001` is seeded before signing in as `DEMO-BEN-001`. *(No changes pushed to GitHub.)*
 
 ## 2. Startup, Reset & Test Verification
 - **Live Startup & Health:** FastAPI (`:8000/health`) and Next.js (`:3000`) started cleanly and returned `200 OK` (`HEALTH_OK`).
@@ -22,9 +22,9 @@
 
 ## 3. Security, RBAC & Data-Separation Verification (Live)
 - **Beneficiary Isolation (`DEMO-BEN-001`):**
-  - `GET /api/loantrack/v1/overview` -> **`403 Forbidden`**
-  - `GET /api/loantrack/v1/annotations` -> **`403 Forbidden`**
-  - `GET /api/loantrack/v1/assessments/{id}` -> **`priority` and `duplicate_signals` stripped** (`BEN_STRIPPED_PRIORITY_AND_DUP: True`).
+  - `GET /api/LoanSure/v1/overview` -> **`403 Forbidden`**
+  - `GET /api/LoanSure/v1/annotations` -> **`403 Forbidden`**
+  - `GET /api/LoanSure/v1/assessments/{id}` -> **`priority` and `duplicate_signals` stripped** (`BEN_STRIPPED_PRIORITY_AND_DUP: True`).
 - **Official View (`OFF-101`):** Sees full `priority`, `duplicate_signals`, `reasons`, and side-by-side invoice evidence (`OFF_SEES_PRIORITY_AND_DUP: True`).
 - **Synthetic Data Guarantee:** All demo records are explicitly labelled `SYNTHETIC DEMO DATA — NOT REAL BENEFICIARY RECORDS` and require zero real government-loan records.
 
@@ -62,4 +62,4 @@ powershell -ExecutionPolicy Bypass -File scripts\reset_demo.ps1
   1. **Live Handoff:** Open the newly generated `DOC-...` case from the Official Dashboard queue to prove the beneficiary upload flows directly to `OFF-101` with side-by-side invoice preview, MiniLM classification, and purpose-matching explanation.
   2. **Pre-Seeded Edge Cases & Human Decision:** Filter for `PURPOSE_MISMATCH_REVIEW` (`DEMO-DOC-03`, LED TV) and `POSSIBLE_DUPLICATE_REVIEW` (`DEMO-DOC-04`, possible duplicate); inspect the explainable review signals and record a human decision (`VERIFIED` or `ADDITIONAL_INFORMATION_REQUESTED`) with a mandatory reason, showing the append-only audit history. Sign out.
 - **3:45–4:30 — Gold Human Annotation (`ADJ-201`):** Open `/annotations`, demonstrate human category/matching override with a mandatory reason, 2nd-review disagreement tracking, adjudication, and **CSV/JSON export** for future pilot training.
-- **4:30–5:00 — Honest Limitations & Pilot Ask:** State clearly that LoanTrack is verified **locally** on public/synthetic data (not yet deployed to GCP and zero real government-loan `HUMAN_REVIEWED` records) and that the next milestone is a permissioned `100–200` invoice pilot under `reports/phase16/`.
+- **4:30–5:00 — Honest Limitations & Pilot Ask:** State clearly that LoanSure is verified **locally** on public/synthetic data (not yet deployed to GCP and zero real government-loan `HUMAN_REVIEWED` records) and that the next milestone is a permissioned `100–200` invoice pilot under `reports/phase16/`.

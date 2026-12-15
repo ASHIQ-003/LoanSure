@@ -1,1 +1,1 @@
-"""Database persistence package for LoanTrack API."""
+"""Database persistence package for LoanSure API."""

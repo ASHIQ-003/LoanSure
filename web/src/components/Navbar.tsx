@@ -35,7 +35,7 @@ export function Navbar({ user }: NavbarProps) {
   async function refreshUnread() {
     if (!user) return;
     try {
-      const res = await fetch("/api/loantrack/v1/notifications/unread-count");
+      const res = await fetch("/api/LoanSure/v1/notifications/unread-count");
       if (res.ok) {
         const result = await res.json();
         setUnreadCount(Number(result?.unread_count || 0));
@@ -48,7 +48,7 @@ export function Navbar({ user }: NavbarProps) {
   async function loadNotifications() {
     if (!user) return;
     try {
-      const res = await fetch("/api/loantrack/v1/notifications?limit=10");
+      const res = await fetch("/api/LoanSure/v1/notifications?limit=10");
       if (res.ok) {
         const result = await res.json();
         setNotifications(Array.isArray(result?.items) ? result.items : []);
@@ -78,7 +78,7 @@ export function Navbar({ user }: NavbarProps) {
 
   async function markOneRead(notificationId: string) {
     const res = await fetch(
-      `/api/loantrack/v1/notifications/${encodeURIComponent(notificationId)}/read`,
+      `/api/LoanSure/v1/notifications/${encodeURIComponent(notificationId)}/read`,
       {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -89,7 +89,7 @@ export function Navbar({ user }: NavbarProps) {
   }
 
   async function markAllRead() {
-    const res = await fetch("/api/loantrack/v1/notifications/read-all", {
+    const res = await fetch("/api/LoanSure/v1/notifications/read-all", {
       method: "POST",
     });
     if (res.ok) await loadNotifications();

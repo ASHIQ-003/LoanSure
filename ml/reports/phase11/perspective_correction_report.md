@@ -1,4 +1,4 @@
-# LoanTrack Phase 11 — Perspective Correction & Deskewing Report
+# LoanSure Phase 11 — Perspective Correction & Deskewing Report
 
 **Date:** 2026-12-11  
 **Module:** `ml/src/preprocessing/perspective_corrector.py`  

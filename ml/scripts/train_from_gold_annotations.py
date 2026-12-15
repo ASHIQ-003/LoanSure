@@ -97,7 +97,7 @@ def train_and_evaluate(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train LoanTrack category model from exported Gold Annotations.")
+    parser = argparse.ArgumentParser(description="Train LoanSure category model from exported Gold Annotations.")
     parser.add_argument("--input", required=True, type=Path, help="Path to exported annotations JSON or CSV.")
     parser.add_argument("--output-dir", default=Path("ml/models/pilot_gold"), type=Path)
     parser.add_argument("--include-synthetic", action="store_true", help="Include synthetic demo records for smoke tests.")

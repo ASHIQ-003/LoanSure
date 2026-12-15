@@ -1,11 +1,11 @@
-# LoanTrack Phase 8 — FastAPI Architecture & Endpoints
+# LoanSure Phase 8 — FastAPI Architecture & Endpoints
 
 **Date:** 2026-12-11  
 **App Entrypoint:** `ml/src/api/main.py` (`uvicorn ml.src.api.main:app --host 127.0.0.1 --port 8000`)
 
 ## Architecture
 - **Startup Model Caching (`lifespan`):** Loads `PurchaseClassifier` (`all-MiniLM-L6-v2` + `LogisticRegression`), `LoanPurposeMatcher` (reusing the same MiniLM embedder in RAM), `DuplicateEvidenceDetector`, and `ReviewPriorityEngine` once at startup.
-- **Isolated CPU OCR:** `ExtractionService` invokes `PaddleOCR PP-OCRv5 Mobile (CPU)` in the isolated `C:\LoanTrack_envs\loantrack-paddle` environment via a bounded subprocess (`timeout=90s`), keeping `0 MB` GPU VRAM used by OCR and avoiding Paddle/PyTorch dependency conflicts.
+- **Isolated CPU OCR:** `ExtractionService` invokes `PaddleOCR PP-OCRv5 Mobile (CPU)` in the isolated `C:\LoanSure_envs\LoanSure-paddle` environment via a bounded subprocess (`timeout=90s`), keeping `0 MB` GPU VRAM used by OCR and avoiding Paddle/PyTorch dependency conflicts.
 
 ## Endpoints
 | Method & Path | Purpose | Auth |

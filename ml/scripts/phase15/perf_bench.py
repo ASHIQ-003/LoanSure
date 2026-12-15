@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from ml.src.api.main import app
 
-AUTH_HDR = {"X-API-Key": "loantrack-dev-key"}
+AUTH_HDR = {"X-API-Key": "LoanSure-dev-key"}
 PLAN = {
     "loan_id": "PERF-001",
     "approved_activity": "Tailoring business",
@@ -24,7 +24,7 @@ PLAN = {
 def main():
     with tempfile.TemporaryDirectory() as td:
         import os
-        os.environ["LOANTRACK_DB_PATH"] = str(Path(td) / "perf.db")
+        os.environ["LoanSure_DB_PATH"] = str(Path(td) / "perf.db")
 
         t0 = time.perf_counter()
         with TestClient(app) as client:

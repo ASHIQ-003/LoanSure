@@ -1,4 +1,4 @@
-# LoanTrack Phase 16 — Pilot Evaluation Framework
+# LoanSure Phase 16 — Pilot Evaluation Framework
 
 **Date:** 2026-12-11  
 **Status:** Evaluation criteria defined for controlled pilot. **No real-world pilot measurements exist yet.**
@@ -11,7 +11,7 @@
 | **Loan-Purpose Matching** | **False-Alignment Rate** (safety-critical), Aligned Precision, Macro F1 | Never claim reduced risk without measuring false alignments on real plans. |
 | **Duplicate Detection** | Pairwise Precision, Recall, FPR on same-vendor hard negatives | Verify zero unfair duplicate flags on legitimate repeat purchases. |
 
-## 2. Operational & UX Metrics (Paired Manual vs. LoanTrack-Assisted Comparison)
+## 2. Operational & UX Metrics (Paired Manual vs. LoanSure-Assisted Comparison)
 - Average officer review time per invoice (measured against baseline manual review on identical documents).
 - Percentage of submissions requiring `ADDITIONAL_INFORMATION_REQUESTED`.
 - Reviewer override/correction rate on ML suggestions.

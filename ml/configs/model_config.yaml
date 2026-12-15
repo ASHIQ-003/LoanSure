@@ -1,4 +1,4 @@
-project: "LoanTrack"
+project: "LoanSure"
 seed: 42
 hardware:
   target_gpu: "NVIDIA GeForce RTX 3050 Laptop GPU (4GB VRAM)"
@@ -6,7 +6,7 @@ hardware:
   batch_size_ocr: 1
   batch_size_embeddings: 16
   cpu_fallback: true
-  cache_dir_recommendation: "D:/LoanTrack_cache"
+  cache_dir_recommendation: "D:/LoanSure_cache"
 
 ocr:
   candidates:

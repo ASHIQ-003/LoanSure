@@ -1,4 +1,4 @@
-"""Custom LoanTrack Phase 5 loan-purpose matching dataset builder with grouped splits."""
+"""Custom LoanSure Phase 5 loan-purpose matching dataset builder with grouped splits."""
 
 import argparse
 import json
@@ -198,7 +198,7 @@ def build_matching_dataset(out_dir: Path, seed: int = 42) -> Dict[str, Any]:
                 "ocr_confidence": ocr_conf,
                 "matching_status": label,
                 "template_group": tmpl_grp,
-                "annotation_source": "LoanTrack_Synthetic_Matching_v1",
+                "annotation_source": "LoanSure_Synthetic_Matching_v1",
                 "annotation_note": note,
                 "is_synthetic": True,
                 "reviewer_status": "SYNTHETIC_LABEL",
@@ -220,7 +220,7 @@ def build_matching_dataset(out_dir: Path, seed: int = 42) -> Dict[str, Any]:
         "ocr_confidence": 0.94,
         "matching_status": "INSUFFICIENT_INFORMATION",
         "template_group": "incomplete_plan_1",
-        "annotation_source": "LoanTrack_Synthetic_Matching_v1",
+        "annotation_source": "LoanSure_Synthetic_Matching_v1",
         "annotation_note": "Approved plan has no expense lines",
         "is_synthetic": True,
         "reviewer_status": "SYNTHETIC_LABEL",

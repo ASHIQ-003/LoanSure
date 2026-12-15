@@ -1,7 +1,7 @@
-# LoanTrack Phase 8 — API Test & Performance Report
+# LoanSure Phase 8 — API Test & Performance Report
 
 **Date:** 2026-12-11  
-**Full Test Suite:** `C:\LoanTrack_envs\loantrack-torch\Scripts\python.exe -m pytest ml/tests/ -v -s`  
+**Full Test Suite:** `C:\LoanSure_envs\LoanSure-torch\Scripts\python.exe -m pytest ml/tests/ -v -s`  
 **Result:** **22 / 22 passed in 28.73s** (`0` failures, `0` skipped)
 
 ## End-to-End Performance & Resource Profile

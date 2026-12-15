@@ -1,4 +1,4 @@
-"""Deterministic financial consistency validator for LoanTrack Phase 3."""
+"""Deterministic financial consistency validator for LoanSure Phase 3."""
 
 from typing import Any, Dict, List, Optional
 

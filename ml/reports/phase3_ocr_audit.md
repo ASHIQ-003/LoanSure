@@ -1,4 +1,4 @@
-# LoanTrack Phase 3 — Step 1: Audit of Existing Phase 2 OCR Results
+# LoanSure Phase 3 — Step 1: Audit of Existing Phase 2 OCR Results
 
 **Date:** 2026-12-11  
 **Audited Files:** `ml/src/ingestion/schema.py`, `ml/src/evaluation/metrics.py`, `ml/src/evaluation/ocr_benchmark.py`, `ml/reports/ocr_benchmark_report.md`, `ml/reports/ocr_failure_analysis.md`, `ml/reports/ocr_sample_predictions.csv`

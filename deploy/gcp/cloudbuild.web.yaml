@@ -5,10 +5,10 @@ steps:
       - "-f"
       - "web/Dockerfile"
       - "-t"
-      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/loantrack/loantrack-web:${SHORT_SHA}"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/LoanSure/LoanSure-web:${SHORT_SHA}"
       - "web"
 images:
-  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/loantrack/loantrack-web:${SHORT_SHA}"
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/LoanSure/LoanSure-web:${SHORT_SHA}"
 substitutions:
   _REGION: "asia-south1"
 timeout: "900s"

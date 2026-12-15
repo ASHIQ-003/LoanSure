@@ -1,1 +1,1 @@
-"""LoanTrack Phase 6 duplicate evidence detection package."""
+"""LoanSure Phase 6 duplicate evidence detection package."""

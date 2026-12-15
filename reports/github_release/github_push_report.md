@@ -1,8 +1,8 @@
 # GitHub Release — Push & Remote Verification Report
 
 **Date:** 2026-12-11  
-**Remote:** `https://github.com/ASHIQ-003/LoanTrack.git` (`origin`, branch `main`)  
-**Release Commit:** `d6d5557f59ffd118a03e3061e742b14e2aa0da2d` (`feat: release LoanTrack RC1 full-stack ML platform`, `357` files changed, parent `3302491bf44f86f0dd52c04f1f09c375f6422c9e`)  
+**Remote:** `https://github.com/ASHIQ-003/LoanSure.git` (`origin`, branch `main`)  
+**Release Commit:** `d6d5557f59ffd118a03e3061e742b14e2aa0da2d` (`feat: release LoanSure RC1 full-stack ML platform`, `357` files changed, parent `3302491bf44f86f0dd52c04f1f09c375f6422c9e`)  
 **Push Method:** Standard fast-forward push (`git push -u origin main`, no `--force`).
 
 ## Remote Verification

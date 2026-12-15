@@ -1,7 +1,7 @@
 # GitHub Release — Repository Audit
 
 **Date:** 2026-12-11  
-**Target Remote:** `https://github.com/ASHIQ-003/LoanTrack.git` (`origin`, `main`)  
+**Target Remote:** `https://github.com/ASHIQ-003/LoanSure.git` (`origin`, `main`)  
 **Visibility:** Public
 
 ## 1. Initial Reconciliation

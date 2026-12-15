@@ -1,4 +1,4 @@
-"""Unit tests for LoanTrack Phase 3 invoice & line-item extraction pipeline."""
+"""Unit tests for LoanSure Phase 3 invoice & line-item extraction pipeline."""
 
 from ml.src.extraction.extraction_pipeline import extract_invoice_from_ocr
 from ml.src.ocr.token_schema import OCRToken, PageOCRResult

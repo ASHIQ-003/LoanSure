@@ -12,7 +12,7 @@ from ml.src.ocr.token_schema import PageOCRResult
 
 
 def main():
-    ds = load_from_disk("C:/LoanTrack_data/raw/indian_gst_invoices/synthetic")["train"]
+    ds = load_from_disk("C:/LoanSure_data/raw/indian_gst_invoices/synthetic")["train"]
     gt_map = {
         "gst_" + r["id"]: (r.get("layout"), r.get("level"), json.loads(r["label"]))
         for r in ds

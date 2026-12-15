@@ -1,4 +1,4 @@
-"""Unit tests for LoanTrack Phase 4 purchase classification and preprocessing."""
+"""Unit tests for LoanSure Phase 4 purchase classification and preprocessing."""
 
 from ml.src.classification.preprocess import is_valid_description, normalize_description
 from ml.src.classification.inference import PurchaseClassifier

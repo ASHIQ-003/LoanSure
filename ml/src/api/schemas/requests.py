@@ -1,4 +1,4 @@
-"""Pydantic request schemas for LoanTrack API."""
+"""Pydantic request schemas for LoanSure API."""
 
 from typing import Any, Dict, List, Literal, Optional
 from pydantic import BaseModel, Field

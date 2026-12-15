@@ -11,7 +11,7 @@ number ...) can only support a *reject* recommendation when the ML confidence is
 ML result is missing or below ``min_ml_confidence`` the flag is downgraded to a human review.
 Deterministic rule flags (e.g. over-utilisation) are never downgraded.
 
-LoanTrack guardrails: this is a recommendation only. ``final_decision`` stays ``PENDING``, a human
+LoanSure guardrails: this is a recommendation only. ``final_decision`` stays ``PENDING``, a human
 is always required, and the wording never accuses a beneficiary of dishonesty.
 """
 

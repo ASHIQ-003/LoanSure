@@ -75,7 +75,7 @@ export default function BeneficiaryPage() {
   async function viewTimeline(docId: string) {
     setTimelineDocId(docId);
     try {
-      const res = await fetch(`/api/loantrack/v1/documents/${encodeURIComponent(docId)}/timeline`);
+      const res = await fetch(`/api/LoanSure/v1/documents/${encodeURIComponent(docId)}/timeline`);
       if (res.ok) {
         const data = await res.json();
         setTimelineEvents(Array.isArray(data?.events) ? data.events : []);
@@ -97,8 +97,8 @@ export default function BeneficiaryPage() {
     setUser(sData.user);
 
     const [pRes, aRes] = await Promise.all([
-      fetch("/api/loantrack/v1/projects", { signal, cache: "no-store" }),
-      fetch("/api/loantrack/v1/assessments?limit=200", { signal, cache: "no-store" }),
+      fetch("/api/LoanSure/v1/projects", { signal, cache: "no-store" }),
+      fetch("/api/LoanSure/v1/assessments?limit=200", { signal, cache: "no-store" }),
     ]);
     if (pRes.ok) {
       const pJson = await pRes.json();
@@ -147,7 +147,7 @@ export default function BeneficiaryPage() {
 
     try {
       setUploadProgress(60);
-      const res = await fetch("/api/loantrack/v1/documents/analyze", {
+      const res = await fetch("/api/LoanSure/v1/documents/analyze", {
         method: "POST",
         body: fd,
       });
@@ -186,7 +186,7 @@ export default function BeneficiaryPage() {
     if (respondFile) {
       fd.append("file", respondFile);
     }
-    const res = await fetch("/api/loantrack/v1/submissions/respond", { method: "POST", body: fd });
+    const res = await fetch("/api/LoanSure/v1/submissions/respond", { method: "POST", body: fd });
     if (res.ok) {
       setRespondStatus("Additional evidence recorded. Your original submission remains preserved.");
       setRespondNotes("");

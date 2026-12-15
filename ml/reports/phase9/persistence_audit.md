@@ -1,7 +1,7 @@
-# LoanTrack Phase 9 — Data Persistence Audit
+# LoanSure Phase 9 — Data Persistence Audit
 
 **Date:** 2026-12-11  
-**Implementation:** `ml/src/api/db/sqlite_store.py` (configurable via `LOANTRACK_DB_PATH`, default `ml/data/loantrack.db`)
+**Implementation:** `ml/src/api/db/sqlite_store.py` (configurable via `LoanSure_DB_PATH`, default `ml/data/LoanSure.db`)
 
 ## Tables & Guarantees
 1. **`assessments`:** Stores immutable `machine_assessment_json`, `assessment_id` (PK), `loan_id`, `beneficiary_ref_id`, `document_id`, `assessment_timestamp`, and `final_decision`.

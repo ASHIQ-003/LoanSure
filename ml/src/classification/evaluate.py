@@ -1,4 +1,4 @@
-"""Evaluation utilities for LoanTrack Phase 4 purchase classification."""
+"""Evaluation utilities for LoanSure Phase 4 purchase classification."""
 
 import time
 from typing import Any, Dict, List, Optional

@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
   const userId = String(body.userId || "").trim();
   const password = String(body.password || "");
 
-  if (!isDemoModeEnabled() && !process.env.LOANTRACK_USERS_JSON) {
+  if (!isDemoModeEnabled() && !process.env.LoanSure_USERS_JSON) {
     return NextResponse.json({ error: "Demo login is disabled in production mode." }, { status: 403 });
   }
 

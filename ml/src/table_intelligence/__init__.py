@@ -1,4 +1,4 @@
-"""LoanTrack Phase 12: Advanced Table Intelligence & Numeric Extraction."""
+"""LoanSure Phase 12: Advanced Table Intelligence & Numeric Extraction."""
 
 from ml.src.table_intelligence.document_router import classify_document_type
 from ml.src.table_intelligence.skew_router import select_preprocessing_route

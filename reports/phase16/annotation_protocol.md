@@ -1,4 +1,4 @@
-# LoanTrack Phase 16 — Human Annotation & Adjudication Protocol
+# LoanSure Phase 16 — Human Annotation & Adjudication Protocol
 
 **Date:** 2026-12-11  
 **Templates:** `reports/phase16/templates/reviewer_annotation_template.csv`  

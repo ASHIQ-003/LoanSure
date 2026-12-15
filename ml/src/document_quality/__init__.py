@@ -1,1 +1,1 @@
-"""LoanTrack Phase 11 document image quality assessment package."""
+"""LoanSure Phase 11 document image quality assessment package."""

@@ -22,11 +22,11 @@ describe("Authentication & Server-Side RBAC", () => {
   });
 
   it("enforces CSRF origin matching on state-changing requests", () => {
-    const goodReq = new Request("http://localhost:3000/api/loantrack/v1/demo/seed", {
+    const goodReq = new Request("http://localhost:3000/api/LoanSure/v1/demo/seed", {
       method: "POST",
       headers: { host: "localhost:3000", origin: "http://localhost:3000" },
     });
-    const evilReq = new Request("http://localhost:3000/api/loantrack/v1/demo/seed", {
+    const evilReq = new Request("http://localhost:3000/api/LoanSure/v1/demo/seed", {
       method: "POST",
       headers: { host: "localhost:3000", origin: "https://evil.example" },
     });
@@ -39,8 +39,8 @@ describe("Authentication & Server-Side RBAC", () => {
     expect(shouldUseSecureCookie(new Request("https://localhost:3000/api/auth/login", { headers: { host: "localhost:3000" } }))).toBe(true);
     expect(shouldUseSecureCookie(new Request("http://127.0.0.1:3000/api/auth/login", { headers: { host: "127.0.0.1:3000" } }))).toBe(false);
     expect(shouldUseSecureCookie(new Request("http://[::1]:3000/api/auth/login", { headers: { host: "[::1]:3000" } }))).toBe(false);
-    expect(shouldUseSecureCookie(new Request("http://loantrack.gov.in/api/auth/login", { headers: { host: "loantrack.gov.in", "x-forwarded-proto": "http" } }))).toBe(true);
-    expect(shouldUseSecureCookie(new Request("https://loantrack.gov.in/api/auth/login", { headers: { host: "loantrack.gov.in" } }))).toBe(true);
+    expect(shouldUseSecureCookie(new Request("http://LoanSure.gov.in/api/auth/login", { headers: { host: "LoanSure.gov.in", "x-forwarded-proto": "http" } }))).toBe(true);
+    expect(shouldUseSecureCookie(new Request("https://LoanSure.gov.in/api/auth/login", { headers: { host: "LoanSure.gov.in" } }))).toBe(true);
   });
 
   it("isolates beneficiary access from official/annotation/review routes", () => {

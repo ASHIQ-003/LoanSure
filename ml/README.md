@@ -1,6 +1,6 @@
-# LoanTrack ML Pipeline
+# LoanSure ML Pipeline
 
-Modular, explainable, reproducible ML system for **LoanTrack** (Loan Utilisation Tracking & Verification Platform).
+Modular, explainable, reproducible ML system for **LoanSure** (Loan Utilisation Tracking & Verification Platform).
 
 ## Core Principle
 **Invoice Image -> OCR -> Structured Purchase Items -> Purchase Classification -> Approved Purpose Matching -> Explainable Review Result.**

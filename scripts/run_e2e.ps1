@@ -1,15 +1,15 @@
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 $env:PYTHONPATH = $Root
-$env:HF_HOME = "C:\LoanTrack_cache\huggingface"
-$env:HF_HUB_CACHE = "C:\LoanTrack_cache\huggingface\hub"
-$env:LOANTRACK_API_KEY = "loantrack-dev-key"
-$env:LOANTRACK_DB_PATH = Join-Path $Root "ml\data\loantrack_e2e.db"
-if (Test-Path $env:LOANTRACK_DB_PATH) { Remove-Item -Force $env:LOANTRACK_DB_PATH }
+$env:HF_HOME = "C:\LoanSure_cache\huggingface"
+$env:HF_HUB_CACHE = "C:\LoanSure_cache\huggingface\hub"
+$env:LoanSure_API_KEY = "LoanSure-dev-key"
+$env:LoanSure_DB_PATH = Join-Path $Root "ml\data\LoanSure_e2e.db"
+if (Test-Path $env:LoanSure_DB_PATH) { Remove-Item -Force $env:LoanSure_DB_PATH }
 
 New-Item -ItemType Directory -Force -Path (Join-Path $Root "reports\phase15\screenshots") | Out-Null
 
-$apiProc = Start-Process -FilePath "C:\LoanTrack_envs\loantrack-torch\Scripts\python.exe" `
+$apiProc = Start-Process -FilePath "C:\LoanSure_envs\LoanSure-torch\Scripts\python.exe" `
     -ArgumentList "-m uvicorn ml.src.api.main:app --host 127.0.0.1 --port 8000" `
     -WorkingDirectory $Root -PassThru
 

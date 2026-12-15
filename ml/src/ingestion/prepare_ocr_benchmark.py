@@ -1,4 +1,4 @@
-"""Dataset adapters and integrity validator for LoanTrack OCR benchmark."""
+"""Dataset adapters and integrity validator for LoanSure OCR benchmark."""
 
 import argparse
 import json
@@ -167,8 +167,8 @@ def adapt_wildreceipt_test(raw_dir: Path, limit: int = 100) -> Dict[str, Any]:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--raw-dir", default="C:/LoanTrack_data/raw")
-    parser.add_argument("--interim-dir", default="C:/LoanTrack_data/interim")
+    parser.add_argument("--raw-dir", default="C:/LoanSure_data/raw")
+    parser.add_argument("--interim-dir", default="C:/LoanSure_data/interim")
     parser.add_argument("--per-dataset", type=int, default=100)
     args = parser.parse_args()
 

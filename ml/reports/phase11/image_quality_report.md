@@ -1,4 +1,4 @@
-# LoanTrack Phase 11 — Document Image Quality & Capture Guidance Report
+# LoanSure Phase 11 — Document Image Quality & Capture Guidance Report
 
 **Date:** 2026-12-11  
 **Module:** `ml/src/document_quality/` (`quality_assessor.py`, `capture_guidance.py`)  

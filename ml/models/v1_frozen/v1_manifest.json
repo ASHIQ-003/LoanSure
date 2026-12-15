@@ -1,5 +1,5 @@
 {
-  "version": "LoanTrack_ML_V1_FROZEN",
+  "version": "LoanSure_ML_V1_FROZEN",
   "date": "2026-12-11",
   "artifacts": {
     "ml/models/purchase_classifier/st_logreg_best.joblib": {

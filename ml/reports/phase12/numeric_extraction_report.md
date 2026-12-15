@@ -1,4 +1,4 @@
-# LoanTrack Phase 12 — Numeric Extraction & Arithmetic Validation Report
+# LoanSure Phase 12 — Numeric Extraction & Arithmetic Validation Report
 
 **Date:** 2026-12-11  
 **Modules:** `ml/src/table_intelligence/numeric_extractor.py`, `ml/src/table_intelligence/row_validator.py`

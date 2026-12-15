@@ -144,7 +144,7 @@ def eval_version(
 
 
 def main():
-    raw_dir = Path("C:/LoanTrack_data/raw")
+    raw_dir = Path("C:/LoanSure_data/raw")
     manifest = [json.loads(ln) for ln in open("ml/data/interim/ocr_bench_300.jsonl", encoding="utf-8") if ln.strip()]
     gst_test = [m for m in manifest if m["source_dataset"] == "Divya52/indian-gst-invoices"]
     wild_30 = [m for m in manifest if m["source_dataset"] == "WildReceipt"][:30]

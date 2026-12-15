@@ -10,7 +10,7 @@ from ml.src.api import main
 
 app = main.app
 
-API_KEY = "loantrack-dev-key"
+API_KEY = "LoanSure-dev-key"
 
 @pytest.fixture(autouse=True)
 def mock_heavy_ml_startup(monkeypatch):
@@ -144,7 +144,7 @@ def _seed_two_beneficiaries(client: TestClient) -> dict:
 
 def test_notification_lifecycle_and_restart_persistence(monkeypatch, tmp_path: Path):
     db_file = str(tmp_path / "notif_persist.db")
-    monkeypatch.setenv("LOANTRACK_DB_PATH", db_file)
+    monkeypatch.setenv("LoanSure_DB_PATH", db_file)
 
     with TestClient(app) as c1:
         ids = _seed_two_beneficiaries(c1)
@@ -192,7 +192,7 @@ def test_notification_lifecycle_and_restart_persistence(monkeypatch, tmp_path: P
 
 
 def test_document_timeline_upload_review_resubmission_and_ocr_failure(monkeypatch, tmp_path: Path):
-    monkeypatch.setenv("LOANTRACK_DB_PATH", str(tmp_path / "timeline.db"))
+    monkeypatch.setenv("LoanSure_DB_PATH", str(tmp_path / "timeline.db"))
     img_bytes = Path("ml/data/test_invoice.png").read_bytes()
 
     with TestClient(app) as client:
@@ -293,7 +293,7 @@ def test_document_timeline_upload_review_resubmission_and_ocr_failure(monkeypatc
 
 def test_idor_protection_and_beneficiary_list_sanitization(monkeypatch, tmp_path: Path):
     db_path = tmp_path / "security.db"
-    monkeypatch.setenv("LOANTRACK_DB_PATH", str(db_path))
+    monkeypatch.setenv("LoanSure_DB_PATH", str(db_path))
 
     with TestClient(app) as client:
         ids = _seed_two_beneficiaries(client)

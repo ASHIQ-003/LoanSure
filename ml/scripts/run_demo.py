@@ -1,4 +1,4 @@
-"""Deterministic End-to-End LoanTrack Demo (Upload -> ML Assessment -> Duplicate -> Human Review)."""
+"""Deterministic End-to-End LoanSure Demo (Upload -> ML Assessment -> Duplicate -> Human Review)."""
 
 import json
 import os
@@ -9,13 +9,13 @@ from fastapi.testclient import TestClient
 
 from ml.src.api.main import app
 
-AUTH_HDR = {"X-API-Key": "loantrack-dev-key"}
+AUTH_HDR = {"X-API-Key": "LoanSure-dev-key"}
 
 
 def main():
-    tmp_db = Path(tempfile.gettempdir()) / "loantrack_demo.db"
+    tmp_db = Path(tempfile.gettempdir()) / "LoanSure_demo.db"
     tmp_db.unlink(missing_ok=True)
-    os.environ["LOANTRACK_DB_PATH"] = str(tmp_db)
+    os.environ["LoanSure_DB_PATH"] = str(tmp_db)
 
     tailoring_plan = {
         "loan_id": "LOAN-TAILOR-2026-001",

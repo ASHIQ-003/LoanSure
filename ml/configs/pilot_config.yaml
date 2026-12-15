@@ -1,4 +1,4 @@
-# LoanTrack Controlled Pilot Mode Configuration
+# LoanSure Controlled Pilot Mode Configuration
 # Decision-support only: no automated loan rejection, fraud accusation, or financial enforcement.
 
 mode: "CONTROLLED_PILOT"
@@ -9,8 +9,8 @@ allow_auto_fraud_label: false
 
 data_separation:
   demo_mode_enabled: false
-  pilot_db_path: "ml/data/loantrack_pilot.db"
-  demo_db_path: "ml/data/loantrack.db"
+  pilot_db_path: "ml/data/LoanSure_pilot.db"
+  demo_db_path: "ml/data/LoanSure.db"
   require_is_synthetic_flag: true
 
 pinned_model_versions:

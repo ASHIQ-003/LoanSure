@@ -76,7 +76,7 @@ export default function AnnotationsPage() {
       return;
     }
     setUser(sData.user);
-    const res = await fetch("/api/loantrack/v1/annotations", { signal });
+    const res = await fetch("/api/LoanSure/v1/annotations", { signal });
     if (res.ok) {
       const json = await res.json();
       setAnnotations(json.annotations || []);
@@ -96,7 +96,7 @@ export default function AnnotationsPage() {
   async function createAnnotation(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    const res = await fetch("/api/loantrack/v1/annotations", {
+    const res = await fetch("/api/LoanSure/v1/annotations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -126,7 +126,7 @@ export default function AnnotationsPage() {
   }
 
   async function submitSecondReview(annId: string, cat: string, mat: string) {
-    await fetch(`/api/loantrack/v1/annotations/${annId}/second-review`, {
+    await fetch(`/api/LoanSure/v1/annotations/${annId}/second-review`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -139,7 +139,7 @@ export default function AnnotationsPage() {
   }
 
   async function submitAdjudication(annId: string, cat: string, mat: string) {
-    await fetch(`/api/loantrack/v1/annotations/${annId}/adjudicate`, {
+    await fetch(`/api/LoanSure/v1/annotations/${annId}/adjudicate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -166,13 +166,13 @@ export default function AnnotationsPage() {
             </div>
             <div className="flex gap-2">
               <a
-                href="/api/loantrack/v1/annotations/export?fmt=csv"
+                href="/api/LoanSure/v1/annotations/export?fmt=csv"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-900"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" /> {t("exportCsv")}
               </a>
               <a
-                href="/api/loantrack/v1/annotations/export?fmt=json"
+                href="/api/LoanSure/v1/annotations/export?fmt=json"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#7F1D1D] hover:bg-[#991b1b] text-xs font-semibold text-white border border-amber-300/40"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" /> {t("exportJson")}

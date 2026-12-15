@@ -1,4 +1,4 @@
-"""Sliding-window rate limiting middleware for LoanTrack API."""
+"""Sliding-window rate limiting middleware for LoanSure API."""
 
 import os
 import time
@@ -13,7 +13,7 @@ from starlette.responses import JSONResponse
 class RateLimitMiddleware(BaseHTTPMiddleware):
     def __init__(self, app, max_requests_per_min: int = 60):
         super().__init__(app)
-        self.max_requests = int(os.environ.get("LOANTRACK_RATE_LIMIT_PER_MIN", max_requests_per_min))
+        self.max_requests = int(os.environ.get("LoanSure_RATE_LIMIT_PER_MIN", max_requests_per_min))
         self._hits: Dict[str, Deque[float]] = defaultdict(deque)
 
     async def dispatch(self, request: Request, call_next):

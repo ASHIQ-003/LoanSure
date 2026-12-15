@@ -1,7 +1,7 @@
-# LoanTrack Phase 15 — End-to-End Browser Test Report
+# LoanSure Phase 15 — End-to-End Browser Test Report
 
 **Date:** 2026-12-11  
-**Test Suite:** `web/e2e/loantrack.spec.ts` (Playwright + Microsoft Edge)  
+**Test Suite:** `web/e2e/LoanSure.spec.ts` (Playwright + Microsoft Edge)  
 **Runner Script:** `scripts/run_e2e.ps1` (live FastAPI `:8000` + Next.js production `:3000` + clean SQLite DB)  
 **Result:** **`1 passed (10.3s)`**
 

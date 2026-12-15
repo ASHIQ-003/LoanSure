@@ -1,4 +1,4 @@
-# LoanTrack Phase 10 — Human Annotation Protocol & Gold Dataset Plan
+# LoanSure Phase 10 — Human Annotation Protocol & Gold Dataset Plan
 
 **Date:** 2026-12-11  
 **Templates:** `ml/data/annotations/gold_v2/purchase_classification_gold_template.csv`, `ml/data/annotations/gold_v2/purpose_matching_gold_template.csv`

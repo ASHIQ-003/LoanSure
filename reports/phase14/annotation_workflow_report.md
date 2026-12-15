@@ -1,4 +1,4 @@
-# LoanTrack Phase 14 — Human Annotation & Gold Dataset Workflow Report
+# LoanSure Phase 14 — Human Annotation & Gold Dataset Workflow Report
 
 **Date:** 2026-12-11  
 **UI:** `web/src/app/annotations/page.tsx`  

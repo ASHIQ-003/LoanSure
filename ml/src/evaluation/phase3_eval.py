@@ -268,7 +268,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--ocr-cache", required=True)
-    parser.add_argument("--raw-dir", default="C:/LoanTrack_data/raw")
+    parser.add_argument("--raw-dir", default="C:/LoanSure_data/raw")
     parser.add_argument("--out-csv", required=True)
     parser.add_argument("--out-samples", required=True)
     parser.add_argument("--out-failures", required=True)

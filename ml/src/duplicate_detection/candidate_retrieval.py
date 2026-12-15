@@ -1,4 +1,4 @@
-"""Candidate retrieval index for LoanTrack Phase 6 duplicate detection."""
+"""Candidate retrieval index for LoanSure Phase 6 duplicate detection."""
 
 from dataclasses import dataclass, field, asdict
 from typing import Any, Dict, List, Optional

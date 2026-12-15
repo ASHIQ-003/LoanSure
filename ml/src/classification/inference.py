@@ -1,4 +1,4 @@
-"""API-ready purchase-category classification inference for LoanTrack Phase 4."""
+"""API-ready purchase-category classification inference for LoanSure Phase 4."""
 
 import json
 from pathlib import Path

@@ -15,8 +15,8 @@ export interface SessionUser {
   exp: number;
 }
 
-export const SESSION_COOKIE = "loantrack_session";
-const REVOKED_FILE = path.join(os.tmpdir(), "loantrack_revoked_jtis.json");
+export const SESSION_COOKIE = "LoanSure_session";
+const REVOKED_FILE = path.join(os.tmpdir(), "LoanSure_revoked_jtis.json");
 
 function loadRevokedJtis(): Set<string> {
   try {
@@ -62,7 +62,7 @@ export function verifyPassword(password: string, storedHash: string): boolean {
 }
 
 export function isDemoModeEnabled(): boolean {
-  return process.env.LOANTRACK_DEMO_MODE !== "false";
+  return process.env.LoanSure_DEMO_MODE !== "false";
 }
 
 export function verifyCsrfOrigin(req: Request): boolean {
@@ -111,7 +111,7 @@ export function shouldUseSecureCookie(req: Request): boolean {
 }
 
 function getSecret(): string {
-  return process.env.SESSION_SECRET || "loantrack-dev-session-secret-change-in-prod";
+  return process.env.SESSION_SECRET || "LoanSure-dev-session-secret-change-in-prod";
 }
 
 export const DEMO_USERS: Record<string, { password: string; user: Omit<SessionUser, "exp" | "jti"> }> = {
@@ -157,7 +157,7 @@ export function authenticateUser(
   userId: string,
   password: string
 ): Omit<SessionUser, "exp" | "jti"> | null {
-  const configuredRaw = process.env.LOANTRACK_USERS_JSON;
+  const configuredRaw = process.env.LoanSure_USERS_JSON;
   if (configuredRaw) {
     try {
       const configured = JSON.parse(configuredRaw) as Record<
@@ -169,7 +169,7 @@ export function authenticateUser(
         return rec.user;
       }
     } catch {
-      // Ignore malformed LOANTRACK_USERS_JSON
+      // Ignore malformed LoanSure_USERS_JSON
     }
   }
 

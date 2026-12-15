@@ -1,4 +1,4 @@
-"""Download and verify Priority 1 datasets for LoanTrack Phase D."""
+"""Download and verify Priority 1 datasets for LoanSure Phase D."""
 
 import argparse
 import hashlib
@@ -28,7 +28,7 @@ def download_file(url: str, dest: Path) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and dest.stat().st_size > 0:
         return dest
-    req = urllib.request.Request(url, headers={"User-Agent": "LoanTrack-ML/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "LoanSure-ML/1.0"})
     with urllib.request.urlopen(req, timeout=120) as resp, open(dest, "wb") as out:
         shutil.copyfileobj(resp, out)
     return dest
@@ -116,8 +116,8 @@ def download_wildreceipt(raw_dir: Path) -> Dict[str, Any]:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--raw-dir", default="C:/LoanTrack_data/raw")
-    parser.add_argument("--cache-dir", default="C:/LoanTrack_cache/datasets")
+    parser.add_argument("--raw-dir", default="C:/LoanSure_data/raw")
+    parser.add_argument("--cache-dir", default="C:/LoanSure_cache/datasets")
     parser.add_argument("--min-free-gb", type=float, default=1.5)
     parser.add_argument("--manifest-out", default="ml/reports/download_manifest.json")
     args = parser.parse_args()

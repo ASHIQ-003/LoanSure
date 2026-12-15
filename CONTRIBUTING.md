@@ -1,6 +1,6 @@
-# Contributing to LoanTrack
+# Contributing to LoanSure
 
-Thank you for contributing to LoanTrack!
+Thank you for contributing to LoanSure!
 
 ## Branching & Pull Request Workflow
 1. Branch from `main` using a descriptive prefix (`feat/...`, `fix/...`, `docs/...`, `chore/...`).

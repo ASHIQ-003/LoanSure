@@ -1,10 +1,10 @@
-# LoanTrack Phase 9 — Frontend Integration Contract & Guide
+# LoanSure Phase 9 — Frontend Integration Contract & Guide
 
 **Date:** 2026-12-11  
 **API Version:** `1.1.0` (`ml/src/api/main.py`)
 
 ## Security Rule for Frontend Developers
-- **Never** embed `X-API-Key` (`LOANTRACK_API_KEY`) in browser client-side code.
+- **Never** embed `X-API-Key` (`LoanSure_API_KEY`) in browser client-side code.
 - Route all `/v1/*` requests through your main application backend (BFF) using the user's authenticated session/JWT, and inject `X-API-Key` server-side.
 
 ## Endpoints & Contract

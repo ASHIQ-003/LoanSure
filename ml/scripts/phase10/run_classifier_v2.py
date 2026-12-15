@@ -78,7 +78,7 @@ def main():
             "normalised_description": norm,
             "family_group": f"v2_extra_{i}",
             "expense_category": cat,
-            "source_dataset": "LoanTrack_V2_Synthetic_Expansion",
+            "source_dataset": "LoanSure_V2_Synthetic_Expansion",
             "source_document_id": f"v2_doc_{i}",
             "original_hsn_code": "",
             "annotation_method": "curated_v2_expansion",

@@ -5,11 +5,11 @@ from fastapi.testclient import TestClient
 
 from ml.src.api.main import app
 
-AUTH_HDR = {"X-API-Key": "loantrack-dev-key"}
+AUTH_HDR = {"X-API-Key": "LoanSure-dev-key"}
 
 
 def test_demo_seed_overview_and_human_review_preserves_machine_assessment(monkeypatch, tmp_path: Path):
-    monkeypatch.setenv("LOANTRACK_DB_PATH", str(tmp_path / "platform.db"))
+    monkeypatch.setenv("LoanSure_DB_PATH", str(tmp_path / "platform.db"))
     with TestClient(app) as client:
         r_seed = client.post("/v1/demo/seed", headers=AUTH_HDR)
         assert r_seed.status_code == 200
@@ -45,7 +45,7 @@ def test_demo_seed_overview_and_human_review_preserves_machine_assessment(monkey
 
 
 def test_annotation_workflow_override_second_review_and_adjudication(monkeypatch, tmp_path: Path):
-    monkeypatch.setenv("LOANTRACK_DB_PATH", str(tmp_path / "ann.db"))
+    monkeypatch.setenv("LoanSure_DB_PATH", str(tmp_path / "ann.db"))
     with TestClient(app) as client:
         # Override without reason must fail 422
         r_bad = client.post(

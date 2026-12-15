@@ -14,7 +14,7 @@ def extract_invoice_from_ocr(
     document_id: str,
     remaining_budget: Optional[float] = None,
 ) -> Dict[str, Any]:
-    """Convert normalized multi-page OCR results into validated LoanTrack invoice JSON."""
+    """Convert normalized multi-page OCR results into validated LoanSure invoice JSON."""
     if not pages or all(len(p.tokens) == 0 for p in pages):
         return {
             "document_id": document_id,

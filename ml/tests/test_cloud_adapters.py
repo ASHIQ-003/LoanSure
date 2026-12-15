@@ -20,13 +20,13 @@ def test_postgres_store_matches_sqlite_store_interface():
 
 def test_evidence_storage_local_fallback_and_mock_gcs(tmp_path: Path):
     src = tmp_path / "sample.txt"
-    src.write_bytes(b"hello-loantrack")
+    src.write_bytes(b"hello-LoanSure")
 
     # Local fallback
     local_st = EvidenceStorage(local_uploads_dir=str(tmp_path / "uploads"), gcs_bucket="")
     saved = local_st.save_file(str(src), "DOC-1_sample.txt", "text/plain")
     assert Path(saved).exists()
-    assert local_st.read_file_bytes(saved) == b"hello-loantrack"
+    assert local_st.read_file_bytes(saved) == b"hello-LoanSure"
 
     # Mocked GCS
     gcs_st = EvidenceStorage(local_uploads_dir=str(tmp_path / "uploads"), gcs_bucket="demo-bucket")

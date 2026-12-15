@@ -2,7 +2,7 @@
 
 **Evidence-based loan utilisation tracking and verification platform powered by explainable machine learning and human review.**
 
-> **Prototype & Scope Notice:** LoanTrack is a functional prototype evaluated using **public invoice/receipt datasets** (`Divya52/indian-gst-invoices`, `SROIE`, `WildReceipt`) and **synthetic loan-utilisation scenarios**. **Zero real government-loan `HUMAN_REVIEWED` invoices** have been collected yet. No government endorsement, institutional partnership, or production deployment is implied. Review-priority levels (`PRIORITY_1`–`PRIORITY_3`) are triage signals for human officials—**never** fraud probabilities or automatic loan decisions.
+> **Prototype & Scope Notice:** LoanSure is a functional prototype evaluated using **public invoice/receipt datasets** (`Divya52/indian-gst-invoices`, `SROIE`, `WildReceipt`) and **synthetic loan-utilisation scenarios**. **Zero real government-loan `HUMAN_REVIEWED` invoices** have been collected yet. No government endorsement, institutional partnership, or production deployment is implied. Review-priority levels (`PRIORITY_1`–`PRIORITY_3`) are triage signals for human officials—**never** fraud probabilities or automatic loan decisions.
 
 ---
 
@@ -28,7 +28,7 @@ Existing loan-tracking systems record how much money is **sanctioned and disburs
 
 **Our USP:** Evidence-based **post-disbursement loan utilisation verification** combining a multi-stage explainable ML pipeline with mandatory **human-in-the-loop review**—using the beneficiary's *actual approved project plan* as the source of truth rather than generic credit scoring or automatic fraud accusation.
 
-**What LoanTrack is NOT:** LoanTrack is not a loan origination app, EMI calculator, credit-scoring model, or automated rejection engine. **Human officials retain final authority for every decision.**
+**What LoanSure is NOT:** LoanSure is not a loan origination app, EMI calculator, credit-scoring model, or automated rejection engine. **Human officials retain final authority for every decision.**
 
 ---
 
@@ -112,7 +112,7 @@ All metrics below are **measured local/held-out results** on public datasets or 
 ## Repository Structure
 
 ```text
-LoanTrack/
+LoanSure/
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
@@ -140,14 +140,14 @@ Explore folder indexes: [docs/README.md](docs/README.md) · [reports/README.md](
 
 ### Environment Variables
 1. Copy `web/.env.example` to `web/.env.local` and set:
-   - `LOANTRACK_API_URL=http://127.0.0.1:8000`
-   - `LOANTRACK_API_KEY=loantrack-dev-key` *(change before any non-local use)*
+   - `LoanSure_API_URL=http://127.0.0.1:8000`
+   - `LoanSure_API_KEY=LoanSure-dev-key` *(change before any non-local use)*
    - `SESSION_SECRET=<your-local-secret>`
 2. Backend environment variables:
-   - `LOANTRACK_API_KEY` (default `loantrack-dev-key`), `LOANTRACK_DB_PATH` (default `ml/data/loantrack.db`), `LOANTRACK_PADDLE_PYTHON` (path to the PaddleOCR Python executable), `HF_HOME`, `HF_HUB_CACHE`, `DATABASE_URL` (optional PostgreSQL), `LOANTRACK_GCS_BUCKET` (optional GCS).
+   - `LoanSure_API_KEY` (default `LoanSure-dev-key`), `LoanSure_DB_PATH` (default `ml/data/LoanSure.db`), `LoanSure_PADDLE_PYTHON` (path to the PaddleOCR Python executable), `HF_HOME`, `HF_HUB_CACHE`, `DATABASE_URL` (optional PostgreSQL), `LoanSure_GCS_BUCKET` (optional GCS).
 
 ### Option A — Windows Helper Script (Hardcoded Local Paths)
-> Note: `scripts/start_dev.ps1` assumes the isolated Python 3.12 environments exist at `C:\LoanTrack_envs\loantrack-torch\Scripts\python.exe` and `C:\LoanTrack_envs\loantrack-paddle\Scripts\python.exe`, with caches at `C:\LoanTrack_cache\huggingface`. Use Option B if your environments live elsewhere.
+> Note: `scripts/start_dev.ps1` assumes the isolated Python 3.12 environments exist at `C:\LoanSure_envs\LoanSure-torch\Scripts\python.exe` and `C:\LoanSure_envs\LoanSure-paddle\Scripts\python.exe`, with caches at `C:\LoanSure_cache\huggingface`. Use Option B if your environments live elsewhere.
 
 ```powershell
 # Terminal 1: Start FastAPI (:8000) and Next.js (:3000)
@@ -161,13 +161,13 @@ powershell -ExecutionPolicy Bypass -File scripts\reset_demo.ps1
 ```powershell
 # Terminal 1 — Backend API (activate your torch/API venv first)
 $env:PYTHONPATH = (Get-Location).Path
-$env:LOANTRACK_API_KEY = "loantrack-dev-key"
-$env:LOANTRACK_PADDLE_PYTHON = "<path-to-paddle-venv>\Scripts\python.exe"
+$env:LoanSure_API_KEY = "LoanSure-dev-key"
+$env:LoanSure_PADDLE_PYTHON = "<path-to-paddle-venv>\Scripts\python.exe"
 python -m uvicorn ml.src.api.main:app --host 127.0.0.1 --port 8000
 
 # Terminal 2 — Frontend (Next.js)
 cd web
-copy .env.example .env.local   # set LOANTRACK_API_KEY=loantrack-dev-key and SESSION_SECRET
+copy .env.example .env.local   # set LoanSure_API_KEY=LoanSure-dev-key and SESSION_SECRET
 npm install
 npm run dev
 
@@ -209,14 +209,14 @@ These results were verified **locally** on Windows 11 (Ryzen 7 7435HS, 16 GB RAM
 ## Google Cloud Architecture & Status
 
 - **Status:** **Prepared in code & configuration — NOT yet deployed.** Zero GCP resources have been provisioned.
-- **Target Architecture (Option A):** Two **Cloud Run** services (`loantrack-web`, `loantrack-api`), **Cloud SQL PostgreSQL** (`PostgresStore`), **Cloud Storage** (`EvidenceStorage`), **Secret Manager**, and **Cloud Logging** (structured JSON logs).
+- **Target Architecture (Option A):** Two **Cloud Run** services (`LoanSure-web`, `LoanSure-api`), **Cloud SQL PostgreSQL** (`PostgresStore`), **Cloud Storage** (`EvidenceStorage`), **Secret Manager**, and **Cloud Logging** (structured JSON logs).
 - See [deploy/gcp/README.md](deploy/gcp/README.md) and [docs/architecture.md](docs/architecture.md).
 
 ---
 
 ## Security, Privacy & Known Limitations
 
-- **Security Controls:** Server-side API proxy (keeps `LOANTRACK_API_KEY` out of browser JS), HMAC-SHA256 `HttpOnly` `SameSite=Lax` cookies with `jti` logout revocation, fail-closed `Secure` cookies on all non-localhost hosts and HTTPS localhost, CSRF `Origin` validation, server-side RBAC, and isolated `POST /v1/demo/reset`. See [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md).
+- **Security Controls:** Server-side API proxy (keeps `LoanSure_API_KEY` out of browser JS), HMAC-SHA256 `HttpOnly` `SameSite=Lax` cookies with `jti` logout revocation, fail-closed `Secure` cookies on all non-localhost hosts and HTTPS localhost, CSRF `Origin` validation, server-side RBAC, and isolated `POST /v1/demo/reset`. See [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md).
 - **Known Limitations:**
   - Zero real government-loan `HUMAN_REVIEWED` invoices collected yet (pilot protocol prepared in [reports/phase16/](reports/phase16/)).
   - Demo login (`DEMO_USERS`) and SQLite are for prototype/controlled pilot only; production requires institutional OAuth2/SSO, PostgreSQL, and object storage.

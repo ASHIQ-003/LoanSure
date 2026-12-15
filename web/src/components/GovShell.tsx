@@ -9,7 +9,7 @@ import { useLanguage } from "@/lib/i18n";
 export function PortalMark({ className = "w-14 h-14" }: { className?: string }) {
   return (
     <img
-      src="/loantrack-logo.jpg"
+      src="/LoanSure-logo.jpg"
       alt="LoanSure Portal Seal"
       className={`${className} object-contain shrink-0`}
     />

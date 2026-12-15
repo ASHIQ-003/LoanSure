@@ -1,4 +1,4 @@
-# LoanTrack Phase 15 — Storage, Backup & Recovery Report
+# LoanSure Phase 15 — Storage, Backup & Recovery Report
 
 **Date:** 2026-12-11  
 **Scripts:** `scripts/backup_db.ps1`, `scripts/restore_db.ps1`, `scripts/reset_demo.ps1`

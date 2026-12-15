@@ -6,7 +6,7 @@ import time
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 
-logger = logging.getLogger("loantrack.api")
+logger = logging.getLogger("LoanSure.api")
 
 
 class PseudonymousLoggingMiddleware(BaseHTTPMiddleware):
@@ -16,7 +16,7 @@ class PseudonymousLoggingMiddleware(BaseHTTPMiddleware):
         dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         payload = {
             "severity": "INFO" if response.status_code < 400 else "WARNING",
-            "service": "loantrack-api",
+            "service": "LoanSure-api",
             "method": request.method,
             "path": request.url.path,
             "status": response.status_code,

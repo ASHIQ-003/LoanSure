@@ -1,4 +1,4 @@
-"""Confidence calibration and abstention logic for LoanTrack Phase 4."""
+"""Confidence calibration and abstention logic for LoanSure Phase 4."""
 
 from typing import Any, Dict, List, Tuple
 

@@ -1,4 +1,4 @@
-# LoanTrack Phase 14 — Official Verification Dashboard Report
+# LoanSure Phase 14 — Official Verification Dashboard Report
 
 **Date:** 2026-12-11  
 **Pages:** `web/src/app/official/page.tsx`, `web/src/app/official/assessments/[id]/page.tsx`

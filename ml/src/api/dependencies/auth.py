@@ -1,4 +1,4 @@
-"""Authentication and actor-context dependencies for LoanTrack API endpoints."""
+"""Authentication and actor-context dependencies for LoanSure API endpoints."""
 
 import hmac
 import os
@@ -7,7 +7,7 @@ from typing import Literal, Optional
 
 from fastapi import Depends, Header, HTTPException, status
 
-DEV_DEFAULT_KEY = "loantrack-dev-key"
+DEV_DEFAULT_KEY = "LoanSure-dev-key"
 ActorRole = Literal["BENEFICIARY", "OFFICIAL", "ADJUDICATOR"]
 
 
@@ -24,8 +24,8 @@ class ActorContext:
 
 
 def require_reviewer_auth(x_api_key: str = Header(default="", alias="X-API-Key")) -> str:
-    demo_mode = os.environ.get("LOANTRACK_DEMO_MODE", "true").strip().lower() != "false"
-    expected = os.environ.get("LOANTRACK_API_KEY", DEV_DEFAULT_KEY if demo_mode else "")
+    demo_mode = os.environ.get("LoanSure_DEMO_MODE", "true").strip().lower() != "false"
+    expected = os.environ.get("LoanSure_API_KEY", DEV_DEFAULT_KEY if demo_mode else "")
     if not expected or not x_api_key or not hmac.compare_digest(x_api_key, expected):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

@@ -1,4 +1,4 @@
-"""Spatial + keyword + candidate-ranking header extractor for LoanTrack Phase 3."""
+"""Spatial + keyword + candidate-ranking header extractor for LoanSure Phase 3."""
 
 import re
 from dataclasses import dataclass, asdict

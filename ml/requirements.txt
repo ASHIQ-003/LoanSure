@@ -1,4 +1,4 @@
-# LoanTrack ML Requirements
+# LoanSure ML Requirements
 # Note: Python 3.14.5 is currently active; PaddleOCR/EasyOCR/OpenCV may require Python 3.11/3.12 venv or specific wheel checks.
 numpy>=1.26.0
 pandas>=2.2.0

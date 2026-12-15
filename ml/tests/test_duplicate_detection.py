@@ -1,4 +1,4 @@
-"""Unit tests for LoanTrack Phase 6 Duplicate Evidence Detection."""
+"""Unit tests for LoanSure Phase 6 Duplicate Evidence Detection."""
 
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance

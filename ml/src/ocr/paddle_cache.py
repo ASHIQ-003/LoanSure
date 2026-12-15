@@ -1,4 +1,4 @@
-"""PaddleOCR PP-OCRv5 Mobile CPU caching runner for LoanTrack Phase 3."""
+"""PaddleOCR PP-OCRv5 Mobile CPU caching runner for LoanSure Phase 3."""
 
 import argparse
 import json

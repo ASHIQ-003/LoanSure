@@ -1,4 +1,4 @@
-"""Concurrency and resource benchmark for LoanTrack FastAPI (1, 2, 5, 10 concurrent requests)."""
+"""Concurrency and resource benchmark for LoanSure FastAPI (1, 2, 5, 10 concurrent requests)."""
 
 import concurrent.futures
 import json
@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 
 from ml.src.api.main import app
 
-AUTH_HDR = {"X-API-Key": "loantrack-dev-key"}
+AUTH_HDR = {"X-API-Key": "LoanSure-dev-key"}
 PLAN = {
     "loan_id": "BENCH-001",
     "approved_activity": "Tailoring business",
@@ -23,10 +23,10 @@ PLAN = {
 
 
 def main():
-    tmp_db = Path(tempfile.gettempdir()) / "loantrack_load_bench.db"
+    tmp_db = Path(tempfile.gettempdir()) / "LoanSure_load_bench.db"
     tmp_db.unlink(missing_ok=True)
-    os.environ["LOANTRACK_DB_PATH"] = str(tmp_db)
-    os.environ["LOANTRACK_RATE_LIMIT_PER_MIN"] = "500"
+    os.environ["LoanSure_DB_PATH"] = str(tmp_db)
+    os.environ["LoanSure_RATE_LIMIT_PER_MIN"] = "500"
 
     proc = psutil.Process()
     t_cold0 = time.perf_counter()

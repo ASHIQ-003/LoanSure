@@ -1,4 +1,4 @@
-"""Canonical internal schema for LoanTrack document & purchase records."""
+"""Canonical internal schema for LoanSure document & purchase records."""
 
 from dataclasses import dataclass, field, asdict
 from typing import List, Optional, Dict, Any

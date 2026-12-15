@@ -458,7 +458,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("loantrack_lang");
+      const saved = window.localStorage.getItem("LoanSure_lang");
       if (saved === "ta" || saved === "en") {
         setLangState(saved);
       }
@@ -470,7 +470,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   function setLang(next: Lang) {
     setLangState(next);
     try {
-      window.localStorage.setItem("loantrack_lang", next);
+      window.localStorage.setItem("LoanSure_lang", next);
     } catch {
       // Ignore storage errors
     }

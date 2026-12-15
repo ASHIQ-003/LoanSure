@@ -50,7 +50,7 @@ def main():
         use_textline_orientation=False,
     )
 
-    raw_base = Path("C:/LoanTrack_data/raw/wildreceipt/wildreceipt")
+    raw_base = Path("C:/LoanSure_data/raw/wildreceipt/wildreceipt")
     train_lines = [json.loads(ln) for ln in open(raw_base / "train.txt", encoding="utf-8") if ln.strip()][:20]
 
     variants = ["A_original", "B_deskew_only", "C_perspective_only"]

@@ -1,4 +1,4 @@
-"""Health and model-status routes for LoanTrack API."""
+"""Health and model-status routes for LoanSure API."""
 
 from fastapi import APIRouter, Request
 from ml.src.api.schemas.responses import HealthResponse
@@ -11,7 +11,7 @@ def health(request: Request):
     svcs = request.app.state.services
     return {
         "status": "ok",
-        "service": "LoanTrack ML Verification API",
+        "service": "LoanSure ML Verification API",
         "device_config": {
             "ocr_device": "cpu (PaddleOCR isolated)",
             "embeddings_device": "cpu (all-MiniLM-L6-v2)",

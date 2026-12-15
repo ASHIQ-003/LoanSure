@@ -1,4 +1,4 @@
-"""Build labelled, leakage-safe purchase classification dataset for LoanTrack Phase 4."""
+"""Build labelled, leakage-safe purchase classification dataset for LoanSure Phase 4."""
 
 import argparse
 import csv
@@ -43,9 +43,9 @@ GST_TRAIN_MAPPING: Dict[str, Tuple[str, float]] = {
     "Ball Pen (Box of 50)": ("other_approved_expenses", 0.90),
 }
 
-# Curated, domain-diverse LoanTrack synthetic purchase descriptions across 8+ MSME activities
+# Curated, domain-diverse LoanSure synthetic purchase descriptions across 8+ MSME activities
 # Tuple: (description, family_group, expense_category, confidence)
-LOANTRACK_CURATED_ITEMS: List[Tuple[str, str, str, float]] = [
+LoanSure_CURATED_ITEMS: List[Tuple[str, str, str, float]] = [
     # 1. machinery_equipment
     ("Industrial sewing machine 550W", "sewing_machine", "machinery_equipment", 0.98),
     ("Single needle lockstitch sewing machine", "sewing_machine", "machinery_equipment", 0.98),
@@ -322,8 +322,8 @@ def build_dataset(raw_dir: Path, out_dir: Path, seed: int = 42) -> Dict[str, Any
                             "is_synthetic": False,
                         })
 
-    # 3. LoanTrack Curated Synthetic MSME Items
-    for orig, fam, cat, conf in LOANTRACK_CURATED_ITEMS:
+    # 3. LoanSure Curated Synthetic MSME Items
+    for orig, fam, cat, conf in LoanSure_CURATED_ITEMS:
         norm = normalize_description(orig)
         if not norm or norm in seen_norm:
             continue
@@ -334,10 +334,10 @@ def build_dataset(raw_dir: Path, out_dir: Path, seed: int = 42) -> Dict[str, Any
             "normalised_description": norm,
             "family_group": fam,
             "expense_category": cat,
-            "source_dataset": "LoanTrack_Custom_Synthetic",
+            "source_dataset": "LoanSure_Custom_Synthetic",
             "source_document_id": f"syn_plan_{fam}",
             "original_hsn_code": "",
-            "annotation_method": "curated_loantrack_synthetic",
+            "annotation_method": "curated_LoanSure_synthetic",
             "reviewer_status": "SYNTHETIC_LABEL",
             "label_confidence": conf,
             "is_synthetic": True,
@@ -380,7 +380,7 @@ def build_dataset(raw_dir: Path, out_dir: Path, seed: int = 42) -> Dict[str, Any
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--raw-dir", default="C:/LoanTrack_data/raw")
+    parser.add_argument("--raw-dir", default="C:/LoanSure_data/raw")
     parser.add_argument("--out-dir", default="ml/data/annotations/purchase_classification")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()

@@ -1,4 +1,4 @@
-# LoanTrack Phase 10 — Classifier V2 vs. V1 Evaluation Report
+# LoanSure Phase 10 — Classifier V2 vs. V1 Evaluation Report
 
 **Date:** 2026-12-11  
 **Comparison CSV:** `ml/reports/phase10/classifier_v2_comparison.csv`  

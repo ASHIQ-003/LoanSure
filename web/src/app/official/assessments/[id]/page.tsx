@@ -48,7 +48,7 @@ export default function AssessmentDetailPage() {
   async function loadTimeline(docId: string) {
     try {
       const response = await fetch(
-        `/api/loantrack/v1/documents/${encodeURIComponent(docId)}/timeline`
+        `/api/LoanSure/v1/documents/${encodeURIComponent(docId)}/timeline`
       );
       if (response.ok) {
         const result = await response.json();
@@ -75,8 +75,8 @@ export default function AssessmentDetailPage() {
     setUser(sData.user);
 
     const [res, inspRes] = await Promise.all([
-      fetch(`/api/loantrack/v1/assessments/${id}`, { signal }),
-      fetch(`/api/loantrack/v1/assessments/${id}/inspections`, { signal }),
+      fetch(`/api/LoanSure/v1/assessments/${id}`, { signal }),
+      fetch(`/api/LoanSure/v1/assessments/${id}/inspections`, { signal }),
     ]);
     if (res.ok) {
       const loaded = await res.json();
@@ -124,7 +124,7 @@ export default function AssessmentDetailPage() {
           `Field inspection site photo${districtBlock.trim() ? ` | District/Block: ${districtBlock.trim()}` : ""}${gpsLocation.trim() ? ` | GPS: ${gpsLocation.trim()}` : ""}`
         );
         fd.append("file", inspectionPhoto);
-        const upRes = await fetch("/api/loantrack/v1/submissions/respond", { method: "POST", body: fd });
+        const upRes = await fetch("/api/LoanSure/v1/submissions/respond", { method: "POST", body: fd });
         if (upRes.ok) {
           const upJson = await upRes.json();
           const photoDocId = upJson?.submission?.document_id;
@@ -135,7 +135,7 @@ export default function AssessmentDetailPage() {
         }
       }
       // Persist structured report into dedicated field_inspections table
-      const inspPost = await fetch(`/api/loantrack/v1/assessments/${id}/inspections`, {
+      const inspPost = await fetch(`/api/LoanSure/v1/assessments/${id}/inspections`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -160,7 +160,7 @@ export default function AssessmentDetailPage() {
       ? `${reason.trim()} | ${inspectionParts.join(" | ")}`
       : reason;
 
-    const res = await fetch(`/api/loantrack/v1/assessments/${id}/review`, {
+    const res = await fetch(`/api/LoanSure/v1/assessments/${id}/review`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -190,7 +190,7 @@ export default function AssessmentDetailPage() {
     const item = data.extraction_results?.line_items?.[idx] || {};
     const cls = data.classification_results?.[idx] || {};
     const mat = data.purpose_matching_results?.[idx] || {};
-    const res = await fetch("/api/loantrack/v1/annotations", {
+    const res = await fetch("/api/LoanSure/v1/annotations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -259,7 +259,7 @@ export default function AssessmentDetailPage() {
             <div className="border border-slate-200 rounded bg-slate-100 overflow-hidden flex items-center justify-center min-h-[380px]">
               {!imgError ? (
                 <img
-                  src={`/api/loantrack/v1/documents/${data.document_id}/file`}
+                  src={`/api/LoanSure/v1/documents/${data.document_id}/file`}
                   alt={`Invoice document ${data.document_id}`}
                   loading="lazy"
                   onError={() => setImgError(true)}

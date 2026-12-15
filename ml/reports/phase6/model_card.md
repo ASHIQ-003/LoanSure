@@ -1,4 +1,4 @@
-# Model Card — LoanTrack Duplicate Evidence Detector (`Hybrid Detector`)
+# Model Card — LoanSure Duplicate Evidence Detector (`Hybrid Detector`)
 
 - **Components:** `SHA-256` exact checksum + `pHash/dHash/aHash` perceptual hashing + normalized OCR text similarity (`RapidFuzz` + Jaccard) + structured invoice fingerprint (`GSTIN`, `invoice_number`, `vendor`, `date`, `total`, `line_items`).
 - **Outputs:** `EXACT_DUPLICATE`, `VISUAL_NEAR_DUPLICATE`, `CONTENT_NEAR_DUPLICATE`, `POSSIBLE_DUPLICATE`, `NO_MATCH_FOUND`, `INSUFFICIENT_INFORMATION`.

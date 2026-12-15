@@ -1,4 +1,4 @@
-# LoanTrack Phase 16 — Real-World Loan Utilisation Workflow Research
+# LoanSure Phase 16 — Real-World Loan Utilisation Workflow Research
 
 **Date:** 2026-12-11  
 **Status:** Pre-pilot research framework. **No institutional partnership, scheme endorsement, or field interviews have occurred yet.**
@@ -16,7 +16,7 @@ Because government-linked and institutional MSME/livelihood loan schemes vary wi
 | **Existing Systems** | Are records currently managed in Core Banking Systems (CBS), state portals, spreadsheets, or paper files? |
 
 ## 2. Verified System Capabilities vs. Unverified Operational Assumptions
-- **Verified in LoanTrack RC1:** End-to-end OCR/table extraction (`PaddleOCR PP-OCRv5 CPU` + `RF Document Router` + `V3 Table Intelligence`), purchase classification, approved-plan matching, duplicate detection, explainable review prioritisation, and human-only final decisions (`34/34` backend tests, `7/7` frontend tests, `1/1` Playwright E2E).
+- **Verified in LoanSure RC1:** End-to-end OCR/table extraction (`PaddleOCR PP-OCRv5 CPU` + `RF Document Router` + `V3 Table Intelligence`), purchase classification, approved-plan matching, duplicate detection, explainable review prioritisation, and human-only final decisions (`34/34` backend tests, `7/7` frontend tests, `1/1` Playwright E2E).
 - **Unverified Assumptions (Require Pilot Confirmation):**
   1. Whether beneficiaries have reliable smartphone/PDF access to upload invoices directly versus submitting via field officers/BCs.
   2. How often real-world purchases rely on handwritten/non-GST cash memos where OCR accuracy is currently unvalidated.

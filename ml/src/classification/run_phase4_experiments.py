@@ -126,8 +126,8 @@ def main():
                     "abstained_pred": p_obj["predicted_category"],
                 })
 
-    # Cross-source generalization: Train ONLY on LoanTrack_Custom_Synthetic, test on Indian GST + WildReceipt
-    syn_df = df[df["source_dataset"] == "LoanTrack_Custom_Synthetic"].copy()
+    # Cross-source generalization: Train ONLY on LoanSure_Custom_Synthetic, test on Indian GST + WildReceipt
+    syn_df = df[df["source_dataset"] == "LoanSure_Custom_Synthetic"].copy()
     ext_gst = df[df["source_dataset"] == "Divya52/indian-gst-invoices (train)"].copy()
     ext_wild = df[df["source_dataset"] == "WildReceipt (train)"].copy()
 

@@ -1,4 +1,4 @@
-# LoanTrack Phase 12 — Advanced Table Intelligence Configuration
+# LoanSure Phase 12 — Advanced Table Intelligence Configuration
 
 version: "v3.0"
 default_ocr_engine: "paddleocr_ppocrv5_mobile_cpu"

@@ -21,7 +21,7 @@ from ml.src.document_routing.rule_router import classify_document_rule_based
 
 
 def main():
-    raw_dir = Path("C:/LoanTrack_data/raw")
+    raw_dir = Path("C:/LoanSure_data/raw")
     img_cache_dir = Path("ml/data/interim/phase13_router_imgs")
     img_cache_dir.mkdir(parents=True, exist_ok=True)
 

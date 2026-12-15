@@ -1,4 +1,4 @@
-# LoanTrack Phase 4 — Leakage Audit Report
+# LoanSure Phase 4 — Leakage Audit Report
 
 **Date:** 2026-12-11  
 **Splitting Strategy:** `StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=42)` grouped by `family_group` (e.g., all sewing machine variants share `sewing_machine`, all weighing scales share `weighing_scale`).

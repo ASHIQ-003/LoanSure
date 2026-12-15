@@ -15,7 +15,7 @@ import BeneficiaryPage from "@/app/beneficiary/page";
 import OfficialDashboardPage from "@/app/official/page";
 import AnnotationsPage from "@/app/annotations/page";
 
-describe("LoanTrack Frontend Workflows", () => {
+describe("LoanSure Frontend Workflows", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
   });

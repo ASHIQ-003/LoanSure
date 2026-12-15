@@ -1,4 +1,4 @@
-"""LoanTrack Phase 13: Folded & Thermal Receipt Intelligence."""
+"""LoanSure Phase 13: Folded & Thermal Receipt Intelligence."""
 
 from ml.src.receipt_intelligence.receipt_extractor import extract_receipt_items
 from ml.src.receipt_intelligence.receipt_pipeline import run_receipt_intelligence

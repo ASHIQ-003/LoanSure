@@ -1,4 +1,4 @@
-# LoanTrack ML — Phase 2 OCR Failure Analysis
+# LoanSure ML — Phase 2 OCR Failure Analysis
 
 **Date:** 2026-12-11  
 **Source Artifacts:** `ml/reports/bench_paddle_v5_mobile_cpu_preds.csv`, `ml/reports/bench_easyocr_gpu_preds.csv`, `ml/reports/ocr_sample_predictions.csv`

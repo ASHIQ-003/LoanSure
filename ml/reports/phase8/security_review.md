@@ -1,4 +1,4 @@
-# LoanTrack Phase 8 — Security & Privacy Review
+# LoanSure Phase 8 — Security & Privacy Review
 
 **Date:** 2026-12-11
 
@@ -8,5 +8,5 @@
 2. **Pseudonymous Logging (`logging_middleware.py`):**
    - Logs only `method`, `path`, `status_code`, and `latency_ms`. Never logs beneficiary PII, Aadhaar, bank details, or full invoice contents.
 3. **Human Review Auth (`dependencies/auth.py`):**
-   - `POST /v1/assessments/{id}/review` requires `X-API-Key` (`LOANTRACK_API_KEY` env var, dev stub `loantrack-dev-key`), returning `401 Unauthorized` on missing/invalid keys.
+   - `POST /v1/assessments/{id}/review` requires `X-API-Key` (`LoanSure_API_KEY` env var, dev stub `LoanSure-dev-key`), returning `401 Unauthorized` on missing/invalid keys.
    - Human decisions are appended to `human_reviewer_history` without mutating the original machine assessment fields.

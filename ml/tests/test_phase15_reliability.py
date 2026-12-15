@@ -7,13 +7,13 @@ from fastapi.testclient import TestClient
 
 from ml.src.api.main import app
 
-AUTH_HDR = {"X-API-Key": "loantrack-dev-key"}
+AUTH_HDR = {"X-API-Key": "LoanSure-dev-key"}
 
 
 def test_demo_reset_preserves_non_demo_records_and_backup_restore(monkeypatch, tmp_path: Path):
     db_file = tmp_path / "rc.db"
     backup_file = tmp_path / "rc_backup.db"
-    monkeypatch.setenv("LOANTRACK_DB_PATH", str(db_file))
+    monkeypatch.setenv("LoanSure_DB_PATH", str(db_file))
 
     with TestClient(app) as client:
         # 1. Create a non-demo assessment
@@ -58,7 +58,7 @@ def test_demo_reset_preserves_non_demo_records_and_backup_restore(monkeypatch, t
 
 
 def test_corrupt_pdf_and_ocr_failure_never_silently_succeed(monkeypatch, tmp_path: Path):
-    monkeypatch.setenv("LOANTRACK_DB_PATH", str(tmp_path / "fail.db"))
+    monkeypatch.setenv("LoanSure_DB_PATH", str(tmp_path / "fail.db"))
     with TestClient(app) as client:
         # Corrupt PDF -> 400
         r_pdf = client.post(

@@ -1,4 +1,4 @@
-"""End-to-end FastAPI, persistence, auth, and ML integration tests for LoanTrack Phase 9."""
+"""End-to-end FastAPI, persistence, auth, and ML integration tests for LoanSure Phase 9."""
 
 import json
 import time
@@ -103,7 +103,7 @@ def mock_heavy_ml_startup(monkeypatch):
     monkeypatch.setattr(main, "MatchingService", FakeMatchingService)
 
 
-AUTH_HDR = {"X-API-Key": "loantrack-dev-key"}
+AUTH_HDR = {"X-API-Key": "LoanSure-dev-key"}
 
 TAILORING_PLAN = {
     "loan_id": "DEMO-001",
@@ -128,7 +128,7 @@ TAILORING_PLAN = {
 
 
 def test_health_and_models_status(monkeypatch, tmp_path: Path):
-    monkeypatch.setenv("LOANTRACK_DB_PATH", str(tmp_path / "h.db"))
+    monkeypatch.setenv("LoanSure_DB_PATH", str(tmp_path / "h.db"))
     with TestClient(app) as client:
         r1 = client.get("/health")
         assert r1.status_code == 200
@@ -139,7 +139,7 @@ def test_health_and_models_status(monkeypatch, tmp_path: Path):
 
 
 def test_auth_required_on_all_sensitive_endpoints(monkeypatch, tmp_path: Path):
-    monkeypatch.setenv("LOANTRACK_DB_PATH", str(tmp_path / "auth.db"))
+    monkeypatch.setenv("LoanSure_DB_PATH", str(tmp_path / "auth.db"))
     with TestClient(app) as client:
         assert client.post("/v1/assessments", json={}).status_code == 401
         assert client.get("/v1/assessments/ASSESS-123").status_code == 401
@@ -153,7 +153,7 @@ def test_auth_required_on_all_sensitive_endpoints(monkeypatch, tmp_path: Path):
 
 def test_assessments_and_persistence_across_restart(monkeypatch, tmp_path: Path):
     db_file = str(tmp_path / "persist.db")
-    monkeypatch.setenv("LOANTRACK_DB_PATH", db_file)
+    monkeypatch.setenv("LoanSure_DB_PATH", db_file)
 
     payload_ok = {
         "loan_id": "DEMO-001",
@@ -224,7 +224,7 @@ def test_assessments_and_persistence_across_restart(monkeypatch, tmp_path: Path)
 
 
 def test_corrupt_and_unsupported_document_upload(monkeypatch, tmp_path: Path):
-    monkeypatch.setenv("LOANTRACK_DB_PATH", str(tmp_path / "bad.db"))
+    monkeypatch.setenv("LoanSure_DB_PATH", str(tmp_path / "bad.db"))
     with TestClient(app) as client:
         r_bad_ext = client.post(
             "/v1/documents/analyze",
@@ -244,7 +244,7 @@ def test_corrupt_and_unsupported_document_upload(monkeypatch, tmp_path: Path):
 
 
 def test_end_to_end_image_analyze_with_mocked_extraction(monkeypatch, tmp_path: Path):
-    monkeypatch.setenv("LOANTRACK_DB_PATH", str(tmp_path / "e2e.db"))
+    monkeypatch.setenv("LoanSure_DB_PATH", str(tmp_path / "e2e.db"))
 
     class FakeExtractionService:
         ready = True

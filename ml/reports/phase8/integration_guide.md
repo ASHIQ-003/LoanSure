@@ -1,13 +1,13 @@
-# LoanTrack ML API — Windows Local Development & Integration Guide
+# LoanSure ML API — Windows Local Development & Integration Guide
 
 ## Running Locally (Windows PowerShell)
 ```powershell
-cd "c:\Users\ASHIQ RAHMAN\OneDrive\Desktop\LoanTrack"
-$env:HF_HOME = "C:\LoanTrack_cache\huggingface"
-$env:HF_HUB_CACHE = "C:\LoanTrack_cache\huggingface\hub"
+cd "c:\Users\ASHIQ RAHMAN\OneDrive\Desktop\LoanSure"
+$env:HF_HOME = "C:\LoanSure_cache\huggingface"
+$env:HF_HUB_CACHE = "C:\LoanSure_cache\huggingface\hub"
 $env:PYTHONPATH = "."
-$env:LOANTRACK_API_KEY = "loantrack-dev-key"
-C:\LoanTrack_envs\loantrack-torch\Scripts\python.exe -m uvicorn ml.src.api.main:app --host 127.0.0.1 --port 8000
+$env:LoanSure_API_KEY = "LoanSure-dev-key"
+C:\LoanSure_envs\LoanSure-torch\Scripts\python.exe -m uvicorn ml.src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
 ## Swagger / OpenAPI Documentation

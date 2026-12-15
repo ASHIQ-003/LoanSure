@@ -9,7 +9,7 @@ from typing import Optional
 class EvidenceStorage:
     def __init__(self, local_uploads_dir: str = "ml/data/uploads", gcs_bucket: Optional[str] = None):
         self.local_uploads_dir = Path(local_uploads_dir)
-        self.gcs_bucket = (gcs_bucket or os.environ.get("LOANTRACK_GCS_BUCKET", "")).strip() or None
+        self.gcs_bucket = (gcs_bucket or os.environ.get("LoanSure_GCS_BUCKET", "")).strip() or None
         self._gcs_client = None
 
     def _get_bucket(self):

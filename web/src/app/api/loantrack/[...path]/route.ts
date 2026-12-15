@@ -3,11 +3,11 @@ import { getCurrentSession, verifyCsrfOrigin } from "@/lib/auth";
 import { evaluateProxyAccess } from "@/lib/proxy-guard";
 
 function getBackendUrl(): string {
-  return (process.env.LOANTRACK_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+  return (process.env.LoanSure_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
 }
 
 function getApiKey(): string {
-  return process.env.LOANTRACK_API_KEY || "loantrack-dev-key";
+  return process.env.LoanSure_API_KEY || "LoanSure-dev-key";
 }
 
 function sanitizeForBeneficiary(data: Record<string, unknown>) {

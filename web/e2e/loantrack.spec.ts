@@ -3,7 +3,7 @@ import path from "node:path";
 
 const SHOTS = path.resolve(__dirname, "../../reports/phase15/screenshots");
 
-test("Complete LoanTrack E2E Journeys: Official, Beneficiary, and Adjudicator", async ({ page }) => {
+test("Complete LoanSure E2E Journeys: Official, Beneficiary, and Adjudicator", async ({ page }) => {
   // 1. Official signs in, seeds demo, filters/paginates, reviews & records decision
   await page.goto("/");
   await page.screenshot({ path: path.join(SHOTS, "01_login_desktop.png") });

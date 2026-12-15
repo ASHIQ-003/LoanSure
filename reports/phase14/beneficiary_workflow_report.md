@@ -1,4 +1,4 @@
-# LoanTrack Phase 14 — Beneficiary Workflow Report
+# LoanSure Phase 14 — Beneficiary Workflow Report
 
 **Date:** 2026-12-11  
 **Page:** `web/src/app/beneficiary/page.tsx`

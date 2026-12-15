@@ -5,10 +5,10 @@ steps:
       - "-f"
       - "ml/Dockerfile"
       - "-t"
-      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/loantrack/loantrack-api:${SHORT_SHA}"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/LoanSure/LoanSure-api:${SHORT_SHA}"
       - "."
 images:
-  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/loantrack/loantrack-api:${SHORT_SHA}"
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/LoanSure/LoanSure-api:${SHORT_SHA}"
 substitutions:
   _REGION: "asia-south1"
 timeout: "1800s"

@@ -7,5 +7,5 @@
 - **Manual Audit:**
   - `web/.env.example`: Contains placeholder values only (`change-me-before-use`, `change-me-session-signing-secret`).
   - `web/.env.local`: Excluded via `.gitignore` (`.env.*` with `!web/.env.example`).
-  - `ml/src/api/dependencies/auth.py` & `web/src/lib/auth.ts`: Read `LOANTRACK_API_KEY` and `SESSION_SECRET` from environment variables with dev-only fallbacks.
+  - `ml/src/api/dependencies/auth.py` & `web/src/lib/auth.ts`: Read `LoanSure_API_KEY` and `SESSION_SECRET` from environment variables with dev-only fallbacks.
   - Zero real credentials or beneficiary PII exist in tracked history.

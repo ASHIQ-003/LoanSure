@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# LoanTrack GCP Provisioning & Cloud Run Deployment Script (Run ONLY after Phase C billing approval)
+# LoanSure GCP Provisioning & Cloud Run Deployment Script (Run ONLY after Phase C billing approval)
 set -euo pipefail
 
 PROJECT_ID="${PROJECT_ID:?Set PROJECT_ID}"
 REGION="${REGION:-asia-south1}"
-BUCKET_NAME="${BUCKET_NAME:-loantrack-evidence-${PROJECT_ID}}"
-SQL_INSTANCE="${SQL_INSTANCE:-loantrack-pg}"
-DB_NAME="${DB_NAME:-loantrack}"
-DB_USER="${DB_USER:-loantrack_app}"
+BUCKET_NAME="${BUCKET_NAME:-LoanSure-evidence-${PROJECT_ID}}"
+SQL_INSTANCE="${SQL_INSTANCE:-LoanSure-pg}"
+DB_NAME="${DB_NAME:-LoanSure}"
+DB_USER="${DB_USER:-LoanSure_app}"
 
 gcloud config set project "${PROJECT_ID}"
 
@@ -22,7 +22,7 @@ gcloud services enable \
   logging.googleapis.com
 
 # 2. Artifact Registry & Cloud Storage bucket
-gcloud artifacts repositories create loantrack --repository-format=docker --location="${REGION}" || true
+gcloud artifacts repositories create LoanSure --repository-format=docker --location="${REGION}" || true
 gcloud storage buckets create "gs://${BUCKET_NAME}" --location="${REGION}" --uniform-bucket-level-access || true
 
 # 3. Cloud SQL PostgreSQL (shared-core micro tier for controlled demo)
@@ -33,33 +33,33 @@ gcloud sql instances create "${SQL_INSTANCE}" \
 gcloud sql databases create "${DB_NAME}" --instance="${SQL_INSTANCE}" || true
 
 # 4. Secrets must be populated interactively or via CI before deploying (never hardcoded here)
-echo "Ensure Secret Manager secrets exist: LOANTRACK_API_KEY, SESSION_SECRET, LOANTRACK_DATABASE_URL"
+echo "Ensure Secret Manager secrets exist: LoanSure_API_KEY, SESSION_SECRET, LoanSure_DATABASE_URL"
 
-# 5. Build & Deploy loantrack-api (Cloud Run)
+# 5. Build & Deploy LoanSure-api (Cloud Run)
 gcloud builds submit --config deploy/gcp/cloudbuild.api.yaml --substitutions=_REGION="${REGION}",SHORT_SHA=rc1 .
-gcloud run deploy loantrack-api \
-  --image "${REGION}-docker.pkg.dev/${PROJECT_ID}/loantrack/loantrack-api:rc1" \
+gcloud run deploy LoanSure-api \
+  --image "${REGION}-docker.pkg.dev/${PROJECT_ID}/LoanSure/LoanSure-api:rc1" \
   --region "${REGION}" \
   --memory 4Gi \
   --cpu 2 \
   --min-instances 0 \
   --max-instances 2 \
   --add-cloudsql-instances "${PROJECT_ID}:${REGION}:${SQL_INSTANCE}" \
-  --set-env-vars "LOANTRACK_GCS_BUCKET=${BUCKET_NAME}" \
-  --set-secrets "LOANTRACK_API_KEY=LOANTRACK_API_KEY:latest,DATABASE_URL=LOANTRACK_DATABASE_URL:latest" \
+  --set-env-vars "LoanSure_GCS_BUCKET=${BUCKET_NAME}" \
+  --set-secrets "LoanSure_API_KEY=LoanSure_API_KEY:latest,DATABASE_URL=LoanSure_DATABASE_URL:latest" \
   --no-allow-unauthenticated
 
-API_URL="$(gcloud run services describe loantrack-api --region "${REGION}" --format='value(status.url)')"
+API_URL="$(gcloud run services describe LoanSure-api --region "${REGION}" --format='value(status.url)')"
 
-# 6. Build & Deploy loantrack-web (Cloud Run)
+# 6. Build & Deploy LoanSure-web (Cloud Run)
 gcloud builds submit --config deploy/gcp/cloudbuild.web.yaml --substitutions=_REGION="${REGION}",SHORT_SHA=rc1 .
-gcloud run deploy loantrack-web \
-  --image "${REGION}-docker.pkg.dev/${PROJECT_ID}/loantrack/loantrack-web:rc1" \
+gcloud run deploy LoanSure-web \
+  --image "${REGION}-docker.pkg.dev/${PROJECT_ID}/LoanSure/LoanSure-web:rc1" \
   --region "${REGION}" \
   --memory 512Mi \
   --cpu 1 \
   --min-instances 0 \
   --max-instances 2 \
-  --set-env-vars "LOANTRACK_API_URL=${API_URL},LOANTRACK_DEMO_MODE=true" \
-  --set-secrets "LOANTRACK_API_KEY=LOANTRACK_API_KEY:latest,SESSION_SECRET=SESSION_SECRET:latest" \
+  --set-env-vars "LoanSure_API_URL=${API_URL},LoanSure_DEMO_MODE=true" \
+  --set-secrets "LoanSure_API_KEY=LoanSure_API_KEY:latest,SESSION_SECRET=SESSION_SECRET:latest" \
   --allow-unauthenticated

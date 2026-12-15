@@ -20,15 +20,15 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 
 
 def resolve_paddle_python() -> Path:
-    """Resolve the PaddleOCR Python executable from LOANTRACK_PADDLE_PYTHON or local venvs."""
-    configured = os.environ.get("LOANTRACK_PADDLE_PYTHON", "").strip()
+    """Resolve the PaddleOCR Python executable from LoanSure_PADDLE_PYTHON or local venvs."""
+    configured = os.environ.get("LoanSure_PADDLE_PYTHON", "").strip()
     if configured:
         return Path(configured)
 
     candidates = [
         _REPO_ROOT / ".venv-paddle" / "Scripts" / "python.exe",
         _REPO_ROOT / ".venv-paddle" / "bin" / "python",
-        Path("C:/LoanTrack_envs/loantrack-paddle/Scripts/python.exe"),
+        Path("C:/LoanSure_envs/LoanSure-paddle/Scripts/python.exe"),
     ]
     for candidate in candidates:
         if candidate.exists():
@@ -173,15 +173,15 @@ def run_ocr_isolated(file_path: str) -> List[PageOCRResult]:
     """Invoke PaddleOCR PP-OCRv5 Mobile CPU in persistent isolated PaddleOCR worker."""
     paddle_python = resolve_paddle_python()
     if not paddle_python.exists():
-        configured = os.environ.get("LOANTRACK_PADDLE_PYTHON", "").strip()
+        configured = os.environ.get("LoanSure_PADDLE_PYTHON", "").strip()
         if configured:
             raise RuntimeError(
-                f"Configured LOANTRACK_PADDLE_PYTHON executable not found at '{paddle_python}'. "
+                f"Configured LoanSure_PADDLE_PYTHON executable not found at '{paddle_python}'. "
                 "Verify the path or create '.venv-paddle' with paddlepaddle and paddleocr installed."
             )
         raise RuntimeError(
             f"PaddleOCR environment not found (checked '.venv-paddle' and legacy path; expected '{paddle_python}'). "
-            "Set LOANTRACK_PADDLE_PYTHON to a Python executable with 'paddlepaddle' and 'paddleocr' installed."
+            "Set LoanSure_PADDLE_PYTHON to a Python executable with 'paddlepaddle' and 'paddleocr' installed."
         )
 
     return _PADDLE_WORKER.run(paddle_python, file_path)

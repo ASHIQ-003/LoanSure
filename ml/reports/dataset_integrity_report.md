@@ -1,7 +1,7 @@
-# LoanTrack ML — Dataset Integrity & Validation Report (Phase D)
+# LoanSure ML — Dataset Integrity & Validation Report (Phase D)
 
 **Date:** 2026-12-11  
-**Adapter Script:** [prepare_ocr_benchmark.py](file:///c:/Users/ASHIQ%20RAHMAN/OneDrive/Desktop/LoanTrack/ml/src/ingestion/prepare_ocr_benchmark.py)
+**Adapter Script:** [prepare_ocr_benchmark.py](file:///c:/Users/ASHIQ%20RAHMAN/OneDrive/Desktop/LoanSure/ml/src/ingestion/prepare_ocr_benchmark.py)
 
 ## Dataset Inspection Summary (Held-Out Test Splits Only)
 

@@ -1,4 +1,4 @@
-"""Unit tests for LoanTrack Phase 5 Loan-Purpose Matching & Budget Validation."""
+"""Unit tests for LoanSure Phase 5 Loan-Purpose Matching & Budget Validation."""
 
 from ml.src.matching.inference import LoanPurposeMatcher
 

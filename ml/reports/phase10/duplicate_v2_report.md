@@ -1,4 +1,4 @@
-# LoanTrack Phase 10 — Duplicate Detection V2 (Real Re-Run OCR Noise)
+# LoanSure Phase 10 — Duplicate Detection V2 (Real Re-Run OCR Noise)
 
 **Date:** 2026-12-11  
 **Results JSON:** `ml/reports/phase10/duplicate_v2_results.json`

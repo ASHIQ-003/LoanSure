@@ -1,4 +1,4 @@
-# LoanTrack ML Pipeline
+# LoanSure ML Pipeline
 
 1. **Image Quality & Capture Guidance (`ml/src/document_quality/`):** Checks resolution, Laplacian blur variance, contrast, exposure, and skew.
 2. **Adaptive Document Routing (`ml/src/document_routing/`):** Random Forest classifier (`rf_router.joblib`) classifies `STRUCTURED_INVOICE`, `FLAT_SCAN`, `MOBILE_INVOICE_PHOTO`, `THERMAL_RECEIPT`, and `FOLDED_RECEIPT`.

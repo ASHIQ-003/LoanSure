@@ -1,4 +1,4 @@
-"""Guardrails inherited from the rest of LoanTrack (see CONTRIBUTING.md):
+"""Guardrails inherited from the rest of LoanSure (see CONTRIBUTING.md):
   * Output is a recommendation only. ``final_decision`` is always ``PENDING``.
   * Nothing here auto-approves, auto-rejects or labels anyone as fraudulent.
 

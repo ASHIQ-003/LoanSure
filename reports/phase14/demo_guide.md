@@ -1,13 +1,13 @@
-# LoanTrack Phase 14 — Deterministic Demo Guide
+# LoanSure Phase 14 — Deterministic Demo Guide
 
 **Notice:** All seeded records are **SYNTHETIC DEMO DATA — NOT REAL BENEFICIARY RECORDS**. No government department endorsement or integration is implied.
 
 ## 1. Start the Backend (Terminal 1)
 ```powershell
 $env:PYTHONPATH="."
-$env:HF_HOME="C:\LoanTrack_cache\huggingface"
-$env:HF_HUB_CACHE="C:\LoanTrack_cache\huggingface\hub"
-C:\LoanTrack_envs\loantrack-torch\Scripts\python.exe -m uvicorn ml.src.api.main:app --host 127.0.0.1 --port 8000
+$env:HF_HOME="C:\LoanSure_cache\huggingface"
+$env:HF_HUB_CACHE="C:\LoanSure_cache\huggingface\hub"
+C:\LoanSure_envs\LoanSure-torch\Scripts\python.exe -m uvicorn ml.src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
 ## 2. Start the Frontend (Terminal 2)

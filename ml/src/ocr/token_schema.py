@@ -1,4 +1,4 @@
-"""Canonical OCR token schema and coordinate normalizer for LoanTrack Phase 3."""
+"""Canonical OCR token schema and coordinate normalizer for LoanSure Phase 3."""
 
 from dataclasses import dataclass, field, asdict
 from typing import Any, Dict, List, Optional, Sequence

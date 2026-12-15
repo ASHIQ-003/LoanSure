@@ -1,4 +1,4 @@
-"""Evaluation metrics and deterministic field extraction for LoanTrack OCR benchmark."""
+"""Evaluation metrics and deterministic field extraction for LoanSure OCR benchmark."""
 
 import re
 from typing import Dict, Optional, Tuple

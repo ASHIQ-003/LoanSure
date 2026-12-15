@@ -1,4 +1,4 @@
-"""Deterministic budget validation for LoanTrack Phase 5."""
+"""Deterministic budget validation for LoanSure Phase 5."""
 
 from typing import Any, Dict, Optional
 

@@ -1,4 +1,4 @@
-# LoanTrack Phase 6 — Duplicate Detection Evaluation & Hard-Negative Analysis
+# LoanSure Phase 6 — Duplicate Detection Evaluation & Hard-Negative Analysis
 
 **Date:** 2026-12-11  
 **Comparison CSV:** `ml/reports/phase6/duplicate_comparison.csv`  

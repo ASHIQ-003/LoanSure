@@ -1,4 +1,4 @@
-"""Spatial + heuristic line-item table extractor for LoanTrack Phase 3."""
+"""Spatial + heuristic line-item table extractor for LoanSure Phase 3."""
 
 import re
 from dataclasses import dataclass, asdict

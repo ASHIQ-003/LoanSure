@@ -1,4 +1,4 @@
-# LoanTrack Documentation Index
+# LoanSure Documentation Index
 
 - [architecture.md](architecture.md) — Local & Google Cloud (Option A) system architecture.
 - [ml_pipeline.md](ml_pipeline.md) — End-to-end 8-stage ML & deterministic verification pipeline.

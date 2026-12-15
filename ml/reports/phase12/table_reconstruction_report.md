@@ -1,4 +1,4 @@
-# LoanTrack Phase 12 — Table Reconstruction Report
+# LoanSure Phase 12 — Table Reconstruction Report
 
 **Date:** 2026-12-11  
 **Modules:** `ml/src/table_intelligence/table_detector.py`, `column_detector.py`, `row_reconstructor.py`, `table_pipeline.py`

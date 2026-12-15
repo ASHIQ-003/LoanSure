@@ -10,7 +10,7 @@ from ml.src.duplicate_detection.candidate_retrieval import EvidenceRecord
 
 
 class SQLiteStore:
-    def __init__(self, db_path: str = "ml/data/loantrack.db"):
+    def __init__(self, db_path: str = "ml/data/LoanSure.db"):
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()

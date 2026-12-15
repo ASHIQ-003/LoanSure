@@ -28,7 +28,7 @@ def _transform(src: Path, dst: Path, mode: str) -> Path:
 
 
 def main():
-    # Step 1: Prepare transformed images & re-run real PaddleOCR on them (runs in loantrack-paddle)
+    # Step 1: Prepare transformed images & re-run real PaddleOCR on them (runs in LoanSure-paddle)
     manifest = [json.loads(ln) for ln in open("ml/data/interim/ocr_bench_300.jsonl", encoding="utf-8") if ln.strip()]
     gst_docs = [m for m in manifest if m["source_dataset"] == "Divya52/indian-gst-invoices"][:6]
     sroie_docs = [m for m in manifest if m["source_dataset"] == "jsdnrs/ICDAR2019-SROIE"][:6]

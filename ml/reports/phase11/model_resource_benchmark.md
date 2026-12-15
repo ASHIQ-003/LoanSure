@@ -1,4 +1,4 @@
-# LoanTrack Phase 11 — Model & Resource Benchmark Report
+# LoanSure Phase 11 — Model & Resource Benchmark Report
 
 **Date:** 2026-12-11  
 **Hardware:** AMD Ryzen 7 7435HS, 16 GB System RAM, NVIDIA RTX 3050 Laptop GPU (4 GB VRAM), Windows 11  

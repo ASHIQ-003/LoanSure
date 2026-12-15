@@ -1,4 +1,4 @@
-# LoanTrack Phase 13 — Folded-Receipt Experiments Report
+# LoanSure Phase 13 — Folded-Receipt Experiments Report
 
 **Date:** 2026-12-11  
 **Modules:** `ml/src/receipt_intelligence/receipt_preprocessor.py`, `receipt_extractor.py`, `receipt_pipeline.py`

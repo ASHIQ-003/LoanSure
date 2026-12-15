@@ -1,4 +1,4 @@
-# LoanTrack Phase 4 — Purchase Classification Evaluation & Error Analysis
+# LoanSure Phase 4 — Purchase Classification Evaluation & Error Analysis
 
 **Date:** 2026-12-11  
 **Results CSV:** `ml/reports/phase4/model_comparison.csv`  
@@ -17,7 +17,7 @@
 
 ---
 
-## 2. Cross-Source Generalization (Trained ONLY on `LoanTrack_Custom_Synthetic`, `n=151`)
+## 2. Cross-Source Generalization (Trained ONLY on `LoanSure_Custom_Synthetic`, `n=151`)
 
 | Unseen Target Source | Model | Accuracy | Macro F1 | Weighted F1 | Top-2 Acc |
 |---|---|---:|---:|---:|---:|

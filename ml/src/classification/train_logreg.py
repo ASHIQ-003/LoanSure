@@ -1,4 +1,4 @@
-"""Experiment A: TF-IDF + Logistic Regression baseline for LoanTrack Phase 4."""
+"""Experiment A: TF-IDF + Logistic Regression baseline for LoanSure Phase 4."""
 
 import argparse
 import json

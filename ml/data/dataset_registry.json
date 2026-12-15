@@ -249,7 +249,7 @@
     "download_status": "PENDING_PHASE_D",
     "integration_status": "PLANNED_PRIORITY_1",
     "inclusion_decision": "INCLUDE",
-    "reason": "Real in-the-wild receipt photos (skew, lighting, folds) matching LoanTrack mobile upload conditions."
+    "reason": "Real in-the-wild receipt photos (skew, lighting, folds) matching LoanSure mobile upload conditions."
   },
   {
     "dataset_name": "ExpressExpense Sample Receipt Dataset (SRD)",
@@ -613,7 +613,7 @@
     "download_status": "PENDING_PHASE_D",
     "integration_status": "PLANNED_AUXILIARY_POOL_D",
     "inclusion_decision": "INCLUDE_AUXILIARY",
-    "reason": "48.3k real product titles/descriptions under Apache 2.0; useful for representation/mapping, NOT directly equal to LoanTrack expense taxonomy."
+    "reason": "48.3k real product titles/descriptions under Apache 2.0; useful for representation/mapping, NOT directly equal to LoanSure expense taxonomy."
   },
   {
     "dataset_name": "Indian HSN & GST Code Catalogues",
@@ -634,14 +634,14 @@
     "available_labels": "HSN chapter, 4/6/8-digit code, description, GST rate",
     "document_types": "Official Indian goods & services taxonomy",
     "origin": "Real (Official)",
-    "intended_ml_task": "Pool D & Pool C HSN-to-LoanTrack category mapping and GST rate consistency validation",
+    "intended_ml_task": "Pool D & Pool C HSN-to-LoanSure category mapping and GST rate consistency validation",
     "task_pool": "POOL_D, POOL_G",
     "overlapping_sources": "HSN-Code-Package",
     "last_checked_date": "2026-12-11",
     "download_status": "PENDING_PHASE_D",
     "integration_status": "PLANNED_PRIORITY_1",
     "inclusion_decision": "INCLUDE",
-    "reason": "Tiny (<5 MB) high-value Indian HSN/SAC reference for validating GST rates and mapping Indian goods to LoanTrack taxonomy."
+    "reason": "Tiny (<5 MB) high-value Indian HSN/SAC reference for validating GST rates and mapping Indian goods to LoanSure taxonomy."
   },
   {
     "dataset_name": "Nanonets Key Information Extraction",
@@ -700,9 +700,9 @@
     "reason": "Licence not explicitly verified in card; inspect before integrating."
   },
   {
-    "dataset_name": "LoanTrack Custom Synthetic & Human-Reviewed Utilisation Dataset",
-    "source_url": "local://ml/data/synthetic/loantrack_purpose_v1.jsonl",
-    "original_creator": "LoanTrack ML Team",
+    "dataset_name": "LoanSure Custom Synthetic & Human-Reviewed Utilisation Dataset",
+    "source_url": "local://ml/data/synthetic/LoanSure_purpose_v1.jsonl",
+    "original_creator": "LoanSure ML Team",
     "hosting_platform": "Local Repository",
     "doi": "N/A",
     "download_method": "Generated & human-reviewed in-repo",
@@ -714,7 +714,7 @@
     "usable_documents": 0,
     "file_formats": "JSONL / CSV",
     "languages": "en, hi",
-    "annotation_format": "LoanTrack canonical schema",
+    "annotation_format": "LoanSure canonical schema",
     "available_labels": "purchase_category, match_label (ALIGNED, POSSIBLY_ALIGNED, UNMATCHED_TO_APPROVED_PLAN, INSUFFICIENT_INFORMATION), duplicate_label",
     "document_types": "Synthetic loan utilisation plans + purchase records across 8+ business activities",
     "origin": "Synthetic (explicitly marked)",
@@ -725,6 +725,6 @@
     "download_status": "TO_BE_GENERATED",
     "integration_status": "PLANNED_PRIORITY_1",
     "inclusion_decision": "INCLUDE",
-    "reason": "Public invoice datasets lack loan-purpose matching labels; required for Pool F & LoanTrack taxonomy."
+    "reason": "Public invoice datasets lack loan-purpose matching labels; required for Pool F & LoanSure taxonomy."
   }
 ]

@@ -1,4 +1,4 @@
-"""FastAPI application entrypoint for LoanTrack ML Verification API."""
+"""FastAPI application entrypoint for LoanSure ML Verification API."""
 
 import os
 from contextlib import asynccontextmanager
@@ -28,7 +28,7 @@ async def lifespan(app: FastAPI):
         store = PostgresStore(database_url=database_url)
         uploads_dir = "ml/data/uploads"
     else:
-        db_path = os.environ.get("LOANTRACK_DB_PATH", "ml/data/loantrack.db")
+        db_path = os.environ.get("LoanSure_DB_PATH", "ml/data/LoanSure.db")
         store = SQLiteStore(db_path=db_path)
         uploads_dir = str(Path(db_path).parent / "uploads")
 
@@ -53,7 +53,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="LoanTrack ML Verification API",
+    title="LoanSure ML Verification API",
     version="1.1.0",
     description="Explainable, SQLite-backed loan-utilisation verification pipeline (OCR -> Extraction -> Classification -> Purpose Matching -> Duplicate Detection -> Review Priority).",
     lifespan=lifespan,
@@ -61,7 +61,7 @@ app = FastAPI(
 
 cors_origins = [
     o.strip()
-    for o in os.environ.get("LOANTRACK_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+    for o in os.environ.get("LoanSure_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
     if o.strip()
 ]
 app.add_middleware(

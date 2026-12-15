@@ -1,4 +1,4 @@
-# LoanTrack Phase 3 — Invoice Information & Line-Item Extraction Evaluation
+# LoanSure Phase 3 — Invoice Information & Line-Item Extraction Evaluation
 
 **Date:** 2026-12-11  
 **OCR Backend:** Cached `PaddleOCR PP-OCRv5 Mobile (CPU)` tokens (`ml/data/interim/ocr_cache_bench_300.jsonl`)  

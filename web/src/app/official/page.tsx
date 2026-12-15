@@ -68,8 +68,8 @@ export default function OfficialDashboardPage() {
     if (search.trim()) qs.set("search", search.trim());
 
     const [oRes, aRes] = await Promise.all([
-      fetch("/api/loantrack/v1/overview", { signal }),
-      fetch(`/api/loantrack/v1/assessments?${qs.toString()}`, { signal }),
+      fetch("/api/LoanSure/v1/overview", { signal }),
+      fetch(`/api/LoanSure/v1/assessments?${qs.toString()}`, { signal }),
     ]);
     if (oRes.ok) setOverview(await oRes.json());
     if (aRes.ok) {
@@ -91,7 +91,7 @@ export default function OfficialDashboardPage() {
 
   async function handleSeedDemo() {
     setSeeding(true);
-    await fetch("/api/loantrack/v1/demo/seed", { method: "POST" });
+    await fetch("/api/LoanSure/v1/demo/seed", { method: "POST" });
     setOffset(0);
     await fetchDashboard();
     setSeeding(false);

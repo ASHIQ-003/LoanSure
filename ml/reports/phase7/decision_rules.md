@@ -1,4 +1,4 @@
-# LoanTrack Phase 7 — Explainable Review-Priority Decision Rules
+# LoanSure Phase 7 — Explainable Review-Priority Decision Rules
 
 **Date:** 2026-12-11  
 **Config:** `ml/configs/review_engine.yaml`  

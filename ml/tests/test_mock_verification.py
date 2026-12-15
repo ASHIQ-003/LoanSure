@@ -397,7 +397,7 @@ SCENARIOS = {
 }
 
 
-def test_every_scenario_respects_loantrack_guardrails():
+def test_every_scenario_respects_LoanSure_guardrails():
     for name, run in SCENARIOS.items():
         r = run()
         d = r["decision"]

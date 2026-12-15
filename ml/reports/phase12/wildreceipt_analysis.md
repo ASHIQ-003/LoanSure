@@ -1,4 +1,4 @@
-# LoanTrack Phase 12 — WildReceipt Folded-Receipt Analysis
+# LoanSure Phase 12 — WildReceipt Folded-Receipt Analysis
 
 **Date:** 2026-12-11  
 **Dev Script:** `ml/scripts/phase12/eval_wildreceipt_dev.py` (`train.txt`, `n=20`, `133` GT items; `test.txt` untouched)  

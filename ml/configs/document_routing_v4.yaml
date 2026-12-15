@@ -1,4 +1,4 @@
-# LoanTrack Phase 13 — Adaptive Document Routing & Receipt Intelligence Configuration
+# LoanSure Phase 13 — Adaptive Document Routing & Receipt Intelligence Configuration
 
 version: "v4.0"
 default_ocr_engine: "paddleocr_ppocrv5_mobile_cpu"
