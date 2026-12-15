@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { signSession, verifySessionToken, revokeSession, verifyCsrfOrigin, shouldUseSecureCookie, type SessionUser } from "@/lib/auth";
+import { signSession, verifySessionToken, revokeSession, verifyCsrfOrigin, shouldUseSecureCookie, hashPassword, verifyPassword, authenticateUser, type SessionUser } from "@/lib/auth";
 import { evaluateProxyAccess } from "@/lib/proxy-guard";
 
 describe("Authentication & Server-Side RBAC", () => {
   it("signs, verifies, revokes session tokens and rejects tampering", () => {
     const user: SessionUser = {
-      jti: "jti-test-1",
+      jti: `jti-test-${Date.now()}`,
       userId: "DEMO-BEN-001",
       displayName: "Demo Beneficiary",
       role: "BENEFICIARY",
@@ -17,7 +17,7 @@ describe("Authentication & Server-Side RBAC", () => {
     expect(verified?.userId).toBe("DEMO-BEN-001");
     expect(verifySessionToken(token + "tamper")).toBeNull();
 
-    revokeSession("jti-test-1");
+    revokeSession(user.jti);
     expect(verifySessionToken(token)).toBeNull();
   });
 
@@ -74,5 +74,15 @@ describe("Authentication & Server-Side RBAC", () => {
 
     const adj: SessionUser = { ...off, userId: "ADJ-201", role: "ADJUDICATOR" };
     expect(evaluateProxyAccess(adj, "POST", "v1/annotations/ANN-1/adjudicate").allowed).toBe(true);
+  });
+
+  it("hashes and verifies scrypt passwords and authenticates demo & configured users", () => {
+    const hashed = hashPassword("secret-pass-123");
+    expect(verifyPassword("secret-pass-123", hashed)).toBe(true);
+    expect(verifyPassword("wrong-pass", hashed)).toBe(false);
+
+    const insp = authenticateUser("INSP-301", "demo-inspector-password");
+    expect(insp?.role).toBe("FIELD_INSPECTOR");
+    expect(authenticateUser("INSP-301", "wrong")).toBeNull();
   });
 });

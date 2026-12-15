@@ -49,3 +49,14 @@ class HumanReviewDecisionRequest(BaseModel):
         "ESCALATED",
     ]
     reason: str = Field(..., min_length=3)
+
+
+class FieldInspectionRequest(BaseModel):
+    inspector_id: str = Field(..., min_length=2)
+    district_block: Optional[str] = None
+    gps_coordinates: Optional[str] = None
+    asset_present: bool = False
+    serial_matches: bool = False
+    premises_active: bool = False
+    site_photo_doc_id: Optional[str] = None
+    notes: str = Field(..., min_length=3)

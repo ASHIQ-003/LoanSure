@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 
 from ml.src.api.dependencies.auth import require_reviewer_auth
 from ml.src.api.services.extraction_service import validate_uploaded_file
+from ml.src.api.services.gstin_service import verify_gstin
 
 router = APIRouter(prefix="/v1", tags=["Platform"])
 
@@ -138,7 +139,7 @@ async def respond_to_request(
     loan_id: str = Form(...),
     beneficiary_ref_id: str = Form(...),
     parent_submission_id: str = Form(""),
-    submission_type: Literal["RESUBMISSION", "ADDITIONAL_DOCUMENT", "EXPLANATION"] = Form("RESUBMISSION"),
+    submission_type: Literal["RESUBMISSION", "ADDITIONAL_DOCUMENT", "EXPLANATION", "FIELD_INSPECTION_PHOTO"] = Form("RESUBMISSION"),
     notes: str = Form(""),
     file: Optional[UploadFile] = File(None),
     _auth: str = Depends(require_reviewer_auth),
@@ -359,3 +360,9 @@ def reset_deterministic_demo(request: Request, _auth: str = Depends(require_revi
     deleted = store.reset_demo_data()
     seeded = seed_deterministic_demo(request, _auth)
     return {"status": "RESET_AND_SEEDED", "deleted": deleted, "seeded": seeded}
+
+
+@router.get("/gstin/{gstin}/verify")
+def verify_supplier_gstin(gstin: str, _auth: str = Depends(require_reviewer_auth)):
+    """Validate GSTIN format/checksum offline and optionally query live GSP API if configured."""
+    return verify_gstin(gstin)
