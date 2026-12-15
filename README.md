@@ -1,4 +1,4 @@
-# LoanTrack
+# LoanSure
 
 **Evidence-based loan utilisation tracking and verification platform powered by explainable machine learning and human review.**
 
