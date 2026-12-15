@@ -7,7 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { GovFooter } from "@/components/GovShell";
 import { validateGstin } from "@/lib/gstin";
 import { formatEnumLabel, useLanguage } from "@/lib/i18n";
-import { ArrowLeft, CheckCircle2, AlertCircle, Tag, ClipboardCheck } from "lucide-react";
+import { ArrowLeft, CheckCircle2, AlertCircle, Tag, ClipboardCheck, Clock } from "lucide-react";
 
 const TAXONOMY_CATEGORIES = [
   "machinery_equipment",
@@ -43,6 +43,23 @@ export default function AssessmentDetailPage() {
   const [gpsLocation, setGpsLocation] = useState("");
   const [inspectionPhoto, setInspectionPhoto] = useState<File | null>(null);
   const [inspections, setInspections] = useState<Array<Record<string, any>>>([]);
+  const [timeline, setTimeline] = useState<Array<Record<string, any>>>([]);
+
+  async function loadTimeline(docId: string) {
+    try {
+      const response = await fetch(
+        `/api/loantrack/v1/documents/${encodeURIComponent(docId)}/timeline`
+      );
+      if (response.ok) {
+        const result = await response.json();
+        setTimeline(Array.isArray(result?.events) ? result.events : []);
+      } else {
+        setTimeline([]);
+      }
+    } catch {
+      setTimeline([]);
+    }
+  }
 
   const load = useCallback(async (signal?: AbortSignal) => {
     const sRes = await fetch("/api/auth/session", { signal });
@@ -62,7 +79,11 @@ export default function AssessmentDetailPage() {
       fetch(`/api/loantrack/v1/assessments/${id}/inspections`, { signal }),
     ]);
     if (res.ok) {
-      setData(await res.json());
+      const loaded = await res.json();
+      setData(loaded);
+      if (loaded?.document_id) {
+        await loadTimeline(loaded.document_id);
+      }
     }
     if (inspRes.ok) {
       const ij = await inspRes.json();
@@ -149,7 +170,11 @@ export default function AssessmentDetailPage() {
       }),
     });
     if (res.ok) {
-      setData(await res.json());
+      const updated = await res.json();
+      setData(updated);
+      if (updated?.document_id) {
+        await loadTimeline(updated.document_id);
+      }
       setReason("");
       setInspectionPhoto(null);
       setConfirmPending(false);
@@ -458,6 +483,29 @@ export default function AssessmentDetailPage() {
                     <div key={idx} className="text-xs bg-slate-50 border border-slate-200 rounded p-2">
                       <span className="font-semibold">{h.decision}</span> by {h.reviewer_id} — {h.reason}{" "}
                       <span className="text-slate-500">({h.timestamp})</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {timeline.length > 0 && (
+                <div className="pt-3 border-t border-slate-200 space-y-1.5">
+                  <div className="text-xs font-semibold text-slate-700 flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
+                    Document Processing &amp; Workflow Timeline
+                  </div>
+                  {timeline.map((ev) => (
+                    <div
+                      key={ev.event_id}
+                      className="text-xs bg-slate-50 border border-slate-200 rounded p-2"
+                    >
+                      <span className="font-semibold">
+                        [{ev.stage}] {ev.event_type}
+                      </span>
+                      {" — "}{ev.summary}
+                      <span className="text-slate-500">
+                        {" "}({ev.actor_id}, {ev.created_at})
+                      </span>
                     </div>
                   ))}
                 </div>

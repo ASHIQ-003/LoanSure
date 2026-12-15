@@ -60,3 +60,7 @@ class FieldInspectionRequest(BaseModel):
     premises_active: bool = False
     site_photo_doc_id: Optional[str] = None
     notes: str = Field(..., min_length=3)
+
+
+class NotificationReadUpdateRequest(BaseModel):
+    is_read: bool = True

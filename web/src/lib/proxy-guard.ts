@@ -36,8 +36,16 @@ export function evaluateProxyAccess(user: SessionUser | null, method: string, ap
       return { allowed: false, status: 403, error: "Official authorization required." };
     }
     if (
-      (method === "GET" && (normalized.startsWith("v1/projects") || normalized.startsWith("v1/assessments"))) ||
-      (method === "POST" && (normalized === "v1/documents/analyze" || normalized === "v1/submissions/respond"))
+      (method === "GET" &&
+        (normalized.startsWith("v1/projects") ||
+          normalized.startsWith("v1/assessments") ||
+          normalized.startsWith("v1/notifications") ||
+          /^v1\/documents\/[^/]+\/(timeline|file)$/.test(normalized))) ||
+      (method === "PATCH" && /^v1\/notifications\/[^/]+\/read$/.test(normalized)) ||
+      (method === "POST" &&
+        (normalized === "v1/documents/analyze" ||
+          normalized === "v1/submissions/respond" ||
+          normalized === "v1/notifications/read-all"))
     ) {
       return { allowed: true, forcedBeneficiaryId: benId };
     }

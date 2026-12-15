@@ -62,6 +62,12 @@ describe("Authentication & Server-Side RBAC", () => {
     expect(projAccess.allowed).toBe(true);
     expect(projAccess.forcedBeneficiaryId).toBe("DEMO-BEN-001");
 
+    expect(evaluateProxyAccess(ben, "GET", "v1/notifications/unread-count").allowed).toBe(true);
+    expect(evaluateProxyAccess(ben, "PATCH", "v1/notifications/NTF-1/read").allowed).toBe(true);
+    expect(evaluateProxyAccess(ben, "POST", "v1/notifications/read-all").allowed).toBe(true);
+    expect(evaluateProxyAccess(ben, "GET", "v1/documents/DOC-1/timeline").allowed).toBe(true);
+    expect(evaluateProxyAccess(ben, "GET", "v1/documents/DOC-1/file").allowed).toBe(true);
+
     const off: SessionUser = {
       userId: "OFF-101",
       displayName: "Official 101",
