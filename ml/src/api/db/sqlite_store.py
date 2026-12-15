@@ -311,8 +311,21 @@ class SQLiteStore:
         offset: int = 0,
     ) -> Dict[str, Any]:
         with self._lock, self._connect() as conn:
+            clauses: List[str] = []
+            params: List[Any] = []
+            if final_decision:
+                clauses.append("final_decision = ?")
+                params.append(final_decision)
+            if loan_id:
+                clauses.append("loan_id = ?")
+                params.append(loan_id)
+            if beneficiary_ref_id:
+                clauses.append("beneficiary_ref_id = ?")
+                params.append(beneficiary_ref_id)
+            where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
             rows = conn.execute(
-                "SELECT machine_assessment_json, final_decision FROM assessments ORDER BY assessment_timestamp DESC"
+                f"SELECT machine_assessment_json, final_decision FROM assessments {where_sql} ORDER BY assessment_timestamp DESC",
+                params,
             ).fetchall()
             items: List[Dict[str, Any]] = []
             for row in rows:

@@ -88,7 +88,7 @@ export default function BeneficiaryPage() {
   }
 
   const loadData = useCallback(async (signal?: AbortSignal) => {
-    const sRes = await fetch("/api/auth/session", { signal });
+    const sRes = await fetch("/api/auth/session", { signal, cache: "no-store" });
     if (!sRes.ok) {
       router.push("/");
       return;
@@ -97,8 +97,8 @@ export default function BeneficiaryPage() {
     setUser(sData.user);
 
     const [pRes, aRes] = await Promise.all([
-      fetch("/api/loantrack/v1/projects", { signal }),
-      fetch("/api/loantrack/v1/assessments?limit=50", { signal }),
+      fetch("/api/loantrack/v1/projects", { signal, cache: "no-store" }),
+      fetch("/api/loantrack/v1/assessments?limit=200", { signal, cache: "no-store" }),
     ]);
     if (pRes.ok) {
       const pJson = await pRes.json();
@@ -157,6 +157,10 @@ export default function BeneficiaryPage() {
         setUploadError(data.error || data.detail || "Upload failed. Please check the file format and try again.");
       } else {
         setUploadResult(data);
+        setAssessments((prev) => [
+          data,
+          ...prev.filter((item) => item.assessment_id !== data.assessment_id),
+        ]);
         setSelectedFile(null);
         if (fileInputRef.current) fileInputRef.current.value = "";
         setSubmittedAmount("");

@@ -133,12 +133,14 @@ async function handleProxy(req: NextRequest, context: { params: Promise<{ path: 
     }
 
     const payload = await upstream.json().catch(() => ({ error: "Invalid upstream response" }));
+    const noStoreHeaders = { "Cache-Control": "no-store, no-cache, must-revalidate" };
     if (upstream.ok && session?.role === "BENEFICIARY" && payload && typeof payload === "object") {
       return NextResponse.json(sanitizePayloadForBeneficiary(apiPath, payload as Record<string, unknown>), {
         status: upstream.status,
+        headers: noStoreHeaders,
       });
     }
-    return NextResponse.json(payload, { status: upstream.status });
+    return NextResponse.json(payload, { status: upstream.status, headers: noStoreHeaders });
   } catch (err) {
     return NextResponse.json({ error: `Backend unreachable: ${String(err)}` }, { status: 502 });
   }

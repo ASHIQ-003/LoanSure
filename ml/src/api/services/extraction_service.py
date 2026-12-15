@@ -4,8 +4,9 @@ import json
 import os
 import subprocess
 import tempfile
+import threading
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from PIL import Image
 
@@ -15,9 +16,121 @@ from ml.src.ocr.token_schema import PageOCRResult
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff", ".pdf"}
 MAX_FILE_BYTES = 10 * 1024 * 1024
 MAX_PDF_PAGES = 10
-PADDLE_PYTHON = Path(
-    os.environ.get("LOANTRACK_PADDLE_PYTHON", "C:/LoanTrack_envs/loantrack-paddle/Scripts/python.exe")
-)
+_REPO_ROOT = Path(__file__).resolve().parents[4]
+
+
+def resolve_paddle_python() -> Path:
+    """Resolve the PaddleOCR Python executable from LOANTRACK_PADDLE_PYTHON or local venvs."""
+    configured = os.environ.get("LOANTRACK_PADDLE_PYTHON", "").strip()
+    if configured:
+        return Path(configured)
+
+    candidates = [
+        _REPO_ROOT / ".venv-paddle" / "Scripts" / "python.exe",
+        _REPO_ROOT / ".venv-paddle" / "bin" / "python",
+        Path("C:/LoanTrack_envs/loantrack-paddle/Scripts/python.exe"),
+    ]
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return candidates[0]
+
+
+PADDLE_PYTHON = resolve_paddle_python()
+
+
+class _PersistentPaddleWorker:
+    """Thread-safe persistent PaddleOCR worker process to avoid per-request cold starts."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._proc: Optional[subprocess.Popen[str]] = None
+        self._python_path: Optional[Path] = None
+
+    def _stop_unlocked(self) -> None:
+        if self._proc is not None:
+            try:
+                if self._proc.poll() is None:
+                    self._proc.terminate()
+                    self._proc.wait(timeout=3)
+            except Exception:
+                try:
+                    self._proc.kill()
+                except Exception:
+                    pass
+            finally:
+                self._proc = None
+                self._python_path = None
+
+    def _ensure_started_unlocked(self, paddle_python: Path) -> subprocess.Popen[str]:
+        if self._proc is not None and self._proc.poll() is None and self._python_path == paddle_python:
+            return self._proc
+
+        self._stop_unlocked()
+        sub_env = os.environ.copy()
+        sub_env["PYTHONPATH"] = str(_REPO_ROOT)
+        sub_env.setdefault("PYTHONUNBUFFERED", "1")
+        proc = subprocess.Popen(
+            [str(paddle_python), "-u", "-m", "ml.src.ocr.paddle_worker"],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            cwd=str(_REPO_ROOT),
+            env=sub_env,
+        )
+        assert proc.stdout is not None
+        ready_line = ""
+        for raw in proc.stdout:
+            line = raw.strip()
+            if line.startswith("{"):
+                ready_line = line
+                break
+        if not ready_line:
+            stderr_tail = (proc.stderr.read() if proc.stderr else "").strip()[-500:]
+            self._stop_unlocked()
+            if "No module named 'paddle" in stderr_tail:
+                raise RuntimeError(
+                    f"PaddleOCR dependencies are missing in '{paddle_python}': {stderr_tail}. "
+                    "Install 'paddlepaddle' and 'paddleocr' in that environment."
+                )
+            raise RuntimeError(f"OCR worker failed to initialize: {stderr_tail or 'no ready signal'}")
+
+        ready_payload = json.loads(ready_line)
+        if not ready_payload.get("ready"):
+            self._stop_unlocked()
+            raise RuntimeError(f"OCR worker returned unexpected startup payload: {ready_line}")
+
+        self._proc = proc
+        self._python_path = paddle_python
+        return proc
+
+    def run(self, paddle_python: Path, file_path: str) -> List[PageOCRResult]:
+        with self._lock:
+            proc = self._ensure_started_unlocked(paddle_python)
+            assert proc.stdin is not None and proc.stdout is not None
+            try:
+                proc.stdin.write(json.dumps({"file_path": file_path}) + "\n")
+                proc.stdin.flush()
+                resp_line = ""
+                for raw in proc.stdout:
+                    line = raw.strip()
+                    if line.startswith("{"):
+                        resp_line = line
+                        break
+                if not resp_line:
+                    raise RuntimeError("OCR worker exited unexpectedly without returning JSON.")
+                resp = json.loads(resp_line)
+            except Exception:
+                self._stop_unlocked()
+                raise
+
+            if not resp.get("ok"):
+                raise RuntimeError(f"OCR subprocess failed: {resp.get('error', 'unknown error')}")
+            return [PageOCRResult.from_dict(p) for p in resp.get("pages", [])]
+
+
+_PADDLE_WORKER = _PersistentPaddleWorker()
 
 
 def validate_uploaded_file(filename: str, content: bytes) -> Tuple[str, str]:
@@ -57,38 +170,27 @@ def validate_uploaded_file(filename: str, content: bytes) -> Tuple[str, str]:
 
 
 def run_ocr_isolated(file_path: str) -> List[PageOCRResult]:
-    """Invoke PaddleOCR PP-OCRv5 Mobile CPU in isolated loantrack-paddle env with timeout."""
-    if not PADDLE_PYTHON.exists():
-        raise RuntimeError(f"PaddleOCR environment not found at {PADDLE_PYTHON}")
+    """Invoke PaddleOCR PP-OCRv5 Mobile CPU in persistent isolated PaddleOCR worker."""
+    paddle_python = resolve_paddle_python()
+    if not paddle_python.exists():
+        configured = os.environ.get("LOANTRACK_PADDLE_PYTHON", "").strip()
+        if configured:
+            raise RuntimeError(
+                f"Configured LOANTRACK_PADDLE_PYTHON executable not found at '{paddle_python}'. "
+                "Verify the path or create '.venv-paddle' with paddlepaddle and paddleocr installed."
+            )
+        raise RuntimeError(
+            f"PaddleOCR environment not found (checked '.venv-paddle' and legacy path; expected '{paddle_python}'). "
+            "Set LOANTRACK_PADDLE_PYTHON to a Python executable with 'paddlepaddle' and 'paddleocr' installed."
+        )
 
-    script = (
-        "import json, sys; "
-        "from ml.src.ocr.paddle_cache import CachedPaddleOCR; "
-        "eng = CachedPaddleOCR(); "
-        "pages = eng.run_document(sys.argv[1]); "
-        "print('__JSON_START__'); "
-        "print(json.dumps([p.to_dict() for p in pages]))"
-    )
-    proc = subprocess.run(
-        [str(PADDLE_PYTHON), "-c", script, file_path],
-        capture_output=True,
-        text=True,
-        timeout=90,
-        cwd=str(Path.cwd()),
-    )
-    if proc.returncode != 0:
-        raise RuntimeError(f"OCR subprocess failed: {proc.stderr[-400:]}")
-    marker = "__JSON_START__"
-    if marker not in proc.stdout:
-        raise RuntimeError("OCR subprocess did not return structured JSON.")
-    payload = proc.stdout.split(marker, 1)[1].strip()
-    raw_pages = json.loads(payload)
-    return [PageOCRResult.from_dict(p) for p in raw_pages]
+    return _PADDLE_WORKER.run(paddle_python, file_path)
 
 
 class ExtractionService:
     def __init__(self):
-        self.ready = PADDLE_PYTHON.exists()
+        self.paddle_python = resolve_paddle_python()
+        self.ready = self.paddle_python.exists()
         self.model_version = "PaddleOCR PP-OCRv5 Mobile (CPU)"
 
     def extract_from_file(self, tmp_path: str, document_id: str) -> Dict[str, Any]:
